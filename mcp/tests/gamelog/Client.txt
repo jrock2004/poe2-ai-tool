@@ -1,0 +1,49 @@
+2026/11/25 16:20:01 ***** LOG FILE OPENING *****
+2026/11/25 16:20:01 3706203 84b56fbc [INFO Client 12656] [JOB] Irrecoverable Exception Callback: SET
+2026/11/25 16:20:09 3706890 4f3e4ba1 [INFO Client 12656] Connected to wdc.login.pathofexile2.com in 16ms.
+2026/11/25 16:20:10 3706902 7fbd1225 [INFO Client 12656] [SCENE] Set Source [(unknown)]
+2026/11/25 16:20:20 3707101 7fbd1225 [INFO Client 12656] [SCENE] Set Source [(null)]
+2026/11/25 16:20:20 3707102 91c6ce9 [INFO Client 12656] Connecting to instance server at 192.0.2.10:21360
+2026/11/25 16:20:20 3707156 2caa22f9 [DEBUG Client 12656] Generating level 1 area "G1_1" with seed 2049810362
+2026/11/25 16:20:20 3707190 7fbd1225 [INFO Client 12656] [SCENE] Set Source [(null)]
+2026/11/25 16:20:21 3707201 7fbd1225 [INFO Client 12656] [SCENE] Set Source [The Riverbank]
+2026/11/25 16:20:21 3707215 4b3e0f1a [INFO Client 12656] Joined guild named ExampleGuild with 57 members
+2026/11/25 16:20:21 3707233 1d3c55ab [INFO Client 12656] Queue file to download: Bundles2/Streaming/Content/metadata/monsters/a.bundle
+2026/11/25 16:20:27 3707802 5e1c6a90 [INFO Client 12656] [LOADING SCREEN] (The Riverbank) Duration = 6.0000 seconds
+2026/11/25 16:20:30 3707900 9a2d0d1b [INFO Client 12656] #SomeoneElse: ExampleWitch (Witch) is now level 90
+2026/11/25 16:20:31 3707930 9a2d0d1b [INFO Client 12656] @From SomeoneElse: : ExampleWitch has been slain.
+2026/11/25 16:20:32 3707955 9a2d0d1b [INFO Client 12656] $Trader: You have received 99 Passive Skill Points.
+2026/11/25 16:29:43 3708624 3ef23348 [INFO Client 12656] : ExampleWitch (Witch) is now level 2
+2026/11/25 16:30:20 3708800 91c6ce9 [INFO Client 12656] Connecting to instance server at 192.0.2.11:21360
+2026/11/25 16:30:20 3708876 2caa22f9 [DEBUG Client 12656] Generating level 15 area "G1_town" with seed 1
+2026/11/25 16:30:20 3708900 7fbd1225 [INFO Client 12656] [SCENE] Set Source [(null)]
+2026/11/25 16:30:20 3708901 7fbd1225 [INFO Client 12656] [SCENE] Set Source [Clearfell Encampment]
+2026/11/25 16:30:23 3708999 5e1c6a90 [INFO Client 12656] [LOADING SCREEN] (Clearfell Encampment) Duration = 6.0000 seconds
+2026/11/25 16:35:20 3709300 91c6ce9 [INFO Client 12656] Connecting to instance server at 192.0.2.12:21360
+2026/11/25 16:35:20 3709376 2caa22f9 [DEBUG Client 12656] Generating level 2 area "G1_2" with seed 1005861791
+2026/11/25 16:35:20 3709400 7fbd1225 [INFO Client 12656] [SCENE] Set Source [(null)]
+2026/11/25 16:35:20 3709401 7fbd1225 [INFO Client 12656] [SCENE] Set Source [Clearfell]
+2026/11/25 16:35:26 3709499 5e1c6a90 [INFO Client 12656] [LOADING SCREEN] (Clearfell) Duration = 6.0000 seconds
+2026/11/25 16:41:19 3710321 3ef23348 [INFO Client 12656] : ExampleWitch (Witch) is now level 3
+2026/11/25 16:44:00 3710500 3ef23348 [INFO Client 12656] : ExampleWitch has been slain.
+2026/11/25 16:45:02 3710600 3ef23348 [INFO Client 12656] : You have received 2 Passive Skill Points.
+2026/11/25 16:45:03 3710601 3ef23348 [INFO Client 12656] : ExampleWitch has received +10% to [Resistances|Cold Resistance].
+2026/11/25 16:45:04 3710602 3ef23348 [INFO Client 12656] : ExampleWitch has received +30 to [Spirit|Spirit].
+2026/11/25 16:50:20 3710900 3ef23348 [INFO Client 12656] [WINDOW] Lost focus
+2026/12/01 17:18:26 804957875 7fbd1225 [INFO Client 22576] [SCENE] Set Source [(unknown)]
+2026/12/01 17:18:42 804973593 91c6ce9 [INFO Client 22576] Connecting to instance server at 192.0.2.20:21360
+2026/12/01 17:18:42 804973671 2caa22f9 [DEBUG Client 22576] Generating level 44 area "G3_town" with seed 1
+2026/12/01 17:18:43 804974265 7fbd1225 [INFO Client 22576] [SCENE] Set Source [Ziggurat Encampment]
+2026/12/01 17:19:01 804992859 91c6ce9 [INFO Client 22576] Connecting to instance server at 192.0.2.21:21360
+2026/12/01 17:19:01 804992953 2caa22f9 [DEBUG Client 22576] Generating level 65 area "HideoutBlankMountain" with seed 1
+2026/12/01 17:19:01 804993031 7fbd1225 [INFO Client 22576] [SCENE] Set Source [(null)]
+2026/12/01 17:19:01 804993031 7fbd1225 [INFO Client 22576] [SCENE] Set Source [Alpine Plateau Hideout]
+2026/12/01 17:20:57 804993500 3ef23348 [INFO Client 22576] : AFK mode is now ON. Autoreply "This player is AFK."
+2026/12/02 17:04:12 ***** LOG FILE OPENING *****
+2026/12/02 17:04:20 3706890 4f3e4ba1 [INFO Client 30111] Connected to wdc.login.pathofexile2.com in 16ms.
+2026/12/02 17:04:33 3707102 2caa22f9 [DEBUG Client 30111] Generating level 15 area "G1_town" with seed 1
+2026/12/02 17:04:33 3707103 7fbd1225 [INFO Client 30111] [SCENE] Set Source [Clearfell Encampment]
+2026/12/02 17:04:45 3707300 2caa22f9 [DEBUG Client 30111] Generating level 2 area "G1_2" with seed 1005861791
+2026/12/02 17:04:45 3707301 7fbd1225 [INFO Client 30111] [SCENE] Set Source [Clearfell]
+2026/12/02 17:04:52 3707400 5e1c6a90 [INFO Client 30111] [LOADING SCREEN] (Clearfell) Duration = 7.2191 seconds
+2026/12/02 17:07:09 3707500 5e1c6a90 [INFO Client 30111] [WINDOW] Lost focus
