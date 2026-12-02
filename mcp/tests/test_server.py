@@ -768,3 +768,49 @@ def test_write_build_plan_counts_passives_it_cannot_name(monkeypatch, tmp_path):
     out = _write_plan(monkeypatch, tmp_path, link=LINK, code=old_tree.replace('nodes="3823,51184"', 'nodes="3823"'))
     assert out["plans"][1]["changes"] == {"passives": {"added": [], "removed": [], "otherAdded": 0,
                                                        "otherRemoved": 1}}
+
+
+def _client_log(folder: Path) -> Path:
+    log = folder / "logs" / "Client.txt"
+    log.parent.mkdir(parents=True)
+    fixture = Path(__file__).parent / "gamelog" / "Client.txt"
+    log.write_text(fixture.read_text(encoding="utf-8"), encoding="utf-8")
+    return log
+
+
+def test_game_log_reads_the_log_it_finds(monkeypatch, tmp_path):
+    log = _client_log(tmp_path / "Path of Exile 2")
+    monkeypatch.setattr(server, "default_candidates", lambda: [tmp_path / "missing" / "Client.txt", log])
+    out = asyncio.run(server.game_log())
+    assert (out["status"], out["file"], out["sessionsRead"]) == ("ok", str(log), 3)
+    assert [s["start"] for s in out["sessions"]] == ["2026-12-02T17:04:12"]
+    assert out["current"]["area"]["areaId"] == "G1_2"
+
+
+def test_game_log_returns_up_to_twenty_sessions_and_at_least_one(monkeypatch, tmp_path):
+    log = _client_log(tmp_path / "Path of Exile 2")
+    monkeypatch.setattr(server, "default_candidates", lambda: [log])
+    assert len(asyncio.run(server.game_log(sessions=0))["sessions"]) == 1
+    assert len(asyncio.run(server.game_log(sessions=500))["sessions"]) == 3
+
+
+def test_game_log_keeps_the_log_a_player_names_for_next_time(monkeypatch, tmp_path):
+    log = _client_log(tmp_path / "Somewhere" / "PoE2")
+    monkeypatch.setattr(server, "default_candidates", lambda: [])
+    assert asyncio.run(server.game_log(folder=str(tmp_path / "Somewhere" / "PoE2")))["file"] == str(log)
+    assert store.read_config(tmp_path)["clientLog"] == str(log)
+    assert asyncio.run(server.game_log())["file"] == str(log)
+
+
+def test_game_log_refuses_a_named_folder_with_no_log_and_saves_nothing(monkeypatch, tmp_path):
+    monkeypatch.setattr(server, "default_candidates", lambda: [])
+    out = asyncio.run(server.game_log(folder=str(tmp_path)))
+    assert out["status"] == "no-log" and "Client.txt" in out["error"]
+    assert "clientLog" not in store.read_config(tmp_path)
+
+
+def test_game_log_says_where_it_looked_when_it_finds_none(monkeypatch, tmp_path):
+    store.write_config(tmp_path, {"clientLog": str(tmp_path / "gone" / "Client.txt")})
+    monkeypatch.setattr(server, "default_candidates", lambda: [tmp_path / "a" / "Client.txt"])
+    out = asyncio.run(server.game_log())
+    assert out == {"status": "no-log", "checked": [str(tmp_path / "gone" / "Client.txt"), str(tmp_path / "a" / "Client.txt")]}

@@ -26,7 +26,9 @@ from .exchange import DIVINE, ExchangeClient, exalted_rates, exchange_moves, val
 from .gamedata import (
     item_text as _item_text, load_items, mod_tiers as _mod_tiers, top_rolls, trial_pool as _trial_pool,
 )
+from .gamelog import read_log
 from .guides import GuideFetcher
+from .logfile import accept_log, default_candidates, find_log, read_tail
 from .patchnotes import PatchNotesClient, outline, search_lines, section_lines
 from .plannerfolder import (
     GAME_FOLDER, accept_folder, documents_folders, find_planner_folder, read_plans, remove_plans, write_plans,
@@ -1212,6 +1214,50 @@ async def campaign_rewards(search: str | None = None) -> dict[str, Any]:
     is the game patch it was checked against -- if the league's is newer, it may be stale. Offline.
     """
     return campaign.campaign_rewards(search)
+
+
+@mcp.tool()
+async def game_log(sessions: int = 1, folder: str | None = None) -> dict[str, Any]:
+    """What the player did in game, from the game's own log (Client.txt): the area they're in, the last
+    character seen levelling up, and each recent play session's areas, level-ups, deaths and quest rewards.
+
+    sessions: how many recent sessions, newest first (1-20; default 1, the current or last one). A session
+    is one game launch, split again after 30 minutes with no log line. folder: only when the log isn't found
+    -- the game's install folder, its logs folder, or Client.txt, as the player gives it; kept for next time.
+
+    Returns {"status": "ok", "file", "coveredFrom", "coveredTo", "englishText", "current": {"area":
+    {area, areaId, areaLevel, at}, "character": {name, class, level, at}}, "sessionsRead", "sessions":
+    [{start, end, startedBy ("launch", "idle", "readStart"), character, class, levelFrom, levelTo,
+    deaths: [{at, character, area, areaId}], areas: [{area, areaId, areaLevel, enteredAt, minutes}],
+    rewards: [{at, area, text}]}]}. Times are the player's local time. "no-log" (`checked`, or `error`
+    for a folder with no log) when it isn't found; "unreadable" (`error`) when it can't be read.
+
+    What the log can't say: which character was picked at login (only a level-up or death names one, so
+    `current.character` may be from before the latest launch -- compare its `at`), skill use, kills,
+    loot, or what killed the player. Deaths, level-ups and rewards are read from English text: with
+    `englishText` false they come back empty, not because none happened. Map runs aren't grouped yet.
+    Only the log's last 32 MB is read (`coveredFrom`). Local file only, no network.
+    """
+    root = store.data_dir()
+    config = store.read_config(root)
+    if folder:
+        try:
+            log = accept_log(folder)
+        except ValueError as e:
+            return {"status": "no-log", "error": str(e)}
+        config["clientLog"] = str(log)
+        store.write_config(root, config)
+    else:
+        saved = config.get("clientLog")
+        candidates = default_candidates()
+        log = find_log(saved, candidates)
+        if log is None:
+            return {"status": "no-log", "checked": [str(path) for path in ([Path(saved)] if saved else []) + candidates]}
+    try:
+        lines, _ = read_tail(log)
+    except OSError as e:
+        return {"status": "unreadable", "file": str(log), "error": str(e)}
+    return {"status": "ok", "file": str(log), **read_log(lines, sessions=min(max(sessions, 1), 20))}
 
 
 _VENDOR_MODS = ", ".join(k + (" (n)" if "{n}" in v else "") for k, v in vendor_regex.MODS.items())

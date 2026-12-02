@@ -43,7 +43,7 @@ TOOLS = {
     "get_currency_prices", "market_movers", "price_unique", "value_currency", "find_stat_filters",
     "build_trade_filter", "search_trade", "fetch_guide", "parse_pob_code", "summarize_tree",
     "get_stash_layout", "mod_tiers", "item_text", "trial_pool", "campaign_rewards", "build_vendor_regex",
-    "write_build_plan", "remove_build_plans", "patch_notes",
+    "write_build_plan", "remove_build_plans", "patch_notes", "game_log",
 }
 KNOWLEDGE = ("trials", "farming", "crafting")
 
@@ -180,6 +180,15 @@ async def offline_checks(s: Smoke) -> None:
         s.patches["campaign"] = out["patch"]
         return nonempty(out["total"], "resistance rewards")
 
+    async def game_log() -> str:
+        # CI has no game installed: finding no log is fine, but the reply must be one the skills know.
+        out = await s.call("game_log")
+        if out["status"] == "no-log":
+            return f"no log on this machine ({len(out['checked'])} places checked)"
+        if out["status"] != "ok":
+            raise Failed(f"{out['status']}: {out.get('error')}")
+        return f"{out['sessionsRead']} sessions in {out['file']}"
+
     async def knowledge(topic: str) -> str:
         out = await s.call("get_knowledge", topic=topic)
         s.patches[f"knowledge {topic}"] = out["patch"]
@@ -203,6 +212,7 @@ async def offline_checks(s: Smoke) -> None:
     await s.check("build_vendor_regex", vendor_regex)
     await s.check("get_stash_layout currency", stash)
     await s.check("campaign_rewards", campaign)
+    await s.check("game_log", game_log)
     for topic in KNOWLEDGE:
         await s.check(f"get_knowledge {topic}", lambda topic=topic: knowledge(topic))
     await s.check("build_trade_filter", trade_filter)
