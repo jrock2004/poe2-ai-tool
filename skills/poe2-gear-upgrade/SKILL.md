@@ -51,8 +51,9 @@ Rank problems by severity, not by what's easiest to shop for:
    don't ask. A fixed resistance reward in `notTaken` was missed; a pick-one in `notTaken` hasn't been
    done yet, and one of its `options` may be a resistance. A pick-one in `taken` with another stat was
    the player's choice, not a missed resistance. Without `fromCharacter: true` (a guide's PoB, or no
-   code), nothing says what the player took, so for each reward whose `areaLevel` the character has
-   passed, ask: "Did you take Beira's +10% cold resistance in Clearfell (Act 1)? It's free and
+   code), check `game_log` (`sessions: 20`) first: a reward this character got shows in a session's `rewards`, so it was
+   taken — don't ask about it (`poe2-core/references/game-log.md` → "Rewards"; one missing from the log
+   isn't proof it was missed). For each other reward whose `areaLevel` the character has passed, ask: "Did you take Beira's +10% cold resistance in Clearfell (Act 1)? It's free and
    permanent." A pick-one reward (`options`) gave the resistance only if they chose it. Seven Pillars'
    last option *lowers* every resistance (it's the experience trade), so never suggest it. A missed
    reward is the cheapest fix there is: put it ahead of any purchase.
@@ -89,7 +90,8 @@ For each priority slot:
 2. **Build the filter** with the slot's category and a realistic `min` — set it a bit *below* an
    ideal roll so you get real comparables, and combine the 1–2 mods that actually matter for that slot
    (e.g. boots: movement speed + the missing resist). Set `max_price` from the player's budget, and
-   `max_level` to the character's level (from the PoB code, or ask) so every result can be worn now —
+   `max_level` to the character's level (from `game_log` when it's this character's and current —
+   `poe2-core/references/game-log.md` — else the PoB code, else ask) so every result can be worn now —
    or to the level they're planning for, if they ask ahead ("what should I buy at 65?").
 3. **Search** with `search_trade` and read the cheapest matches. Its `priceStats.medianExalted` is the
    slot's realistic cost — use it (not the single cheapest listing) for ranking and affordability.

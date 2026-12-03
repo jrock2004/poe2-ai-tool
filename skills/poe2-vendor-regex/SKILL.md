@@ -17,13 +17,16 @@ Vendors sell for gold, so trade and SSF characters use this the same way.
 
 ## 1. Get the character, its gear, and what it's missing
 
-- Resolve the character via `poe2-character` (active one, or a named override).
+- Resolve the character via `poe2-character` (active one, or a named override), and call `game_log`
+  for its level now, before anything else (see the level bullet below).
 - Read its gear and targets exactly as `poe2-gear-upgrade` does in **"Get the character, its gear, and
   its *targets*"**, then rank the gaps as in **"Diagnose the weak slots"** — survivability first.
   That includes its check that a saved read is current: while leveling, gear turns over every act, so
   a string built from old gear searches for slots already filled.
-- Know the character's **level** (from the PoB, or ask). Vendor items carry a level requirement; when
-  you explain the result, remind the player that anything above their level can't be worn yet.
+- Know the character's **level**: call `game_log` and use its level when it's this character's and
+  current (`poe2-core/references/game-log.md`); else from the PoB; else ask. Vendor items carry a level
+  requirement; when you explain the result, remind the player that anything above their level can't be
+  worn yet.
 - Ask for the vendor's **item level**: "hover any item at the vendor and tell me its *Item Level*."
   It decides which mod tiers the vendor can stock, so the string only asks for rolls that can appear.
   If the player doesn't know it, build the string without it and say so.

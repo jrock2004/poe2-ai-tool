@@ -848,6 +848,38 @@
       }
     },
     {
+      "name": "game_log",
+      "description": "What the player did in game, from the game's own log (Client.txt): the area they're in, the last\ncharacter seen levelling up, and each recent play session's areas, level-ups, deaths and quest rewards.\n\nsessions: how many recent sessions, newest first (1-20; default 1, the current or last one). A session\nis one game launch, split again after 30 minutes with no log line. folder: only when the log isn't found\n-- the game's install folder, its logs folder, or Client.txt, as the player gives it; kept for next time.\n\nReturns {\"status\": \"ok\", \"file\", \"coveredFrom\", \"coveredTo\", \"englishText\", \"current\": {\"area\":\n{area, areaId, areaLevel, at}, \"character\": {name, class, level, at}}, \"sessionsRead\", \"sessions\":\n[{start, end, startedBy (\"launch\", \"idle\", \"readStart\"), character, class, levelFrom, levelTo,\ndeaths: [{at, character, area, areaId}], areas: [{area, areaId, areaLevel, enteredAt, minutes}],\nrewards: [{at, area, text}]}]}. Times are the player's local time. \"no-log\" (`checked`, or `error`\nfor a folder with no log) when it isn't found; \"unreadable\" (`error`) when it can't be read.\n\nWhat the log can't say: which character was picked at login (only a level-up or death names one, so\n`current.character` may be from before the latest launch -- compare its `at`), skill use, kills,\nloot, or what killed the player. Deaths, level-ups and rewards are read from English text: with\n`englishText` false they come back empty, not because none happened. Map runs aren't grouped yet.\nOnly the log's last 32 MB is read (`coveredFrom`). Local file only, no network.\n",
+      "inputSchema": {
+        "properties": {
+          "sessions": {
+            "default": 1,
+            "title": "Sessions",
+            "type": "integer"
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder"
+          }
+        },
+        "title": "game_logArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "game_logDictOutput",
+        "type": "object"
+      }
+    },
+    {
       "name": "build_vendor_regex",
       "description": "Build a Path of Exile 2 vendor search-box regex from what the build wants.\n\nPure and offline. Paste the returned `regex` into a vendor's search box (Ctrl+F); matching items light\nup. It is up to three ANDed groups: hidden classes, wanted mods/classes, and a slot gate.\n\nwant: list of {key, min_value?, any_base?}, highest priority first. `min_value` is only for mods\n  marked (n) below. `any_base: true` lets that mod light up on any base the hide list allows, not just\n  the gated slots -- use it for must-haves like movement speed or +minion skill levels.\nwant_classes: item classes to light up on any roll (e.g. every sceptre for a minion build).\nhide_classes: item classes never to light up.\navoid: mod keys that rule an item out whatever else it rolls (e.g. flask_removes_recovery).\nitem_level: the \"Item Level\" of the vendor's items (ask the player to hover one). Caps each (n) mod at\n  its highest roll there; a want whose min_value can't roll at that level is left out and listed in\n  `unreachable`.\nslot_classes / slot_defences: the gate -- an item lights only if it is one of these classes or bases,\n  or carries an any_base mod. Omit both for no gate.\n\nOver 250 characters, the lowest-priority wants are dropped; `dropped` lists them.\n\nMods: movement_speed (n), spirit, minion_skills, max_energy_shield, increased_energy_shield, resistance, max_life (n), minion_life_recovery, charges_per_second, flask_removes_recovery\nClasses: sceptre, amulet, ring, belt, wand, staff, quarterstaff, spear, crossbow, bow, quiver, one_hand_mace, two_hand_mace\nDefences: energy_shield\n",
       "inputSchema": {

@@ -44,6 +44,13 @@ hover.
 2. Screenshot the panel (whole window is fine).
 3. Drop it in the chat.
 
+## Find the game's install folder
+Only needed when the assistant can't find the game's log by itself (Windows).
+- **Steam:** in your Library, right-click **Path of Exile 2** → **Manage** → **Browse local files**.
+- **Standalone client:** right-click the game's shortcut → **Open file location**.
+
+Click the folder window's address bar, copy the path, and paste it here.
+
 ## Find a build guide
 Paste a link from Mobalytics or poe-vault, or the build's PoB code. For Maxroll, paste the guide's PoB
 code — Maxroll doesn't allow AI tools to read its pages. If a guide won't load, its PoB code always

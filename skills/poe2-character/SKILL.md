@@ -42,7 +42,10 @@ The first time the player uses any poe2 skill with no roster yet, run the interv
 a time**, in plain language, and **write each answer to state as it comes in** (don't hold it all to the
 end). Keep it short:
 
-1. **Which character are we working on?** (name)
+1. **Which character are we working on?** (name) Call `game_log` first: when it names a character that
+   isn't in the roster yet, offer it as the first choice with what the log shows ("TheMinionDad — Lich,
+   level 23?"), and take its class and level from there (`poe2-core/references/game-log.md`). Free text
+   stays open for another.
 2. **Following a guide?** Choices: "Yes — I'll paste a link or PoB code" / "Not yet — help me pick one" /
    "No". **Help me pick** runs `poe2-build-picker`; the guide the player picks there comes back as a yes.
    If yes, take it and read class, ascendancy, and archetype from it (`fetch_guide` / `parse_pob_code`,
@@ -130,8 +133,10 @@ applications. Path of Building's import uses its own approved access, which is w
 
 ## Guardrails
 
-- The active character is the **tool's** context only. It does **not** and cannot reflect who the player
-  is logged in as in-game (no API for that) — never imply it does.
+- The active character is the **tools'** context only, not who the player is logged in as. The game log
+  shows the last character to level up or die, and when — a hint, not a login (no API says who's
+  logged in). When it shows another roster character levelling in the newest session, offer to switch
+  the active one; never switch on the log alone (`poe2-core/references/game-log.md`).
 - Ask, don't assume: if a request is ambiguous about which character, and there's more than one, ask or
   use the active one and say which you used.
 - Beginner-friendly: if the player doesn't know a term ("what's a PoB code?"), answer from

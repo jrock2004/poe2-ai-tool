@@ -26,6 +26,9 @@ explain things to newcomers consistently.
   search, sites to avoid, and build creators to trust.
 - **`references/build-planner.md`** — writing a guide into the in-game Build Planner and keeping it
   current. Used by `poe2-character` and `poe2-build-review`.
+- **`references/game-log.md`** — what the game's own log (`game_log`) says about where the player is,
+  their level, deaths and quest rewards; when to trust it for a character, and what it can't tell.
+  Read it whenever a skill needs the player's level, act or recent play, before asking.
 
 ## Rules every skill inherits
 
@@ -60,6 +63,10 @@ explain things to newcomers consistently.
    guide named it; a Lesser/Greater/Perfect tier is not a pattern to fill in. When the name alone
    won't tell the player where to find it (a rune, soul core, idol or augment), add its kind and
    where it's kept, from `references/currency-glossary.md` → "Socketables".
+
+10. **Check the game log before asking about play.** When an answer needs the player's level, the
+    act or area they're in, or what happened in recent play, call `game_log` before asking them, and
+    use it as `references/game-log.md` says. Ask only for what it doesn't show.
 
 ## Player & character state (shared model)
 
