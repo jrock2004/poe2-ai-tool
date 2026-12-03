@@ -1,6 +1,7 @@
 """Smoke-test the poe2 MCP server the way the plugin runs it.
 
-Launches `uv run --no-dev --project mcp poe2-mcp` over stdio, as `.claude-plugin/plugin.json` does, with a
+Launches `uv run --no-dev --project mcp python -m poe2_mcp.server` over stdio, as `.claude-plugin/plugin.json`
+does, with a
 throwaway data dir so the player's own roster, currency and league are never read or written, and -- like the
 plugin -- its own environment, built fresh from `uv.lock` each run (without one, `uv run` would rebuild the
 dev venv, `mcp/.venv`, without its test tools). Then it calls each tool once and checks the answer is
@@ -294,7 +295,7 @@ async def main() -> int:
         data_dir = Path(scratch) / "data"
         data_dir.mkdir()
         server = StdioServerParameters(
-            command="uv", args=["run", "--quiet", "--no-dev", "--project", str(PROJECT), "poe2-mcp"],
+            command="uv", args=["run", "--quiet", "--no-dev", "--project", str(PROJECT), "python", "-m", "poe2_mcp.server"],
             env={**os.environ, "POE2_DATA_DIR": str(data_dir), "UV_PROJECT_ENVIRONMENT": str(Path(scratch) / "venv")},
         )
         try:

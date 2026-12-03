@@ -98,6 +98,8 @@ All optional; the plugin sets none of them.
 
 ## Run and test
 
-The plugin runs `uv run --no-dev --project mcp poe2-mcp` (stdio). For development, build the test venv
+The plugin runs `uv run --no-dev --project mcp python -m poe2_mcp.server` (stdio). Not the `poe2-mcp`
+script: uv makes it an unsigned `poe2-mcp.exe` on Windows, which Smart App Control (Windows' Application
+Control) refuses to start. For development, build the test venv
 with `scripts/setup.sh` (macOS/Linux) or `scripts/setup.ps1` (Windows), then from `mcp/`:
 `.venv/bin/python -m pytest -q` (Windows: `.venv\Scripts\python -m pytest -q`). See `CONTRIBUTING.md`.

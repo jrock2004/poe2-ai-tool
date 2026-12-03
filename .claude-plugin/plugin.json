@@ -22,7 +22,9 @@
         "--no-dev",
         "--project",
         "${CLAUDE_PLUGIN_ROOT}/mcp",
-        "poe2-mcp"
+        "python",
+        "-m",
+        "poe2_mcp.server"
       ],
       "env": {
         "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv"

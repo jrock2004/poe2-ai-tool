@@ -5,8 +5,8 @@ price_unique) and a read-only GGG /trade2 adapter for rare-item search + filter 
 (find_stat_filters, build_trade_filter, search_trade). OAuth character reading is deferred -- GGG
 is not issuing new API clients (see mcp/README.md).
 
-Run: `poe2-mcp` (installed script) or `python -m poe2_mcp.server` -- stdio transport; register in
-your MCP client.
+Run: `python -m poe2_mcp.server` (what the plugin runs) or the `poe2-mcp` script -- stdio transport;
+register in your MCP client. On Windows the script is an unsigned .exe that Smart App Control can block.
 """
 from __future__ import annotations
 
