@@ -30,7 +30,7 @@ You (in Claude)
    │
    ├── Skills  ── the judgment + confidence
    │     poe2-core, poe2-price-check, poe2-character,
-   │     poe2-gear-upgrade, poe2-crafting, poe2-vendor-regex,
+   │     poe2-gear-upgrade, poe2-crafting, poe2-vendor-regex, poe2-map-mods,
    │     poe2-build-picker, poe2-build-review, poe2-build-switch,
    │     poe2-trials-advisor, poe2-currency-tracker,
    │     poe2-meta-strategy, poe2-new-league, poe2-whats-new
@@ -72,6 +72,7 @@ Findings from the Phase 0 spike (read from source, not guessed):
 | `poe2-gear-upgrade` | Find your weak slots and rank realistic market upgrades by value-per-currency. |
 | `poe2-crafting` | Say whether a crafting currency can get an item to your goal — and stop you wasting it when it can't. |
 | `poe2-vendor-regex` | A vendor search string that lights up only the items your character is missing, on bases it can use. |
+| `poe2-map-mods` | Say whether a waystone is safe to run for your build — the mods that hurt this character, with its numbers, and what each pays — and what a tablet adds. |
 | `poe2-build-picker` | Help you choose a build: a shortlist of current guides from trusted creators that fit your playstyle, trade or SSF, and starting point. |
 | `poe2-build-review` | Compare your character to a guide, stage-aware by your level. |
 | `poe2-build-switch` | Say whether you're ready to move from a guide's leveling version to its endgame version, and what's in the way. |
@@ -201,6 +202,7 @@ poe2-ai-tools/
     ├── poe2-gear-upgrade/
     ├── poe2-crafting/
     ├── poe2-vendor-regex/
+    ├── poe2-map-mods/
     ├── poe2-build-picker/
     ├── poe2-build-review/
     ├── poe2-build-switch/
