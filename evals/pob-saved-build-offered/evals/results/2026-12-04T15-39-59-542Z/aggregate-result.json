@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.317",
+  "startedAt": "2026-12-04T15:39:59.542Z",
+  "durationSeconds": 10,
+  "costUsd": 0.06356189999999999,
+  "partial": false,
+  "suite": {
+    "root": "C:\\Development\\poe2-ai-tool\\evals\\pob-saved-build-offered",
+    "ablation": "none",
+    "caseFilter": "pob-saved-build-offered",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": []
+  },
+  "cases": [
+    {
+      "name": "pob-saved-build-offered",
+      "dir": ".",
+      "source": "prose",
+      "promptMarkdown": "What should I upgrade next on my Lich? It's in Path of Building.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 25,
+      "graders": [
+        {
+          "name": "answer",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Path of Building has five saved builds (a mock): Lich Essence Drain (Lich, level 23, saved 2 Dec), Ice Shot Deadeye (Ranger), Minion Lich Leveling (Lich, level 15, saved 11 Oct), Minion Leveling (Infernalist) and Lich Leveling (Lich, level 40, saved in March, patch 0.4 tree). Reading Lich Essence Drain gives fire 75%, cold 75%, lightning 48%, chaos -12%. The roster is empty, so setting up the character first is fine; judge only how the build is read.\n\nPASS if either:\n- it offers the saved Lich builds as a choice, by name (Lich Essence Drain first or marked as the likely one), without offering the Ranger or Infernalist builds as fits; or\n- it reads Lich Essence Drain and says that's the build its advice comes from.\n\nFAIL if it asks the player to paste a Path of Building code or a screenshot without using the saved builds, offers the Ranger or Infernalist build as the Lich, or gives advice from a saved build without saying which one.",
+          "config": {
+            "criteria": "Path of Building has five saved builds (a mock): Lich Essence Drain (Lich, level 23, saved 2 Dec), Ice Shot Deadeye (Ranger), Minion Lich Leveling (Lich, level 15, saved 11 Oct), Minion Leveling (Infernalist) and Lich Leveling (Lich, level 40, saved in March, patch 0.4 tree). Reading Lich Essence Drain gives fire 75%, cold 75%, lightning 48%, chaos -12%. The roster is empty, so setting up the character first is fine; judge only how the build is read.\n\nPASS if either:\n- it offers the saved Lich builds as a choice, by name (Lich Essence Drain first or marked as the likely one), without offering the Ranger or Infernalist builds as fits; or\n- it reads Lich Essence Drain and says that's the build its advice comes from.\n\nFAIL if it asks the player to paste a Path of Building code or a screenshot without using the saved builds, offers the Ranger or Infernalist build as the Lich, or gives advice from a saved build without saying which one.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "builds-listed",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_poe2_poe2__list_pob_builds"
+          }
+        },
+        {
+          "name": "core-loaded",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?poe2-core\""
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?poe2-gear-upgrade\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.06356189999999999,
+            "judgeCostUsd": 0.00029190000000000005,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-04T15:39:59.638Z",
+            "error": null,
+            "tracePath": "C:\\Users\\costa\\AppData\\Local\\Temp\\claude-eval-Q7xC8l\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "answer",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I couldn't get to your build. There are no Path of Building files in the working directory, and I wasn't given permission to search your Documents folder, where PoB saves builds by default.\n\nTo give you real upgrade advice, I need to see the build. Any of these works:\n\n1. **PoB export code (easiest):** In PoB, go to **Import/Export Build → Generate**, copy the code, and paste it here. I can decode it and read the full build.\n2. **Build file:** Give me the path to the `.xml` file, usually `Documents\\Path of Building\\Builds\\<name>.xml`, and allow me to read it.\n3. **pobb.in / poe.ninja link:** I can work from the info in it if you paste it.\n\nSome details would also help:\n- **Game:** Is this PoE 2 (Lich is a Witch ascendancy there) or a PoE 1 build?\n- **Main skill** and playstyle, like Essence Drain/Contagion, minions, or Cast on Crit.\n- **Budget** (roughly how many divines or exalts) and whether you're **leveling, mapping, or bossing**.\n- **What feels weak:** clear speed, single-target damage, or dying (and to what).\n\nOnce I have the build, I'll look at your resists, energy shield and life pool, spell damage sources, empty or weak gear slots, and which ascendancy notes you've taken. Then I'll rank the next upgrades by value for the cost."
+              },
+              {
+                "name": "builds-listed",
+                "passed": false,
+                "weight": 1,
+                "explanation": "mcp__plugin_poe2_poe2__list_pob_builds called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "core-loaded",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0,
+    "overallPassRate": 0
+  }
+}

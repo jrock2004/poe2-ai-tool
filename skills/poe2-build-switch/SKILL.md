@@ -21,7 +21,8 @@ character), `price_unique` / `poe2-price-check` (cost of what's missing), `poe2-
 
 **Check for the character first, before reading any guide.** Without it there's no verdict, only a
 summary of the guide. Use the active (or named) character from `poe2-character`. If there isn't one,
-ask for it and the guide in **one** message — a PoB code (best) or a screenshot of gems, gear, and
+check `list_pob_builds` for a saved build that fits (`poe2-core/references/pob-builds.md`), then ask
+for the character and the guide in **one** message — a saved build or a PoB code (best) or a screenshot of gems, gear, and
 tree, plus the guide URL if it wasn't given. If the player has no character yet, offer the
 **guide-only preview** (§6) instead of a verdict. A saved `build_snapshot` from an earlier session
 may be out of date, and a readiness verdict turns on the current level and gear — check it per "Build

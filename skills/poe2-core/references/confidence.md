@@ -31,7 +31,9 @@ Advice tied to a character's numbers (resistances, ES, life, max hit, its skills
 current as the read behind it.
 
 - **Current** — a PoB code or screenshot the player gave in this conversation, or one `update_state`
-  saved during it. Scores as a certain input.
+  saved during it. Scores as a certain input. A build read from Path of Building's saved files
+  (`read_pob_build`) is current only when its `modified` is after the play the answer depends on;
+  otherwise score it as Saved, dated by `modified`.
 - **Saved** — a `build_snapshot` from an earlier session is as old as the character's `updated_at`.
   Gear, level and passives change with play, not on a clock, so there's no age that's safe. Before
   advising from it, say its date and the few numbers the advice hinges on ("from your 6 Oct PoB: res

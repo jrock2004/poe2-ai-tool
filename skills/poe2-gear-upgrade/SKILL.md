@@ -17,9 +17,10 @@ from a character import, or a screenshot), `find_stat_filters` + `build_trade_fi
 
 - Resolve the character via `poe2-character` (active one, or a named override). Use its **goal** and
   **archetype** — an upgrade is only an upgrade *relative to what the build is trying to do*.
-- Read the gear, best fidelity first: a **PoB code from a character import** via `parse_pob_code` (the
-  real gear, with computed resistances, life/ES and DPS — ideal for diagnosis; the how-to "Get your
-  character into Path of Building" gets one), else a **character screenshot**, else the player's
+- Read the gear, best fidelity first: a **PoB character import** — a build saved in Path of Building
+  (`list_pob_builds` → `read_pob_build`, offered as `poe2-core/references/pob-builds.md` says) or a
+  pasted code via `parse_pob_code` (the real gear, with computed resistances, life/ES and DPS — ideal
+  for diagnosis; the how-to "Get your character into Path of Building" gets one), else a **character screenshot**, else the player's
   description. If a slot is unreadable, say so rather than assuming it's empty. A saved
   `build_snapshot` from an earlier session may predate the last upgrades — check it per "Build
   signals" in `confidence.md` before ranking slots from it.

@@ -76,8 +76,9 @@ rather than inventing stage targets.
 ## 3. Read the character and pick the stage
 
 Resolve the character via `poe2-character` (active or named). Read it best-fidelity first: a **PoB
-code from a character import** via `parse_pob_code` (clean level, stats, gems, gear, tree — the how-to
-"Get your character into Path of Building" gets one), else a **screenshot or description**. **The
+character import** — a build saved in Path of Building (`list_pob_builds` → `read_pob_build`, offered
+as `poe2-core/references/pob-builds.md` says) or a pasted code via `parse_pob_code` (clean level,
+stats, gems, gear, tree — the how-to "Get your character into Path of Building" gets one), else a **screenshot or description**. **The
 character's level is the key**: it auto-selects the stage. A PoB code is especially handy here since
 both the guide and the character can be PoB-sourced and compared directly. A saved `build_snapshot`
 from an earlier session may be levels behind, and the level picks the stage — check it per "Build

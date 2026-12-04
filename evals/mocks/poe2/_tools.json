@@ -991,6 +991,91 @@
         "title": "build_vendor_regexDictOutput",
         "type": "object"
       }
+    },
+    {
+      "name": "list_pob_builds",
+      "description": "The builds the player saved in Path of Building 2, newest first, to pick one for read_pob_build.\n\nPoB2 saves to Documents\\Path of Building (PoE2)\\Builds and any subfolders the player made there.\nfolder: only after a \"no-folder\" -- their \"Path of Building (PoE2)\" folder or the folder their builds\nare saved in, as the player gives it; kept for next time.\n\nReturns {\"status\": \"ok\", \"folder\", \"builds\": [{file (its path inside the folder -- pass it to\nread_pob_build), name, modified (local time it was last saved), className, ascendancy (None when not\nascended), level, treeVersion (e.g. \"0_5\" for patch 0.5)}]}. A build that couldn't be read (OneDrive\nkeeps some online-only, and offline they can't download) has `error` in place of class and level.\n\"no-folder\" (`checked`, or `error` for a folder refused) when none is found. A saved build is as old as\n`modified`: it's the player's plan or an old import, not necessarily the character now.\nLocal files only, no network.\n",
+      "inputSchema": {
+        "properties": {
+          "folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder"
+          }
+        },
+        "title": "list_pob_buildsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_pob_buildsDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "read_pob_build",
+      "description": "Read one build the player saved in Path of Building 2: the same summary parse_pob_code gives for an\nexport code (character, stats, gems, items, tree, `sets`, `campaignRewards`), plus `file` and\n`modified` (local time it was last saved).\n\nfile: a `file` list_pob_builds gave -- a path inside the builds folder it found. tree_spec / skill_set\n/ item_set: as for parse_pob_code. `valid` false with `error` when the file is refused, can't be read,\nor isn't a PoB2 build. Local files only, no network.\n",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "tree_spec": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tree Spec"
+          },
+          "skill_set": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Skill Set"
+          },
+          "item_set": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Item Set"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "read_pob_buildArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "read_pob_buildDictOutput",
+        "type": "object"
+      }
     }
   ]
 }

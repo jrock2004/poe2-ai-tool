@@ -49,8 +49,9 @@ end). Keep it short:
 2. **Following a guide?** Choices: "Yes — I'll paste a link or PoB code" / "Not yet — help me pick one" /
    "No". **Help me pick** runs `poe2-build-picker`; the guide the player picks there comes back as a yes.
    If yes, take it and read class, ascendancy, and archetype from it (`fetch_guide` / `parse_pob_code`,
-   handling routes as `poe2-build-review` §1 does). Confirm them in one line ("Ice Shot Deadeye —
-   right?") and store the guide.
+   or `read_pob_build` for a guide build they saved in Path of Building, handling routes as
+   `poe2-build-review` §1 does). Confirm them in one line ("Ice Shot Deadeye — right?") and store the
+   guide.
 3. **What is it?** Only if there's no guide, or the guide didn't say: class + ascendancy and the build
    in plain words ("Ice Shot Deadeye", "minion army"). Fine if they only know some of it.
 4. **Which league?** (so currency and trade prices resolve correctly). Offer the leagues `get_leagues`
@@ -100,9 +101,11 @@ Gear/skill reading feeds `poe2-gear-upgrade` and `poe2-build-review`. Order of p
   to the player's account itself (an app GGG approved) and imports the real character, so the code
   holds what they actually have. `parse_pob_code` (MCP) decodes it into computed stats (resistances,
   life/ES, DPS), gems, equipped items and the passive tree. It takes the code itself, not a pobb.in
-  share link — if they paste a link, ask for the code (how-to). Record `build_source: "pob"` and the
-  parsed summary. A code from a build they planned by hand works too, but it's a plan, not their
-  gear — when it matters, ask which it is.
+  share link — if they paste a link, ask for the code (how-to). Before asking for a code, offer the
+  builds they saved in Path of Building (`list_pob_builds`, then `read_pob_build` for the one they
+  pick — `poe2-core/references/pob-builds.md`). Record `build_source: "pob"` and the parsed summary.
+  A code from a build they planned by hand works too, but it's a plan, not their gear — when it
+  matters, ask which it is.
 - **Character screenshot** — for a player without Path of Building: they screenshot their
   character/inventory panel and vision reads it. Item mods only show where they hovered.
 - **Plain description** — "level 84 Deadeye, Ice Shot, resists capped, ~2.4k life" — lowest fidelity,

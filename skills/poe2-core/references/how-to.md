@@ -20,6 +20,9 @@ tree — and the code it gives you holds all of it.
 6. Under **Build Sharing**, click **Generate**, then **Copy**, and paste the code here. Use Copy, not
    Share — Share turns the code into a link that can't be read here.
 
+On the same PC as the assistant, you can skip step 6: **Save** the build in Path of Building and the
+assistant can read it from there.
+
 After an upgrade, re-import into the same build: steps 3–6 (you stay signed in). Tick **Delete
 equipment** and **Delete skills** first, so old gear and gems don't linger.
 

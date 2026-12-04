@@ -29,6 +29,9 @@ explain things to newcomers consistently.
 - **`references/game-log.md`** — what the game's own log (`game_log`) says about where the player is,
   their level, deaths and quest rewards; when to trust it for a character, and what it can't tell.
   Read it whenever a skill needs the player's level, act or recent play, before asking.
+- **`references/pob-builds.md`** — the builds the player saved in Path of Building (`list_pob_builds`,
+  `read_pob_build`): offering them before asking for a pasted code, and when a saved build isn't the
+  character as it is now.
 
 ## Rules every skill inherits
 
@@ -67,6 +70,9 @@ explain things to newcomers consistently.
 10. **Check the game log before asking about play.** When an answer needs the player's level, the
     act or area they're in, or what happened in recent play, call `game_log` before asking them, and
     use it as `references/game-log.md` says. Ask only for what it doesn't show.
+11. **Check saved Path of Building builds before asking for a code.** When an answer needs a PoB read
+    of the character or a guide, call `list_pob_builds` and offer the builds that fit, as
+    `references/pob-builds.md` says, before asking the player to paste one.
 
 ## Player & character state (shared model)
 
