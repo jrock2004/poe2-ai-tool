@@ -11,7 +11,6 @@
   "totalExalted": 6291,
   "totalDivine": 7.963,
   "unmatched": [],
-  "fetchedAt": "2026-10-10T18:02:11Z",
   "ageSeconds": 6,
   "source": "poe2scout",
   "exchange": {
@@ -26,7 +25,6 @@
     ],
     "untraded": ["Perfect Jeweller's Orb"],
     "unknown": [],
-    "fetchedAt": "2026-10-10T17:00:00Z",
     "ageSeconds": 1931
   },
   "note": "Valued at current poe2scout prices (cached ~5 min). Unmatched names weren't found as a priced item -- check spelling or normalize via the currency glossary."

@@ -1,11 +1,9 @@
 {
   "league": "Forbidden Rites",
   "divineChangePct": 12.1,
-  "fetchedAt": "2026-10-09T14:49:17Z",
   "ageSeconds": 4,
   "source": "poe2scout",
   "exchange": {
-    "fetchedAt": "2026-10-09T14:00:00Z",
     "ageSeconds": 2957,
     "windowHours": 12,
     "divineChangePct": 15.0,

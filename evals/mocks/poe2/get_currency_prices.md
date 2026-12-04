@@ -4,11 +4,9 @@
   "total": 3,
   "page": 1,
   "pages": 1,
-  "fetchedAt": "2026-10-10T18:02:11Z",
   "ageSeconds": 6,
   "source": "poe2scout",
   "exchange": {
-    "fetchedAt": "2026-10-10T17:00:00Z",
     "ageSeconds": 1931
   },
   "items": [
