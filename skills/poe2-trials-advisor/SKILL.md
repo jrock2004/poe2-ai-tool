@@ -110,8 +110,10 @@ here can end a run.
   past patch. If they don't cover something the player sees, say so and reason from the mechanics
   rather than inventing a specific effect. For a question about the rules ("can I leave", "do I keep
   the loot", "does distance change Honour loss") that the knowledge file doesn't cover, search the
-  whole patch-note history as `sources.md` → "Game rules and mechanics" says, and quote what it finds
-  with its patch. Only if that finds nothing, say it's not researched — never a "no" from the notes'
+  whole patch-note history in one call — `patch_notes(since="0.1.0", kinds=["content", "lettered"],
+  search=[...])` with the mechanic's words ("Honour", and the effect asked about) — as `sources.md` →
+  "Game rules and mechanics" says. Keep both kinds: many Trial rules changed in lettered patches
+  (0.1.0e), not content updates. Quote what it finds with its patch. Only if that finds nothing, say it's not researched — never a "no" from the notes'
   silence or from a rule stated only for the other trial (`sources.md` → "Silence isn't a no").
 - Keep the knowledge file current — it's part of the per-patch refresh (`CONTRIBUTING.md` step 2).
 - Plain language first for newer players (define "honour", "affliction", "max res") per `poe2-core`.
