@@ -65,8 +65,9 @@ needs it:
   instead.
 - **By term:** one call for the lines under every other heading, and for every lettered patch and
   hotfix since: `patch_notes(since=<patch>, search=[<terms>])`. It includes the launch thread itself.
-  `matched: 0` means a thread was read and nothing matched; a thread with `error` wasn't read — name
-  it and lower confidence. A cold read takes a minute or two, so tell the player you're reading the
+  Only threads with a matching line come back; `threadsRead` counts every thread read, so a thread
+  that's missing was read and nothing matched. A thread with `error` wasn't read — name it and lower
+  confidence. A cold read takes a minute or two, so tell the player you're reading the
   notes first.
 
 - **Knowledge.** Call `get_knowledge` for each topic and read its `patch`/`refreshed`:

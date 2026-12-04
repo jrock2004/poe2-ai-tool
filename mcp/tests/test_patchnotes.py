@@ -292,7 +292,43 @@ def test_patch_notes_tool_searches_every_thread_since_a_version(monkeypatch):
     assert by_title["0.5.5 Patch Notes"]["matched"] == 1 and by_title["0.5.5 Patch Notes"]["total"] == 10
     assert "lines" not in by_title["0.5.5 Hotfix 3"] and "503" in by_title["0.5.5 Hotfix 3"]["error"]
     assert out["matched"] == 5  # one line in each thread that was read
+    assert out["threadsRead"] == 5  # every listed thread but the one that failed
     assert "ageSeconds" in out
+
+
+def test_a_search_leaves_out_threads_with_no_matching_line_but_counts_them(monkeypatch):
+    # Over the whole history most threads match nothing; listing each one empty made up most of a reply.
+    from poe2_mcp import server
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path == "/forum/view-forum/2212":
+            return httpx.Response(200, text=INDEX_1)
+        if path == "/forum/view-forum/2212/page/2":
+            return httpx.Response(200, text=INDEX_2)
+        if path == "/forum/view-thread/4001313/filter-account-type/staff":
+            return httpx.Response(503)
+        if path == "/forum/view-thread/4000864/filter-account-type/staff":  # 0.5.5 Patch Notes
+            return httpx.Response(200, text=THREAD)
+        return httpx.Response(200, text=THREAD.replace("Quiver", "Bow").replace("quiver", "bow"))
+
+    monkeypatch.setattr(server, "_patch_notes", PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(handler)))
+    out = asyncio.run(server.patch_notes(since="0.5.0", search=["quivers"]))
+    assert [t["title"] for t in out["threads"]] == ["0.5.5 Hotfix 3", "0.5.5 Patch Notes"]  # an error is kept
+    assert "error" in out["threads"][0] and out["threads"][1]["matched"] == 1
+    assert (out["matched"], out["threadsRead"]) == (1, 5)
+
+
+def test_a_search_that_matches_nothing_anywhere_says_how_many_threads_it_read(monkeypatch):
+    from poe2_mcp import server
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        page = {"/forum/view-forum/2212": INDEX_1, "/forum/view-forum/2212/page/2": INDEX_2}.get(request.url.path)
+        return httpx.Response(200, text=page or THREAD)
+
+    monkeypatch.setattr(server, "_patch_notes", PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(handler)))
+    out = asyncio.run(server.patch_notes(since="0.5.0", search=["no such words"]))
+    assert (out["threads"], out["matched"], out["threadsRead"]) == ([], 0, 6)
 
 
 def test_patch_notes_tool_lists_threads_without_reading_them_when_nothing_is_searched(monkeypatch):

@@ -812,9 +812,10 @@ async def patch_notes(
     "hotfix", or "other" (restarts, maintenance); `kinds` keeps only those kinds. Early Access launched
     without a 0.1.0 notes thread, so since="0.1.0" reaches the oldest notes there are. With `search` or
     `sections` too, every listed thread is
-    read and filtered as below: each gets {lines, matched, total} -- matched 0 means it was read and
-    nothing matched -- or `error` if it couldn't be read, and the top-level `matched` counts every line
-    kept. One call covers a whole gap; a cold cache reads about a thread a second.
+    read and filtered as below, and only the threads with a line kept come back, each with {lines,
+    matched, total}, plus any that couldn't be read, with `error`. `threadsRead` counts every thread read,
+    kept or not, and the top-level `matched` every line kept. One call covers a whole gap; a cold cache
+    reads about a thread a second.
 
     With `version` -- a version ("0.5.0", "0.5.5b": its Patch Notes thread), an exact thread title
     ("0.5.5 Hotfix 3"), or a thread id: that thread's {title, version, kind, url, threadId, posted,
@@ -844,7 +845,7 @@ async def patch_notes(
                 listed = Fetched(body=[t for t in listed.body if t["kind"] in kinds], fetched_at=listed.fetched_at)
             if not (search or sections):
                 return {"threads": listed.body, **freshness(listed)}
-            threads, fetches = [], [listed]
+            threads, fetches, read_count = [], [listed], 0
             for entry in listed.body:
                 try:
                     read = await _patch_notes.thread(entry["threadId"])
@@ -852,9 +853,12 @@ async def patch_notes(
                     threads.append({**entry, "error": str(e)})
                     continue
                 fetches.append(read)
+                read_count += 1
                 lines = kept(read.body["lines"])
-                threads.append({**entry, "lines": lines, "matched": len(lines), "total": len(read.body["lines"])})
-            return {"threads": threads, "matched": sum(t.get("matched", 0) for t in threads), **freshness(*fetches)}
+                if lines:  # over a long gap most threads match nothing; listing them all swamped the reply
+                    threads.append({**entry, "lines": lines, "matched": len(lines), "total": len(read.body["lines"])})
+            return {"threads": threads, "matched": sum(t.get("matched", 0) for t in threads),
+                    "threadsRead": read_count, **freshness(*fetches)}
         fetched = await _patch_notes.thread(version)
     except (LookupError, ValueError, RuntimeError, httpx.HTTPError) as e:
         return {"error": str(e)}

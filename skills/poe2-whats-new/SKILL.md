@@ -54,9 +54,9 @@ fails).
   league heading; its overview and its headings say what it changed. Read any other section with
   `sections` when a headline needs it. Never read a content update whole — 0.5.0 runs to ~900 lines.
 - **Build lines** — one call for the whole gap: `patch_notes(since=<the patch they last played>,
-  search=<the build's terms>)`. Every thread comes back with its matching `lines`; `matched: 0` means
-  it was read and nothing named the build, and a thread with `error` wasn't read — name it, and lower
-  confidence. A cold read takes a minute or two, so tell the player you're reading the notes first.
+  search=<the build's terms>)`. Only threads with a matching line come back, with their `lines`;
+  `threadsRead` counts every thread read, so one that's missing was read and nothing named the build. A
+  thread with `error` wasn't read — name it, and lower confidence. A cold read takes a minute or two, so tell the player you're reading the notes first.
 - **The ascendancy's own changes** — a second call for the gap: `patch_notes(since=<the patch they
   last played>, sections=[<the ascendancy>])`. Its changes sit under a heading with its name
   ("Ascendancy Changes / Pathfinder") in lines that don't repeat it, so the search above misses them.
