@@ -9,10 +9,10 @@ Every answer ends with a band and a one-line reason. Example:
 |---|---|---|
 | Data freshness | fetched just now / cache < 5 min | stale or unknown age |
 | Sample size | enough comparable listings (see thresholds below) | few (1–3) or zero (extrapolating) |
-| Price spread | cheapest listings cluster tightly | a wide range, or a lone cheap outlier |
+| Price spread | cheapest listings cluster tightly (currency: an exchange range up to 3×) | a wide range, or a lone cheap outlier |
 | Input certainty | real character/currency from a PoB code or a confirmed screenshot | guessed or assumed inputs |
 | Knowledge recency | knowledge file matches the live patch | possibly stale (patch changed) |
-| Source agreement (currency) | poe2scout's price falls inside the exchange's last hour | poe2scout far outside it |
+| Source agreement (currency) | poe2scout's price falls inside the exchange's last hour | poe2scout far outside it, when the exchange is thin (volume < 50) |
 
 *(The only two price sources are poe2scout and GGG's Currency Exchange, and only for currency. Don't
 claim agreement with anything else.)*
@@ -54,8 +54,8 @@ These thresholds are starting defaults; tune them here, not in individual skills
 | Currency volatility | `trend.changePctVsDivine` (7-day) | within ±10% | ±10–30% | beyond ±30% |
 | Freshness | `ageSeconds` (every market tool) | ≤ 300 | 300–3,600 | > 3,600 → re-query first |
 | Exchange volume | `exchange.volume` (units traded, last hour) | ≥ 50 | 10–49 | < 10 |
-| Exchange range | `exchange.highExalted` ÷ `exchange.lowExalted`, scored only at volume ≥ 10 | ≤ 3 | 3–5 | > 5 |
-| Source agreement | `priceExalted` vs `exchange` low–high | within 1.5× of the range | 1.5–3× | > 3× outside |
+| Exchange range | `exchange.highExalted` ÷ `exchange.lowExalted`, scored only at volume ≥ 10; this is currency's spread, not the rares row | ≤ 3 | 3–5 | > 5 |
+| Source agreement | `priceExalted` vs `exchange` low–high, scored only at `exchange.volume` < 50 | within 1.5× of the range | 1.5–3× | > 3× outside |
 | Move agreement | `changePctVsDivine` vs the `exchange` one | same way, within 15 points | same way | opposite ways |
 | Conversion coverage | `priceStats.unconvertedCurrencies` | empty | some, < 25% of `count` | ≥ 25% of `count` |
 
