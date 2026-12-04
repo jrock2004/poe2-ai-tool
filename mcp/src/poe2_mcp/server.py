@@ -1303,13 +1303,16 @@ async def game_log(sessions: int = 1, folder: str | None = None) -> dict[str, An
     {area, areaId, areaLevel, at}, "character": {name, class, level, at}}, "sessionsRead", "sessions":
     [{start, end, startedBy ("launch", "idle", "readStart"), character, class, levelFrom, levelTo,
     deaths: [{at, character, area, areaId}], areas: [{area, areaId, areaLevel, enteredAt, minutes}],
-    rewards: [{at, area, text}]}]}. Times are the player's local time. "no-log" (`checked`, or `error`
+    rewards: [{at, area, text}], maps: [{area, areaId, areaLevel, seed, startedAt, endedAt, entries, minutes,
+    deaths: [{at, character}]}]}]}. A map run is one map's entries (1, plus each time back in through a
+    portal) until another map opens. Times are the player's local time. "no-log" (`checked`, or `error`
     for a folder with no log) when it isn't found; "unreadable" (`error`) when it can't be read.
 
     What the log can't say: which character was picked at login (only a level-up or death names one, so
     `current.character` may be from before the latest launch -- compare its `at`), skill use, kills,
     loot, or what killed the player. Deaths, level-ups and rewards are read from English text: with
-    `englishText` false they come back empty, not because none happened. Map runs aren't grouped yet.
+    `englishText` false they come back empty, not because none happened. Nothing marks a map finished,
+    and league mechanics in a map (Ritual, Expedition) aren't logged.
     Only the log's last 32 MB is read (`coveredFrom`). Local file only, no network.
     """
     root = store.data_dir()

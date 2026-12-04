@@ -15,7 +15,13 @@ What PoE2 writes (checked against a real 0.5 log, English client):
 - Skill use, kills and loot write nothing.
 
 A session is one game launch, split again after `idle_minutes` with no line at all (MapWatch's rule: the
-player walked away). Map runs aren't grouped yet -- no PoE2 map has been seen in a log to model them on.
+player walked away).
+
+Maps (checked against a real 0.5 map): a map's id starts "Map" (`MapFlotsam`), and every entry -- the first
+and each one back through a portal -- generates it again with the map's own seed; a hideout or town always
+has seed 1. So a run is a map's entries with one id and seed, until another map opens. No line says a map is
+finished, and league mechanics run in it (Ritual, Expedition) write at most an NPC's voice line, so neither
+is read.
 """
 from __future__ import annotations
 
@@ -28,7 +34,8 @@ IDLE_MINUTES = 30
 
 _LINE = re.compile(r"(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) (?:\d+ \S+ \[[^\]]*\] )?(.*)")
 _OPENING = "***** LOG FILE OPENING *****"
-_AREA = re.compile(r'Generating level (\d+) area "([^"]+)"')
+_AREA = re.compile(r'Generating level (\d+) area "([^"]+)"(?: with seed (\d+))?')
+_MAP_PREFIX = "Map"
 _SCENE = re.compile(r"\[SCENE\] Set Source \[(.*)\]$")
 _LOADING = re.compile(r"\[LOADING SCREEN\] \(.*\) Duration = ([\d.]+) seconds")
 _LEVEL = re.compile(r": (\S+) \(([^)]+)\) is now level (\d+)$")
@@ -53,7 +60,9 @@ def read_log(lines: Iterable[str], *, sessions: int = 1, idle_minutes: int = IDL
     read began inside it), "character" (the last seen levelling or dying), "class", "levelFrom", "levelTo"
     (from that character's level-ups; None without any), "deaths": [{at, character, area, areaId}],
     "areas": [{area, areaId, areaLevel, enteredAt, minutes (to the next area or the session's end, less the
-    loading screen)}], "rewards": [{at, area, text}]}. Times are local, "YYYY-MM-DDTHH:MM:SS".
+    loading screen)}], "rewards": [{at, area, text}], "maps": [{area, areaId, areaLevel, seed, startedAt,
+    endedAt (when its last entry was left), entries (1, plus each time back in through a portal), minutes
+    (inside it, less loading screens), deaths: [{at, character}]}]}. Times are local, "YYYY-MM-DDTHH:MM:SS".
     """
     found: list[_Session] = []
     session: _Session | None = None
@@ -89,7 +98,8 @@ def read_log(lines: Iterable[str], *, sessions: int = 1, idle_minutes: int = IDL
             continue
         area = _AREA.match(body)
         if area:
-            current_area = session.enter(at, int(area.group(1)), area.group(2))
+            seed = int(area.group(3)) if area.group(3) else None
+            current_area = session.enter(at, int(area.group(1)), area.group(2), seed)
             continue
         scene = _SCENE.match(body)
         if scene and scene.group(1) not in _NO_SCENE:
@@ -132,12 +142,13 @@ class _Session:
         self.areas: list[dict[str, Any]] = []
         self.levels: list[dict[str, Any]] = []
         self.deaths: list[dict[str, Any]] = []
+        self.death_areas: list[int] = []  # the index in areas each death happened in, -1 before any
         self.rewards: list[dict[str, Any]] = []
         self.last_seen: str | None = None
 
-    def enter(self, at: datetime, level: int, area_id: str) -> dict[str, Any]:
-        area = {"area": None, "areaId": area_id, "areaLevel": level, "at": at, "loading": 0.0, "named": False,
-                "loaded": False}
+    def enter(self, at: datetime, level: int, area_id: str, seed: int | None = None) -> dict[str, Any]:
+        area = {"area": None, "areaId": area_id, "areaLevel": level, "seed": seed, "at": at, "loading": 0.0,
+                "named": False, "loaded": False}
         self.areas.append(area)
         return area
 
@@ -162,6 +173,7 @@ class _Session:
         if slain:
             event = {"at": at, "character": slain.group(1), "area": where["area"], "areaId": where["areaId"]}
             self.deaths.append(event)
+            self.death_areas.append(len(self.areas) - 1)
             self.last_seen = event["character"]
             return event
         reward = _REWARD.match(body)
@@ -174,11 +186,24 @@ class _Session:
     def summary(self) -> dict[str, Any]:
         mine = [level for level in self.levels if level["name"] == self.last_seen]
         areas = []
+        runs: list[dict[str, Any]] = []
         for i, area in enumerate(self.areas):
             until = self.areas[i + 1]["at"] if i + 1 < len(self.areas) else self.end
             seconds = max(0.0, (until - area["at"]).total_seconds() - area["loading"])
             areas.append({"area": area["area"], "areaId": area["areaId"], "areaLevel": area["areaLevel"],
                           "enteredAt": _iso(area["at"]), "minutes": round(seconds / 60, 1)})
+            if area["areaId"].startswith(_MAP_PREFIX):
+                run = runs[-1] if runs else None
+                if run is None or (run["areaId"], run["seed"]) != (area["areaId"], area["seed"]):
+                    run = {"area": area["area"], "areaId": area["areaId"], "areaLevel": area["areaLevel"],
+                           "seed": area["seed"], "startedAt": area["at"], "entries": 0, "seconds": 0.0,
+                           "indexes": []}
+                    runs.append(run)
+                run["area"] = run["area"] or area["area"]
+                run["entries"] += 1
+                run["seconds"] += seconds
+                run["endedAt"] = until
+                run["indexes"].append(i)
         return {
             "start": _iso(self.start), "end": _iso(self.end), "startedBy": self.started_by,
             "character": self.last_seen, "class": mine[-1]["class"] if mine else None,
@@ -186,4 +211,12 @@ class _Session:
             "deaths": [{**d, "at": _iso(d["at"])} for d in self.deaths],
             "areas": areas,
             "rewards": [{**r, "at": _iso(r["at"])} for r in self.rewards],
+            "maps": [self._run(run) for run in runs],
         }
+
+    def _run(self, run: dict[str, Any]) -> dict[str, Any]:
+        deaths = [{"at": _iso(death["at"]), "character": death["character"]}
+                  for death, where in zip(self.deaths, self.death_areas) if where in run["indexes"]]
+        return {"area": run["area"], "areaId": run["areaId"], "areaLevel": run["areaLevel"], "seed": run["seed"],
+                "startedAt": _iso(run["startedAt"]), "endedAt": _iso(run["endedAt"]), "entries": run["entries"],
+                "minutes": round(run["seconds"] / 60, 1), "deaths": deaths}

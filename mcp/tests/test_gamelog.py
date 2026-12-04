@@ -175,3 +175,82 @@ def test_an_empty_read_has_nothing_in_it():
 def test_lines_that_are_not_log_lines_are_skipped(junk):
     lines = [junk, _line("2026/11/25 10:00:00", ": ExampleWitch (Witch) is now level 2")]
     assert read_log(lines)["current"]["character"]["level"] == 2
+
+
+# Map runs. The fixture is a real 0.5 map, chat and addresses left out: Flotsam (area level 79) opened from
+# the hideout, left twice for the hideout and re-entered through its portals. Every entry generates the
+# area again with the map's own seed; a hideout or town always has seed 1. No line says a map is done, and
+# the league mechanics run in it (a Ritual, an Expedition) left at most an NPC's voice line.
+
+MAP_FIXTURE = Path(__file__).parent / "gamelog" / "Client-map.txt"
+
+
+def _map_session() -> dict:
+    return read_log(MAP_FIXTURE.read_text(encoding="utf-8").splitlines())["sessions"][0]
+
+
+def test_a_map_reentered_through_its_portals_is_one_run():
+    assert _map_session()["maps"] == [{
+        "area": "Flotsam", "areaId": "MapFlotsam", "areaLevel": 79, "seed": 1539052967,
+        "startedAt": "2026-12-04T11:19:32", "endedAt": "2026-12-04T11:32:42",
+        "entries": 3, "minutes": 12.0, "deaths": [],
+    }]
+
+
+def test_the_map_is_still_listed_with_the_other_areas():
+    areas = _map_session()["areas"]
+    assert [a["areaId"] for a in areas].count("MapFlotsam") == 3
+
+
+def _map(at: str, area_id: str, seed: int, level: int = 79) -> str:
+    return _line(at, f'Generating level {level} area "{area_id}" with seed {seed}')
+
+
+def _hideout(at: str) -> str:
+    return _line(at, 'Generating level 65 area "HideoutBlankMountain" with seed 1')
+
+
+def test_a_new_seed_is_a_new_run_even_on_the_same_map():
+    lines = [_map("2026/12/04 10:00:00", "MapFlotsam", 11), _hideout("2026/12/04 10:05:00"),
+             _map("2026/12/04 10:06:00", "MapFlotsam", 22), _hideout("2026/12/04 10:10:00")]
+    maps = read_log(lines)["sessions"][0]["maps"]
+    assert [(m["seed"], m["entries"], m["minutes"]) for m in maps] == [(11, 1, 5.0), (22, 1, 4.0)]
+
+
+def test_a_run_ends_when_another_map_opens():
+    lines = [_map("2026/12/04 10:00:00", "MapFlotsam", 11), _hideout("2026/12/04 10:05:00"),
+             _map("2026/12/04 10:06:00", "MapCrypt", 33, 80), _hideout("2026/12/04 10:10:00"),
+             _map("2026/12/04 10:11:00", "MapFlotsam", 11), _hideout("2026/12/04 10:12:00")]
+    maps = read_log(lines)["sessions"][0]["maps"]
+    # Back into Flotsam's seed after another map: its portals are gone in game, so it's counted as a new run.
+    assert [(m["areaId"], m["entries"]) for m in maps] == [("MapFlotsam", 1), ("MapCrypt", 1), ("MapFlotsam", 1)]
+
+
+def test_a_map_left_open_at_the_sessions_end_runs_to_its_last_line():
+    lines = [_map("2026/12/04 10:00:00", "MapFlotsam", 11), _line("2026/12/04 10:03:00", ": 3 Items identified")]
+    [run] = read_log(lines)["sessions"][0]["maps"]
+    assert (run["endedAt"], run["minutes"]) == ("2026-12-04T10:03:00", 3.0)
+
+
+def test_deaths_in_a_map_go_to_its_run_and_deaths_elsewhere_dont():
+    lines = [_map("2026/12/04 10:00:00", "MapFlotsam", 11),
+             _line("2026/12/04 10:02:00", ": ExampleLich has been slain."),
+             _hideout("2026/12/04 10:02:05"),
+             _line("2026/12/04 10:03:00", ": ExampleLich has been slain."),
+             _map("2026/12/04 10:04:00", "MapFlotsam", 11),
+             _line("2026/12/04 10:06:00", ": ExampleLich has been slain."),
+             _hideout("2026/12/04 10:07:00")]
+    session = read_log(lines)["sessions"][0]
+    [run] = session["maps"]
+    assert run["entries"] == 2
+    assert run["deaths"] == [{"at": "2026-12-04T10:02:00", "character": "ExampleLich"},
+                             {"at": "2026-12-04T10:06:00", "character": "ExampleLich"}]
+    assert len(session["deaths"]) == 3
+
+
+def test_campaign_hideout_and_trial_areas_are_not_maps():
+    lines = [_line("2026/12/04 10:00:00", 'Generating level 2 area "G1_2" with seed 5'),
+             _hideout("2026/12/04 10:01:00"),
+             _line("2026/12/04 10:02:00", 'Generating level 65 area "Sanctum_1" with seed 9'),
+             _line("2026/12/04 10:03:00", 'Generating level 15 area "G1_town" with seed 1')]
+    assert read_log(lines)["sessions"][0]["maps"] == []

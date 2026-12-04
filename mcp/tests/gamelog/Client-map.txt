@@ -1,0 +1,40 @@
+2026/12/04 11:18:36 237410093 4f3e4d2c [INFO Client 29728] Async connecting to login.example:21268
+2026/12/04 11:18:46 237420375 2caa2359 [DEBUG Client 29728] Client-Safe Instance ID = 2270750918
+2026/12/04 11:18:46 237420375 2caa22f9 [DEBUG Client 29728] Generating level 65 area "HideoutBlankMountain" with seed 1
+2026/12/04 11:18:46 237420468 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Alpine Plateau Hideout]
+2026/12/04 11:18:50 237423843 4cba6a95 [INFO Client 29728] [LOADING SCREEN] (Alpine Plateau Hideout) Duration = 3.53659 seconds
+2026/12/04 11:19:04 237438265 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Atlas]
+2026/12/04 11:19:27 237461687 7fbd1225 [INFO Client 29728] [SCENE] Set Source [(null)]
+2026/12/04 11:19:27 237461687 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Alpine Plateau Hideout]
+2026/12/04 11:19:32 237466187 2caa2359 [DEBUG Client 29728] Client-Safe Instance ID = 2105249863
+2026/12/04 11:19:32 237466187 2caa22f9 [DEBUG Client 29728] Generating level 79 area "MapFlotsam" with seed 1539052967
+2026/12/04 11:19:32 237466546 7fbd1225 [INFO Client 29728] [SCENE] Set Source [(null)]
+2026/12/04 11:19:32 237466546 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Flotsam]
+2026/12/04 11:19:36 237470343 4cba6a95 [INFO Client 29728] [LOADING SCREEN] (Flotsam) Duration = 4.22891 seconds
+2026/12/04 11:19:45 237479640 3ef23348 [INFO Client 29728] The Raven: Your reflection reveals monsters.
+2026/12/04 11:26:06 237860406 3ef23348 [INFO Client 29728] Malgor, the Nautilord: None may leave this accursed island!
+2026/12/04 11:26:30 237884578 2caa2359 [DEBUG Client 29728] Client-Safe Instance ID = 446455151
+2026/12/04 11:26:30 237884578 2caa22f9 [DEBUG Client 29728] Generating level 65 area "HideoutBlankMountain" with seed 1
+2026/12/04 11:26:30 237884625 7fbd1225 [INFO Client 29728] [SCENE] Set Source [(null)]
+2026/12/04 11:26:30 237884625 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Alpine Plateau Hideout]
+2026/12/04 11:26:32 237886031 4cba6a95 [INFO Client 29728] [LOADING SCREEN] (Alpine Plateau Hideout) Duration = 1.51162 seconds
+2026/12/04 11:26:41 237895000 3ef23348 [INFO Client 29728] : 12 Items identified
+2026/12/04 11:26:55 237908906 3ef23348 [INFO Client 29728] : Trade accepted.
+2026/12/04 11:26:56 237910468 2caa2359 [DEBUG Client 29728] Client-Safe Instance ID = 2105249863
+2026/12/04 11:26:56 237910468 2caa22f9 [DEBUG Client 29728] Generating level 79 area "MapFlotsam" with seed 1539052967
+2026/12/04 11:26:56 237910593 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Flotsam]
+2026/12/04 11:26:57 237911546 4cba6a95 [INFO Client 29728] [LOADING SCREEN] (Flotsam) Duration = 1.15046 seconds
+2026/12/04 11:27:06 237920546 2caa2359 [DEBUG Client 29728] Client-Safe Instance ID = 446455151
+2026/12/04 11:27:06 237920546 2caa22f9 [DEBUG Client 29728] Generating level 65 area "HideoutBlankMountain" with seed 1
+2026/12/04 11:27:06 237920640 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Alpine Plateau Hideout]
+2026/12/04 11:27:07 237921515 4cba6a95 [INFO Client 29728] [LOADING SCREEN] (Alpine Plateau Hideout) Duration = 1.01746 seconds
+2026/12/04 11:27:41 237954843 2caa22f9 [DEBUG Client 29728] Generating level 79 area "MapFlotsam" with seed 1539052967
+2026/12/04 11:27:41 237954843 7fbd1225 [INFO Client 29728] [SCENE] Set Source [(null)]
+2026/12/04 11:27:41 237954843 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Flotsam]
+2026/12/04 11:27:42 237955000 4cba6a95 [INFO Client 29728] [LOADING SCREEN] (Flotsam) Duration = 1.02147 seconds
+2026/12/04 11:32:35 238249000 3ef23348 [INFO Client 29728] The King in the Mists: It is... acknowledged.
+2026/12/04 11:32:42 238256546 2caa2359 [DEBUG Client 29728] Client-Safe Instance ID = 3963877837
+2026/12/04 11:32:42 238256546 2caa22f9 [DEBUG Client 29728] Generating level 65 area "HideoutBlankMountain" with seed 1
+2026/12/04 11:32:42 238256546 7fbd1225 [INFO Client 29728] [SCENE] Set Source [Alpine Plateau Hideout]
+2026/12/04 11:32:43 238257000 4cba6a95 [INFO Client 29728] [LOADING SCREEN] (Alpine Plateau Hideout) Duration = 1.20525 seconds
+2026/12/04 11:33:10 238284000 3ef23348 [INFO Client 29728] : 7 Items identified
