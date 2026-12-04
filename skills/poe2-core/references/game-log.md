@@ -1,7 +1,7 @@
 # The game log (`game_log`)
 
 The game writes a log of what the player does as they play. `game_log` reads it and returns facts:
-where the player is, the last character it saw level up, and each recent play session's areas,
+where the player is, the last character it saw level up, and each recent play session's areas, map runs,
 level-ups, deaths and quest rewards. Read it **before asking the player** for their level, act or
 recent progress: when the log answers, don't ask.
 
@@ -13,13 +13,14 @@ recent progress: when the log answers, don't ask.
 | A character's name, class and level, **each time it levels up** | Skills used, kills, loot, damage |
 | Each death: who, when, where | What killed them |
 | Quest rewards as the game announced them ("+10% to Cold Resistance", "2 Passive Skill Points") | Anything before `coveredFrom` (only the log's end is read; players also delete it) |
+| Each map run: which map, its area level, how many times they went in, minutes inside, deaths there | Whether a map was finished, or which league mechanics were run in it (Ritual, Expedition, Breach…) |
 
 - **`class` is the ascendancy once the character has one**: a Witch's level-ups read "Witch" until they
   ascend and "Lich" after.
 - **Area ids** seen so far: `G<n>_…` is Act n of the campaign (`G1_2` Clearfell, `G2_4_1` Keth), its
   town `G<n>_town`; `P<n>_…` an Interlude; `Hideout…` a hideout (always area level 65, whatever the
-  character's level); `Sanctum_…` the Trial of the Sekhemas. Map areas haven't been seen yet, so an id
-  you don't recognise is "an area I can't place", not a guess.
+  character's level); `Sanctum_…` the Trial of the Sekhemas; `Map<Name>` a map (`MapFlotsam`). An id you don't
+  recognise is "an area I can't place", not a guess.
 - A town's `areaLevel` is the level of the act's highest area, not the character's.
 
 ## Is it this character?
@@ -51,4 +52,16 @@ character was taken. A reward missing from the log is **not** proof it was misse
   only read in English: they come back empty. Say the log can't show them, not that none happened.
 - **No `current.character`** — nothing levelled up in what was read. Ask, as before.
 
-Map runs aren't counted yet. Don't count maps from area entries yourself.
+## Map runs
+
+A session's `maps` lists its map runs, oldest first: `area`, `areaLevel`, `entries`, `minutes`, `deaths`.
+`entries` is 1 plus each time the player went back in through a portal, so `entries - 1` is portals used.
+`minutes` is time inside the map, not counting the hideout trips in between. Use these; don't count maps
+from `areas` yourself.
+
+- **A run isn't a finished map.** Nothing in the log says a map was completed; a run only ends when
+  another map opens or the session does. Say "ran", never "cleared".
+- **No mechanics.** What they did inside (Ritual, Expedition, Breach, bosses) isn't logged. Ask if the
+  answer needs it; never infer it from the map or from NPC lines.
+- **Deaths per map** are what the log shows of risk: several in one map is worth pointing out, but what
+  killed them isn't logged.
