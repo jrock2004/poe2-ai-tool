@@ -1216,10 +1216,14 @@ _NO_ITEM_SNAPSHOT = {"valid": False, "error": "no item snapshot is installed",
 @mcp.tool()
 async def mod_tiers(base: str, search: str | None = None, item_level: int | None = None) -> dict[str, Any]:
     """Which mods a Path of Exile 2 base can roll, from the game's own data: each mod family with its
-    side (prefix/suffix) and every tier's name, text and the item level it needs.
+    side (prefix/suffix) and every tier's name, text and the item level it needs. Gear, waystones and
+    tablets.
 
-    base: the item's base type as its item text names it, e.g. 'Rusted Greathelm' (any case). An unknown
-    name returns `suggestions`; a name with several variants returns each, with its requirements.
+    base: the item's base type as its item text names it, e.g. 'Rusted Greathelm', 'Waystone (Tier 15)'
+    or 'Ritual Tablet' (any case). An unknown name returns `suggestions`; a name with several variants
+    returns each, with its requirements. A waystone rolls its tier band's mods (T1-5, T6-10, T11-15,
+    T16), not by item level: each of its mods' `itemLevel` is 1, and its `text` is the whole mod -- what
+    it does to the map and what it pays ("25% more Waystones found in Area", "10% more Pack size").
     search: optional; part of a tier's text or a family's name, e.g. 'fire resistance' or 'minion'. A
     found base with no matching family means that mod can't roll on it.
     item_level: optional; the item's item level -- each tier then says whether it `canRoll` there.

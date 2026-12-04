@@ -247,6 +247,96 @@ def test_build_items_keeps_same_named_variants_that_roll_different_pools():
     assert garb[0]["group"] != garb[1]["group"]
 
 
+# Waystones and tablets, from the same export: a waystone's pool is set by its tier band (T11-15 here), not by
+# item level -- every map mod's required level is 1 -- and the export has no requirements for either.
+WAYSTONE = "Metadata/Items/Maps/MapKeyTier"
+RITUAL_TABLET = "Metadata/Items/TowerAugment/RitualAugment"
+MAP_MODS_BY_BASE = {
+    "Waystones": {
+        "high_level_map,map_key_high,map,default": {
+            "bases": [WAYSTONE + "14", WAYSTONE + "15"],
+            "mods": {
+                "prefix": {"MapMonsterDamageAsFire": {"MapMonsterDamageAsFire3": 1}},
+                "suffix": {"MapPlayerMaximumResists": {"MapPlayerMaximumResists3": 1}},
+                "unique": {"MapTwoBossesMapWorlds": {"MapTwoBossesMapWorlds": 1}},
+                "expedition_logbook": {"MapExpeditionChestCount": {"MapExpeditionChestCount____": 1}},
+            },
+            "conditional_mods": None,
+        },
+    },
+    "Tablet": {
+        "tower_augment_ritual,tower_augment,tower_augment,default": {
+            "bases": [RITUAL_TABLET],
+            "mods": {
+                "unique": {"MapDroppedItemQuantityIncrease": {"TowerDroppedItemQuantityIncrease1": 1}},
+                "prefix": {"MapPackSizeIncrease": {"TowerPackSizeIncrease1": 1}},
+                "suffix": {"MapAdditionalShrine": {"TowerAdditionalShrine1": 1}},
+            },
+            "conditional_mods": None,
+        },
+    },
+}
+MAP_MODS = {
+    "MapMonsterDamageAsFire3": _mod(
+        "Infernal", "prefix", 1, "MapMonsterDamageAsFire",
+        "Monsters deal (15-19)% of Damage as Extra Fire\n15% more [Waystone|Waystones] found in Area\n"
+        "Monsters have 16% more [MonsterEffectiveness|Effectiveness]"),
+    "MapPlayerMaximumResists3": _mod(
+        "of Exposure", "suffix", 1, "MapPlayerMaximumResists",
+        "-(8-6)% maximum Player Resistances\n25% more [Waystone|Waystones] found in Area\n10% more Pack size"),
+    "TowerPackSizeIncrease1": _mod("Breeding", "prefix", 1, "MapPackSizeIncrease", "(5-7)% increased Pack Size in Map"),
+    "TowerAdditionalShrine1": _mod("of the Devoted", "suffix", 1, "MapAdditionalShrine",
+                                   "Map contains an additional [Shrine]"),
+}
+MAP_BASE_ITEMS = {
+    WAYSTONE + "14": {**_base("Waystone (Tier 14)", "Map", 1), "requirements": None},
+    WAYSTONE + "15": {**_base("Waystone (Tier 15)", "Map", 1), "requirements": None},
+    RITUAL_TABLET: {**_base("Ritual Tablet", "TowerAugmentation", 1), "requirements": None},
+}
+
+
+def _map_items():
+    return build_items({**MODS_BY_BASE, **MAP_MODS_BY_BASE}, {**MODS, **MAP_MODS}, {**BASE_ITEMS, **MAP_BASE_ITEMS})
+
+
+def test_build_items_takes_waystones_by_their_tier_bands_pool():
+    items = _map_items()
+    assert items["bases"]["Waystone (Tier 15)"] == [
+        {"class": "Waystones", "group": items["bases"]["Waystone (Tier 15)"][0]["group"],
+         "requirements": {"level": 0, "str": 0, "dex": 0, "int": 0}}]
+    assert _pool(items, "Waystone (Tier 15)") == {
+        "prefix": {"MapMonsterDamageAsFire": ["MapMonsterDamageAsFire3"]},
+        "suffix": {"MapPlayerMaximumResists": ["MapPlayerMaximumResists3"]},
+    }
+    assert _pool(items, "Waystone (Tier 14)") == _pool(items, "Waystone (Tier 15)")  # one band, one pool
+
+
+def test_build_items_keeps_a_waystone_mods_whole_text_cost_and_reward():
+    assert _map_items()["mods"]["MapPlayerMaximumResists3"]["text"] == (
+        "-(8-6)% maximum Player Resistances\n25% more Waystones found in Area\n10% more Pack size")
+
+
+def test_build_items_takes_a_tablets_prefixes_and_suffixes():
+    items = _map_items()
+    assert items["bases"]["Ritual Tablet"][0]["class"] == "Tablet"
+    assert _pool(items, "Ritual Tablet") == {
+        "prefix": {"MapPackSizeIncrease": ["TowerPackSizeIncrease1"]},
+        "suffix": {"MapAdditionalShrine": ["TowerAdditionalShrine1"]},
+    }
+
+
+def test_build_items_leaves_out_unique_and_logbook_map_mods():
+    mods = _map_items()["mods"]
+    assert "MapTwoBossesMapWorlds" not in mods and "MapExpeditionChestCount____" not in mods
+    assert "TowerDroppedItemQuantityIncrease1" not in mods
+
+
+def test_mod_tiers_lists_a_waystones_mods():
+    result = mod_tiers({**_map_items(), "patch": "0.5.5"}, "waystone (tier 15)", search="resistances")
+    assert result["base"] == "Waystone (Tier 15)"
+    assert [f["family"] for f in result["variants"][0]["families"]] == ["MapPlayerMaximumResists"]
+
+
 @pytest.mark.parametrize("drop", ["mods", "base_items"])
 def test_build_items_refuses_a_reference_it_cant_resolve(drop):
     # A tier or base the other file doesn't have means the export changed shape: fail, don't guess.
@@ -1209,6 +1299,7 @@ def test_newest_snapshot_picks_the_highest_patch():
 def test_load_items_reads_the_committed_snapshot_once():
     items = load_items()
     assert items["patch"] == "0.5.5" and "Rusted Greathelm" in items["bases"]
+    assert "Waystone (Tier 16)" in items["bases"] and "Ritual Tablet" in items["bases"]
     assert "Chaos Orb" in items["texts"] and "Orb of Scouring" not in items["texts"]  # a PoE1 leftover
     assert items["texts"]["Greater Essence of the Body"]["adds"]
     assert items["texts"]["Lesser Robust Rune"]["adds"]

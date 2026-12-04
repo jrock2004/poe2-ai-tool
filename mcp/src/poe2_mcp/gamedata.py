@@ -42,6 +42,10 @@ PLAYER_CLASSES = (
     "Shields", "Spears", "Staves", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces",
     "Two Hand Swords", "Wands",
 )
+# What a player puts in the map device that rolls prefixes/suffixes. A waystone's pool is set by its tier band
+# (T1-5, T6-10, T11-15, T16), not by item level: every map mod's level is 1.
+MAP_CLASSES = ("Tablet", "Waystones")
+ITEM_CLASSES = PLAYER_CLASSES + MAP_CLASSES
 _SIDES = ("prefix", "suffix")
 RAW_HOST = "https://raw.githubusercontent.com"
 EXPORT_REPO = "repoe-fork/poe2"
@@ -81,7 +85,7 @@ def build_items(
     mods_by_base: dict[str, Any],
     mods: dict[str, Any],
     base_items: dict[str, Any],
-    classes: tuple[str, ...] = PLAYER_CLASSES,
+    classes: tuple[str, ...] = ITEM_CLASSES,
 ) -> dict[str, Any]:
     """The item snapshot from the parsed export files. Pure.
 
@@ -94,8 +98,9 @@ def build_items(
     - mods: tier id -> {"name", "side", "level" (the item-level gate), "family", "text"}, for the tiers
       some pool uses.
 
-    Only prefixes and suffixes: corruption and unique mods aren't rolled by crafting currency. A tier
-    or base that the other file doesn't have raises ValueError -- the export changed shape.
+    Only prefixes and suffixes: corruption and unique mods aren't rolled by crafting currency (nor a
+    waystone's unique or logbook mods). A tier or base that the other file doesn't have raises ValueError
+    -- the export changed shape.
     """
     groups: list[dict[str, Any]] = []
     group_index: dict[str, int] = {}

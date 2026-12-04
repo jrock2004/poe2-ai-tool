@@ -173,7 +173,7 @@ currency tracker names items from it.
 **Needed when** [repoe-fork/poe2](https://github.com/repoe-fork/poe2) publishes a new game version — its
 `version.txt` changes. That follows a patch, and sometimes a lettered patch that changed the game's
 files; a server-side fix doesn't. `src/poe2_mcp/data/items_<patch>.json` holds which mods each base can
-roll and every tier's name, side, item level and text, plus the in-game text of everything PoE2's
+roll (gear, waystones and tablets) and every tier's name, side, item level and text, plus the in-game text of everything PoE2's
 Currency Exchange trades, what each essence adds, what each rune, soul core and idol does (from
 repoe-fork/poe2's `augments.json`, traded or not), the Trial of Chaos and Trial of the Sekhemas pools, and
 what the in-game Build Planner names things by — each passive-tree node's `PassiveSkills` id, each gem's
