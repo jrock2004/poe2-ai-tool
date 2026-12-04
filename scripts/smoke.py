@@ -44,7 +44,8 @@ TOOLS = {
     "get_currency_prices", "market_movers", "price_unique", "value_currency", "find_stat_filters",
     "build_trade_filter", "search_trade", "fetch_guide", "parse_pob_code", "summarize_tree",
     "get_stash_layout", "mod_tiers", "item_text", "trial_pool", "campaign_rewards", "build_vendor_regex",
-    "write_build_plan", "remove_build_plans", "patch_notes", "game_log",
+    "write_build_plan", "remove_build_plans", "patch_notes", "game_log", "list_pob_builds",
+    "read_pob_build",
 }
 KNOWLEDGE = ("trials", "farming", "crafting")
 
@@ -190,6 +191,21 @@ async def offline_checks(s: Smoke) -> None:
             raise Failed(f"{out['status']}: {out.get('error')}")
         return f"{out['sessionsRead']} sessions in {out['file']}"
 
+    async def pob_builds() -> str:
+        # CI has no Path of Building: finding no folder is fine. With builds, the newest readable one must parse.
+        out = await s.call("list_pob_builds")
+        if out["status"] == "no-folder":
+            return f"no PoB builds folder on this machine ({len(out['checked'])} places checked)"
+        if out["status"] != "ok":
+            raise Failed(f"{out['status']}: {out.get('error')}")
+        readable = [b for b in out["builds"] if "error" not in b]
+        if not readable:
+            return f"{len(out['builds'])} builds, none readable here"
+        build = await s.call("read_pob_build", file=readable[0]["file"])
+        if build.get("valid") is False:
+            raise Failed(f"{readable[0]['file']}: {build['error']}")
+        return f"{len(out['builds'])} builds; read {readable[0]['file']}"
+
     async def knowledge(topic: str) -> str:
         out = await s.call("get_knowledge", topic=topic)
         s.patches[f"knowledge {topic}"] = out["patch"]
@@ -214,6 +230,7 @@ async def offline_checks(s: Smoke) -> None:
     await s.check("get_stash_layout currency", stash)
     await s.check("campaign_rewards", campaign)
     await s.check("game_log", game_log)
+    await s.check("list_pob_builds + read_pob_build", pob_builds)
     for topic in KNOWLEDGE:
         await s.check(f"get_knowledge {topic}", lambda topic=topic: knowledge(topic))
     await s.check("build_trade_filter", trade_filter)

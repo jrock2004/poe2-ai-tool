@@ -19,7 +19,7 @@ from typing import Any
 import httpx
 from mcp.server.fastmcp import FastMCP
 
-from . import campaign, knowledge, stashlayout, state, store
+from . import campaign, knowledge, pobfolder, stashlayout, state, store
 from ._cache import Fetched, freshness
 from .buildplanner import compare_plans, plan_build, plan_changes
 from .exchange import DIVINE, ExchangeClient, exalted_rates, exchange_moves, value_on_exchange
@@ -33,7 +33,8 @@ from .patchnotes import PatchNotesClient, outline, search_lines, section_lines
 from .plannerfolder import (
     GAME_FOLDER, accept_folder, documents_folders, find_planner_folder, read_plans, remove_plans, write_plans,
 )
-from .pob import PobError, PobSelectionError, decode_pob_code, parse_loadouts, parse_pob_code as _parse_pob
+from .pob import PobError, PobSelectionError, decode_pob_code, parse_loadouts, parse_pob_xml
+from .pob import parse_pob_code as _parse_pob
 from .pob import summarize_tree as _summarize_tree
 from .treedata import load_snapshot as _tree_snapshot
 from .poe2scout import (
@@ -907,6 +908,75 @@ async def parse_pob_code(
         return {"valid": False, "error": str(e), "note": "Pick a position listed in `sets`."}
     except PobError as e:
         return {"valid": False, "error": str(e), "note": _PASTE_POB}
+
+
+@mcp.tool()
+async def list_pob_builds(folder: str | None = None) -> dict[str, Any]:
+    """The builds the player saved in Path of Building 2, newest first, to pick one for read_pob_build.
+
+    PoB2 saves to Documents\\Path of Building (PoE2)\\Builds and any subfolders the player made there.
+    folder: only after a "no-folder" -- their "Path of Building (PoE2)" folder or the folder their builds
+    are saved in, as the player gives it; kept for next time.
+
+    Returns {"status": "ok", "folder", "builds": [{file (its path inside the folder -- pass it to
+    read_pob_build), name, modified (local time it was last saved), className, ascendancy (None when not
+    ascended), level, treeVersion (e.g. "0_5" for patch 0.5)}]}. A build that couldn't be read (OneDrive
+    keeps some online-only, and offline they can't download) has `error` in place of class and level.
+    "no-folder" (`checked`, or `error` for a folder refused) when none is found. A saved build is as old as
+    `modified`: it's the player's plan or an old import, not necessarily the character now.
+    Local files only, no network.
+    """
+    root = store.data_dir()
+    config = store.read_config(root)
+    if folder:
+        try:
+            builds = pobfolder.accept_folder(folder)
+        except ValueError as e:
+            return {"status": "no-folder", "error": str(e)}
+        config["pobBuilds"] = str(builds)
+        store.write_config(root, config)
+    else:
+        saved = config.get("pobBuilds")
+        documents = documents_folders()
+        builds = pobfolder.find_builds_folder(saved, documents)
+        if builds is None:
+            checked = ([saved] if saved else []) + [str(d / pobfolder.POB_FOLDER / pobfolder.BUILDS_FOLDER) for d in documents]
+            return {"status": "no-folder", "checked": checked}
+    return {"status": "ok", "folder": str(builds), "builds": pobfolder.list_builds(builds)}
+
+
+@mcp.tool()
+async def read_pob_build(
+    file: str,
+    tree_spec: int | None = None,
+    skill_set: int | None = None,
+    item_set: int | None = None,
+) -> dict[str, Any]:
+    """Read one build the player saved in Path of Building 2: the same summary parse_pob_code gives for an
+    export code (character, stats, gems, items, tree, `sets`, `campaignRewards`), plus `file` and
+    `modified` (local time it was last saved).
+
+    file: a `file` list_pob_builds gave -- a path inside the builds folder it found. tree_spec / skill_set
+    / item_set: as for parse_pob_code. `valid` false with `error` when the file is refused, can't be read,
+    or isn't a PoB2 build. Local files only, no network.
+    """
+    config = store.read_config(store.data_dir())
+    builds = pobfolder.find_builds_folder(config.get("pobBuilds"), documents_folders())
+    if builds is None:
+        return {"valid": False, "error": "no Path of Building builds folder found", "note": "Call list_pob_builds first."}
+    try:
+        xml, modified = pobfolder.read_build(builds, file)
+    except (OSError, ValueError) as e:
+        return {"valid": False, "error": str(e)}
+    if pobfolder.build_header(xml) is None:
+        return {"valid": False, "error": f"{file} isn't a Path of Building 2 build"}
+    try:
+        parsed = parse_pob_xml(xml, tree_spec, skill_set, item_set)
+    except PobSelectionError as e:
+        return {"valid": False, "error": str(e), "note": "Pick a position listed in `sets`."}
+    except PobError as e:
+        return {"valid": False, "error": str(e)}
+    return {**parsed, "file": file, "modified": modified}
 
 
 @mcp.tool()

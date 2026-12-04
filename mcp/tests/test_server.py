@@ -814,3 +814,87 @@ def test_game_log_says_where_it_looked_when_it_finds_none(monkeypatch, tmp_path)
     monkeypatch.setattr(server, "default_candidates", lambda: [tmp_path / "a" / "Client.txt"])
     out = asyncio.run(server.game_log())
     assert out == {"status": "no-log", "checked": [str(tmp_path / "gone" / "Client.txt"), str(tmp_path / "a" / "Client.txt")]}
+
+# Path of Building 2's saved builds
+
+def _pob_builds(documents: Path) -> Path:
+    """A Builds folder under documents holding one Lich build, made from the PoB fixture."""
+    builds = documents / "Path of Building (PoE2)" / "Builds"
+    (builds / "0.5.5").mkdir(parents=True)
+    (builds / "0.5.5" / "Lich.xml").write_text(_POB_XML, encoding="utf-8")
+    return builds
+
+
+_POB_XML = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2>'
+    '<Build level="62" className="Witch" ascendClassName="Lich" mainSocketGroup="1"/>'
+    '<Skills activeSkillSet="1"><SkillSet id="1" title="Mapping"><Skill enabled="true">'
+    '<Gem nameSpec="Essence Drain" skillId="EssenceDrainPlayer" level="15" quality="0" enabled="true"/>'
+    '</Skill></SkillSet></Skills>'
+    '<Tree activeSpec="1"><Spec title="Mapping" treeVersion="0_5" classId="3" ascendClassId="2" nodes=""/></Tree>'
+    '</PathOfBuilding2>'
+)
+
+
+def test_list_pob_builds_lists_what_it_finds_in_documents(monkeypatch, tmp_path):
+    builds = _pob_builds(tmp_path / "Documents")
+    monkeypatch.setattr(server, "documents_folders", lambda: [tmp_path / "Documents"])
+    out = asyncio.run(server.list_pob_builds())
+    assert (out["status"], out["folder"]) == ("ok", str(builds))
+    [build] = out["builds"]
+    assert (build["file"], build["ascendancy"], build["level"]) == ("0.5.5/Lich.xml", "Lich", 62)
+    assert build["treeVersion"] == "0_5"
+
+
+def test_list_pob_builds_keeps_a_folder_the_player_names(monkeypatch, tmp_path):
+    builds = _pob_builds(tmp_path / "Elsewhere")
+    monkeypatch.setattr(server, "documents_folders", lambda: [])
+    out = asyncio.run(server.list_pob_builds(folder=str(builds.parent)))
+    assert out["folder"] == str(builds)
+    assert store.read_config(tmp_path)["pobBuilds"] == str(builds)
+    assert asyncio.run(server.list_pob_builds())["folder"] == str(builds)
+    assert asyncio.run(server.read_pob_build("0.5.5/Lich.xml"))["character"]["ascendancy"] == "Lich"
+
+
+def test_list_pob_builds_says_where_it_looked_when_it_finds_none(monkeypatch, tmp_path):
+    monkeypatch.setattr(server, "documents_folders", lambda: [tmp_path / "Documents"])
+    out = asyncio.run(server.list_pob_builds())
+    builds = tmp_path / "Documents" / "Path of Building (PoE2)" / "Builds"
+    assert out == {"status": "no-folder", "checked": [str(builds)]}
+
+
+def test_list_pob_builds_refuses_a_named_folder_that_isnt_there_and_saves_nothing(monkeypatch, tmp_path):
+    out = asyncio.run(server.list_pob_builds(folder=str(tmp_path / "nope")))
+    assert out["status"] == "no-folder" and "error" in out
+    assert "pobBuilds" not in store.read_config(tmp_path)
+
+
+def test_read_pob_build_parses_a_listed_build_like_a_code(monkeypatch, tmp_path):
+    _pob_builds(tmp_path / "Documents")
+    monkeypatch.setattr(server, "documents_folders", lambda: [tmp_path / "Documents"])
+    out = asyncio.run(server.read_pob_build("0.5.5/Lich.xml"))
+    assert out["file"] == "0.5.5/Lich.xml" and out["modified"]
+    assert out["character"]["level"] == 62
+    assert out["sets"] == asyncio.run(server.parse_pob_code(_POB_XML))["sets"]
+
+
+@pytest.mark.parametrize("file", ["../Settings.xml", "missing.xml", "0.5.5/Lich.txt"])
+def test_read_pob_build_refuses_what_isnt_a_listed_build(monkeypatch, tmp_path, file):
+    builds = _pob_builds(tmp_path / "Documents")
+    (builds.parent / "Settings.xml").write_text("<PathOfBuilding2/>", encoding="utf-8")
+    monkeypatch.setattr(server, "documents_folders", lambda: [tmp_path / "Documents"])
+    out = asyncio.run(server.read_pob_build(file))
+    assert out["valid"] is False and "error" in out
+
+
+def test_read_pob_build_refuses_xml_that_isnt_a_pob2_build(monkeypatch, tmp_path):
+    builds = _pob_builds(tmp_path / "Documents")
+    (builds / "poe1.xml").write_text("<PathOfBuilding><Build/></PathOfBuilding>", encoding="utf-8")
+    monkeypatch.setattr(server, "documents_folders", lambda: [tmp_path / "Documents"])
+    assert asyncio.run(server.read_pob_build("poe1.xml"))["valid"] is False
+
+
+def test_read_pob_build_with_no_folder_says_to_list_first(monkeypatch, tmp_path):
+    monkeypatch.setattr(server, "documents_folders", lambda: [])
+    out = asyncio.run(server.read_pob_build("Lich.xml"))
+    assert out["valid"] is False and "list_pob_builds" in out["note"]
