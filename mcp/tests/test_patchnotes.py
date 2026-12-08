@@ -1,5 +1,6 @@
 """Unit tests for the PoE2 patch-notes reader (no network: the fetch runs over a mock transport)."""
 import asyncio
+import json
 from pathlib import Path
 
 import httpx
@@ -7,8 +8,11 @@ import pytest
 
 from poe2_mcp.patchnotes import (
     PatchNotesClient,
+    merge_threads,
     outline,
     parse_index,
+    parse_post,
+    parse_posts,
     parse_thread,
     search_lines,
     section_lines,
@@ -21,6 +25,16 @@ INDEX_1 = (FIXTURES / "index_page1.html").read_text(encoding="utf-8")
 INDEX_2 = (FIXTURES / "index_page2.html").read_text(encoding="utf-8")
 THREAD = (FIXTURES / "thread_staff.html").read_text(encoding="utf-8")
 POINT_RELEASE = (FIXTURES / "thread_point_release.html").read_text(encoding="utf-8")
+# pathofexile2.com's patch-notes posts: a page of the list (a player's post, then the 1.0.0 notes cut
+# down to a few sections, plus a made-up "Hard Breaks" section), and the 1.0.0 post on its own.
+POSTS_PAGE = (FIXTURES / "posts_page1.json").read_text(encoding="utf-8")
+POST_683 = (FIXTURES / "post_683.json").read_text(encoding="utf-8")
+POSTS_PATH = "/internal-api/community/posts"
+FULL_RELEASE = "Content Update 1.0.0 — Path of Exile 2: Full Release"
+
+
+def _forum(calls: list[str]) -> list[str]:
+    return [c for c in calls if c.startswith("/forum/")]
 
 
 @pytest.mark.parametrize("title, version, kind", [
@@ -191,17 +205,17 @@ def _client(calls: list[str]) -> PatchNotesClient:
 def test_threads_pages_back_to_since_past_older_threads_posted_later():
     # 0.4.0l was posted after 0.5.0 launched: it's left out, and it doesn't stop the search short of 0.5.0.
     calls: list[str] = []
-    threads = asyncio.run(_client(calls).threads(since="0.5.0")).body
+    threads = asyncio.run(_client(calls).threads(since="0.5.0")).body["threads"]
     assert [t["title"] for t in threads] == [
         "0.5.5e Patch Notes", "0.5.5 Hotfix 3", "0.5.5 Patch Notes", "Server Maintenance",
         "0.5.4e Patch Notes (restartless)", "Content Update 0.5.0 — Path of Exile 2: Return of the Ancients"]
-    assert calls == ["/forum/view-forum/2212", "/forum/view-forum/2212/page/2"]
+    assert _forum(calls) == ["/forum/view-forum/2212", "/forum/view-forum/2212/page/2"]
 
 
 def test_threads_without_since_reads_the_first_page_only():
     calls: list[str] = []
-    threads = asyncio.run(_client(calls).threads()).body
-    assert len(threads) == 4 and calls == ["/forum/view-forum/2212"]
+    threads = asyncio.run(_client(calls).threads()).body["threads"]
+    assert len(threads) == 4 and _forum(calls) == ["/forum/view-forum/2212"]
 
 
 @pytest.mark.parametrize("ref", ["0.5.0", "Content Update 0.5.0 — Path of Exile 2: Return of the Ancients", "3932540"])
@@ -249,8 +263,8 @@ def test_threads_stop_after_a_run_of_older_versions():
         return httpx.Response(200, text=page)
 
     client = PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(handler))
-    threads = asyncio.run(client.threads(since="0.5.5")).body
-    assert [t["title"] for t in threads] == ["0.5.5e Patch Notes"] and calls == ["/forum/view-forum/2212"]
+    threads = asyncio.run(client.threads(since="0.5.5")).body["threads"]
+    assert [t["title"] for t in threads] == ["0.5.5e Patch Notes"] and _forum(calls) == ["/forum/view-forum/2212"]
 
 
 def test_patch_notes_tool_filters_by_section_and_search_and_always_gives_the_outline(monkeypatch):
@@ -352,8 +366,8 @@ def test_threads_stop_at_an_empty_page():
         return httpx.Response(200, text=pages.get(request.url.path, empty))
 
     client = PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(handler))
-    assert len(asyncio.run(client.threads(since="0.1.0")).body) == 4
-    assert calls == ["/forum/view-forum/2212", "/forum/view-forum/2212/page/2"]
+    assert len(asyncio.run(client.threads(since="0.1.0")).body["threads"]) == 4
+    assert _forum(calls) == ["/forum/view-forum/2212", "/forum/view-forum/2212/page/2"]
 
 
 def test_patch_notes_tool_keeps_only_the_kinds_asked_for(monkeypatch):
@@ -374,3 +388,121 @@ def test_patch_notes_tool_keeps_only_the_kinds_asked_for(monkeypatch):
     read = [c for c in calls if "view-thread" in c]
     assert sorted(set(read)) == sorted({f"/forum/view-thread/{i}/filter-account-type/staff"
                                         for i in ("4009785", "4000864", "3991222", "3932540")})
+
+
+# pathofexile2.com -- PoE2's patch notes from 1.0 on.
+
+def _post() -> dict:
+    return json.loads(POST_683)["data"]
+
+
+def test_parse_post_gives_the_same_kind_of_lines_as_a_forum_thread():
+    post = parse_post(_post())
+    assert post["title"] == FULL_RELEASE and post["posted"] == "2026-12-08"
+    assert outline(post["lines"]) == [
+        {"section": FULL_RELEASE, "lines": 1},  # the overview, under the post's title
+        {"section": "New Class: The Duelist", "lines": 3},  # its images are left out
+        {"section": "Deadeye", "lines": 1},
+        {"section": "Unique Items", "lines": 6},
+        {"section": "Updated Patch Notes:", "lines": 1},
+        {"section": "Updated Patch Notes: / Unique Items", "lines": 7},  # a bold line inside a spoiler
+        {"section": "Updated Patch Notes: / Gemling Legionnaire", "lines": 2},
+        {"section": "Hard Breaks", "lines": 2},
+    ]
+
+
+def test_parse_post_splits_a_nested_list_item_from_its_parent_and_a_hard_break_into_lines():
+    texts = [line["text"] for line in parse_post(_post())["lines"]]
+    assert "Reworked Unique item: Aerisvane's Wings." in texts
+    assert "Has been renamed to Pledge of Absolution." in texts
+    assert texts[-2:] == ["First line.", "Second line."]
+
+
+def test_parse_posts_keeps_only_staff_posts_and_reads_their_ids_as_post_urls():
+    page = parse_posts(json.loads(POSTS_PAGE))
+    assert page == {"threads": [{
+        "title": FULL_RELEASE, "version": "1.0.0", "kind": "content", "threadId": "post/683",
+        "url": "https://pathofexile2.com/community/post/683", "posted": "2026-12-08"}], "next": False}
+
+
+def test_merge_threads_drops_a_forum_thread_the_new_site_also_has_and_orders_by_date():
+    post = {"title": FULL_RELEASE, "posted": "2026-12-08", "threadId": "post/683"}
+    stub = {"title": FULL_RELEASE, "posted": "2026-12-07", "threadId": "4023062"}
+    restart = {"title": "0.5.5h Restart", "posted": "2026-12-07", "threadId": "4023015"}
+    later = {"title": "1.0.0a Patch Notes", "posted": "2026-12-12", "threadId": "post/700"}
+    same_day = {"title": "Server Maintenance", "posted": "2026-12-12", "threadId": "4030000"}
+    assert [t["threadId"] for t in merge_threads([later, post], [same_day, stub, restart])] == [
+        "post/700", "4030000", "post/683", "4023015"]
+
+
+def _both(calls: list[str], posts: int = 200) -> PatchNotesClient:
+    """The forum (INDEX_1, with its newest thread made the 1.0.0 stub) and pathofexile2.com, which answers
+    with HTTP `posts`."""
+    forum = INDEX_1.replace("0.5.5e Patch Notes", FULL_RELEASE)
+    pages = {"/forum/view-forum/2212": forum, "/forum/view-forum/2212/page/2": INDEX_2,
+             "/forum/view-thread/4009785/filter-account-type/staff": THREAD.replace(
+                 "Content Update 0.5.0 — Path of Exile 2: Return of the Ancients", FULL_RELEASE)}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        path = request.url.path
+        if path.startswith(POSTS_PATH):
+            if posts != 200:
+                return httpx.Response(posts)
+            return httpx.Response(200, text=POSTS_PAGE if path == POSTS_PATH else POST_683)
+        body = pages.get(path)
+        return httpx.Response(200, text=body) if body else httpx.Response(404)
+
+    return PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(handler))
+
+
+def test_threads_merge_both_sources_and_take_the_new_sites_copy_of_a_patch_in_both():
+    listed = asyncio.run(_both([]).threads()).body
+    assert [(t["title"], t["threadId"]) for t in listed["threads"]] == [
+        (FULL_RELEASE, "post/683"), ("0.5.5 Hotfix 3", "4001313"), ("0.5.5 Patch Notes", "4000864"),
+        ("Server Maintenance", "3999707")]
+    assert listed["unavailable"] == []
+
+
+def test_thread_by_version_reads_the_new_sites_post_not_the_forum_stub():
+    calls: list[str] = []
+    thread = asyncio.run(_both(calls).thread("1.0.0")).body
+    assert thread["threadId"] == "post/683" and thread["url"] == "https://pathofexile2.com/community/post/683"
+    assert thread["version"] == "1.0.0" and thread["kind"] == "content"
+    assert {"section": "Deadeye", "text": parse_post(_post())["lines"][4]["text"]} in thread["lines"]
+    assert calls == [POSTS_PATH, POSTS_PATH + "/683"]  # found on the new site: the forum isn't asked
+
+
+def test_thread_reads_a_post_by_its_id():
+    assert asyncio.run(_both([]).thread("post/683")).body["title"] == FULL_RELEASE
+
+
+def test_when_the_new_site_is_down_the_forum_still_answers_and_says_what_is_missing():
+    listed = asyncio.run(_both([], posts=503).threads()).body
+    assert listed["threads"][0]["threadId"] == "4009785"  # the forum's 1.0.0 thread, the only one left
+    [missing] = listed["unavailable"]
+    assert missing["source"] == "pathofexile2.com community patch notes"
+    assert missing["error"].startswith(f"pathofexile2.com {POSTS_PATH}?") and "HTTP 503" in missing["error"]
+    assert asyncio.run(_both([], posts=503).thread("1.0.0")).body["threadId"] == "4009785"
+
+
+def test_the_tool_passes_on_which_source_is_missing(monkeypatch):
+    from poe2_mcp import server
+    monkeypatch.setattr(server, "_patch_notes", _both([], posts=503))
+    out = asyncio.run(server.patch_notes())
+    assert out["unavailable"][0]["source"] == "pathofexile2.com community patch notes"
+    monkeypatch.setattr(server, "_patch_notes", _both([]))
+    assert "unavailable" not in asyncio.run(server.patch_notes())
+
+
+def test_threads_raise_when_neither_source_can_be_read():
+    client = PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(lambda request: httpx.Response(503)))
+    with pytest.raises(RuntimeError, match="503"):
+        asyncio.run(client.threads())
+
+
+def test_a_post_that_is_not_json_is_an_error_not_a_crash():
+    client = PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(
+        lambda request: httpx.Response(200, text="<html>maintenance</html>")))
+    with pytest.raises(RuntimeError, match="not the JSON expected"):
+        asyncio.run(client.thread("post/683"))

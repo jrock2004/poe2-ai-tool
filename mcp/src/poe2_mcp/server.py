@@ -805,11 +805,14 @@ async def patch_notes(
     sections: list[str] | None = None,
     kinds: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Path of Exile 2's official patch notes, verbatim, from the pathofexile.com forum (GGG's posts only).
+    """Path of Exile 2's official patch notes, verbatim, GGG's posts only: pathofexile2.com's community Patch
+    Notes (1.0 on) merged with the pathofexile.com forum (Early Access, before 1.0). A patch in both comes
+    from pathofexile2.com -- the forum's 1.0.0 thread only points there. If one source can't be read, the
+    other's threads come back and `unavailable` names the one missing ([{source, error}]).
 
     No `version`: the list of patch-note threads, newest first -- the newest page, or with `since`
     ("0.4.0") every thread back to and including that version. Each: {title, version, kind, url,
-    threadId, posted}; kind is "content" (a content update's notes, 0.5.0 or 0.5.5), "lettered" (0.5.5b),
+    threadId, posted}; threadId is a forum thread id ("4000864") or a pathofexile2.com post ("post/683"); kind is "content" (a content update's notes, 0.5.0 or 0.5.5), "lettered" (0.5.5b),
     "hotfix", or "other" (restarts, maintenance); `kinds` keeps only those kinds. Early Access launched
     without a 0.1.0 notes thread, so since="0.1.0" reaches the oldest notes there are. With `search` or
     `sections` too, every listed thread is
@@ -819,7 +822,7 @@ async def patch_notes(
     reads about a thread a second.
 
     With `version` -- a version ("0.5.0", "0.5.5b": its Patch Notes thread), an exact thread title
-    ("0.5.5 Hotfix 3"), or a thread id: that thread's {title, version, kind, url, threadId, posted,
+    ("0.5.5 Hotfix 3"), or a threadId: that thread's {title, version, kind, url, threadId, posted,
     outline: [{section, lines}], lines: [{section, text}], matched, total}. Each line is one list item or
     paragraph of GGG's text, whitespace collapsed, under the heading it sits in. `outline` is every
     heading in order with its line count. A bold line on its own is a heading too: under another
@@ -832,7 +835,8 @@ async def patch_notes(
     the lines kept, `total` every line. A content update can run to ~900 lines -- too many for one answer
     -- so read its outline and overview, and search it for a build's terms, rather than reading it whole.
 
-    Cached: the thread list for an hour, a thread's notes for a week. `ageSeconds` is our copy's age. A
+    Cached: the thread list for an hour, a forum thread's notes for a week, a pathofexile2.com post's for
+    an hour (GGG edits launch posts to add updates, under "Updated Patch Notes"). `ageSeconds` is our copy's age. A
     thread that can't be found or fetched gives `error`.
     """
     def kept(lines: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -842,12 +846,12 @@ async def patch_notes(
     try:
         if version is None:
             listed = await _patch_notes.threads(since)
-            if kinds:
-                listed = Fetched(body=[t for t in listed.body if t["kind"] in kinds], fetched_at=listed.fetched_at)
+            entries = [t for t in listed.body["threads"] if not kinds or t["kind"] in kinds]
+            missing = {"unavailable": listed.body["unavailable"]} if listed.body["unavailable"] else {}
             if not (search or sections):
-                return {"threads": listed.body, **freshness(listed)}
+                return {"threads": entries, **missing, **freshness(listed)}
             threads, fetches, read_count = [], [listed], 0
-            for entry in listed.body:
+            for entry in entries:
                 try:
                     read = await _patch_notes.thread(entry["threadId"])
                 except (LookupError, RuntimeError, httpx.HTTPError) as e:
@@ -859,7 +863,7 @@ async def patch_notes(
                 if lines:  # over a long gap most threads match nothing; listing them all swamped the reply
                     threads.append({**entry, "lines": lines, "matched": len(lines), "total": len(read.body["lines"])})
             return {"threads": threads, "matched": sum(t.get("matched", 0) for t in threads),
-                    "threadsRead": read_count, **freshness(*fetches)}
+                    "threadsRead": read_count, **missing, **freshness(*fetches)}
         fetched = await _patch_notes.thread(version)
     except (LookupError, ValueError, RuntimeError, httpx.HTTPError) as e:
         return {"error": str(e)}

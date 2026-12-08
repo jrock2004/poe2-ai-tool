@@ -1,0 +1,649 @@
+{
+ "data": {
+  "author": {
+   "uuid": "3c35bde4-bc83-4e3d-a78d-bcec8055cb0a",
+   "name": "Stacey_GGG#0000",
+   "staff": true,
+   "avatar": "https://web.poecdn.com/gen/image/WzAsMSx7ImlkIjo1NzIsInNpemUiOiJhdmF0YXIifV0/a41a076c1e/Avatar.webp",
+   "customAvatar": false
+  },
+  "identityTheme": "staff",
+  "commentStatus": "open",
+  "commentCount": 0,
+  "content": {
+   "type": "doc",
+   "content": [
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 1,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Content Update 1.0.0 — Path of Exile 2: Full Release",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "With the launch of Full Release, character creation for the Early Access Leagues has closed. All of your characters and items obtained in Early Access can still be accessed, but we highly encourage you to take part in the new Conquerors of Wraeclast or Standard Leagues.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "New Class: The Duelist",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "The Duelist learned to wield a blade in the brutal arenas of Oriath. Raised in the slums, he entered the arena to seek vengeance and bring justice to the fighters who abused their power. A skilled swordsman, he relies on speed, precision, and well-timed strikes to overwhelm his opponents.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Added a new playable character class, the Duelist.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Ascendancy: The Knight",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "type": "image",
+       "attrs": {
+        "alt": null,
+        "src": "https://web.poecdn.com/public/news/2026-12-08/Knight1.png ",
+        "title": null,
+        "width": null,
+        "height": null
+       }
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Ascendancy Changes",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 3,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Deadeye",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The Gathering Winds Ascendancy Passive Skill no longer mentions that you lose all Tailwind on Hit. This is purely a descriptional change, as this is the default behaviour of Tailwind.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Unique Items",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Reworked Unique item: Aerisvane's Wings.",
+           "type": "text"
+          }
+         ]
+        },
+        {
+         "type": "bulletList",
+         "content": [
+          {
+           "type": "listItem",
+           "content": [
+            {
+             "type": "paragraph",
+             "attrs": {
+              "textAlign": null
+             },
+             "content": [
+              {
+               "text": "Has been renamed to Pledge of Absolution.",
+               "type": "text"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "listItem",
+           "content": [
+            {
+             "type": "paragraph",
+             "attrs": {
+              "textAlign": null
+             },
+             "content": [
+              {
+               "text": "No longer has Decimating Strike or +20-30 to Intelligence.",
+               "type": "text"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "listItem",
+           "content": [
+            {
+             "type": "paragraph",
+             "attrs": {
+              "textAlign": null
+             },
+             "content": [
+              {
+               "text": "Now grants 80-120% increased Armour and Evasion (previously 50-70%), and 8-14% increased Attack Speed (previously 5-10%). Existing items can be updated to the new values with a Divine Orb.",
+               "type": "text"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "listItem",
+           "content": [
+            {
+             "type": "paragraph",
+             "attrs": {
+              "textAlign": null
+             },
+             "content": [
+              {
+               "text": "Now grants Gain Deflection Rating Equal to 100% of Missing Armour, 80-100% increased Armour Break Duration, and Break your Armour equal to 1% of Physical Damage you deal with Hits.",
+               "type": "text"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "listItem",
+           "content": [
+            {
+             "type": "paragraph",
+             "attrs": {
+              "textAlign": null
+             },
+             "content": [
+              {
+               "text": "It also now grants You have Divine Strikes while your Armour is Fully Broken, and Hits against you Break Armour equal to 40-60% of Physical Damage.",
+               "type": "text"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 3,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Updated Patch Notes:",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Updates for 8th December:",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "spoiler",
+     "content": [
+      {
+       "type": "paragraph",
+       "attrs": {
+        "textAlign": null
+       },
+       "content": [
+        {
+         "text": "Unique Items",
+         "type": "text",
+         "marks": [
+          {
+           "type": "bold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Benevolence. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Keeper's Oblation)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Graveturn Bell. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Dead Ringer)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Sable Edge. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Rod of Enervation)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Vile Communion. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Feast of Entropy)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Aerisvane's Wings: Has been renamed to Pledge of Absolution.",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Vow of Noama: Has been renamed to Vow of Noama.",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Added missing \"Reworked Unique item: Candlemaker.\"",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "attrs": {
+        "textAlign": null
+       },
+       "content": [
+        {
+         "text": "Gemling Legionnaire",
+         "type": "text",
+         "marks": [
+          {
+           "type": "bold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "(NEW)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            },
+            {
+             "text": " Arc: Projectiles deal 2% more Damage with Hits for each remaining Chain (previously 3%).",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Snap: Now has 20% more Area of Effect (previously 100% increased Cooldown Recovery Rate).",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "level": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "Hard Breaks"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "First line."
+      },
+      {
+       "type": "hardBreak"
+      },
+      {
+       "type": "text",
+       "text": "Second line."
+      }
+     ]
+    }
+   ]
+  },
+  "id": 683,
+  "locale": "en_US",
+  "title": "Content Update 1.0.0 — Path of Exile 2: Full Release",
+  "type": "patch_notes",
+  "createTime": "2026-12-08T01:14:23+00:00",
+  "pinned": false,
+  "slug": null,
+  "votable": false,
+  "tags": [
+   {
+    "drillDownTags": [],
+    "id": "patch-notes",
+    "title": "Patch Notes",
+    "description": "Patch notes for Path of Exile 2 updates",
+    "colour": null
+   }
+  ],
+  "relatedLanguages": [],
+  "voteCount": 0
+ }
+}
