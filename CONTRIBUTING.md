@@ -14,6 +14,12 @@ from `mcp/`:
 
 Tests are pure — no network, no live API. Add fixtures under `mcp/tests/` rather than calling out.
 
+**The server's Python.** `mcp/.python-version` pins the Python the plugin's `uv run` uses (3.14), so a
+fresh install doesn't take the newest Python on the machine: on 3.15, `pydantic-core` had no prebuilt
+wheel and the server failed to start building it from source. Raise the pin once every locked package
+ships wheels for the newer Python. CI's matrix sets `UV_PYTHON`, which overrides the pin, so 3.10 is
+still tested.
+
 **Smoke test.** The tests don't run the server the way players do; `scripts/smoke.py` does. It starts it
 as the plugin does (`uv run --no-dev`, in its own fresh environment and with a throwaway data dir, so
 neither your dev venv nor your own state is touched),
