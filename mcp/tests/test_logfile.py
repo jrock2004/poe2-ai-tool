@@ -59,7 +59,9 @@ def test_candidates_are_the_installed_folder_then_each_steam_library_then_the_us
         tmp_path / "Steam" / "steamapps" / "common" / "Path of Exile 2" / "logs" / "Client.txt",
         tmp_path / "D" / "steamapps" / "common" / "Path of Exile 2" / "logs" / "Client.txt",
     ]
-    assert candidate_logs(None, [])[-1].parts[-4:] == ("Grinding Gear Games", "Path of Exile 2", "logs", "Client.txt")
+    # A Windows path: on macOS and Linux its backslashes aren't separators, so compare it whole, not by parts.
+    standalone = Path(r"C:\Program Files (x86)\Grinding Gear Games") / "Path of Exile 2"
+    assert candidate_logs(None, [])[-1] == standalone / "logs" / "Client.txt"
 
 
 def test_the_first_candidate_that_is_there_is_the_log(tmp_path):
