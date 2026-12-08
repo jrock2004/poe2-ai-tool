@@ -812,7 +812,9 @@ async def patch_notes(
 
     No `version`: the list of patch-note threads, newest first -- the newest page, or with `since`
     ("0.4.0") every thread back to and including that version. Each: {title, version, kind, url,
-    threadId, posted}; threadId is a forum thread id ("4000864") or a pathofexile2.com post ("post/683"); kind is "content" (a content update's notes, 0.5.0 or 0.5.5), "lettered" (0.5.5b),
+    threadId, posted}; threadId is a forum thread id ("4000864") or a pathofexile2.com post ("post/683"); posted is
+    the day GGG posted the thread, not the day the patch went live -- a content update's notes go up
+    days before it launches; kind is "content" (a content update's notes, 0.5.0 or 0.5.5), "lettered" (0.5.5b),
     "hotfix", or "other" (restarts, maintenance); `kinds` keeps only those kinds. Early Access launched
     without a 0.1.0 notes thread, so since="0.1.0" reaches the oldest notes there are. With `search` or
     `sections` too, every listed thread is

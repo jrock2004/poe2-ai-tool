@@ -23,7 +23,11 @@ It doesn't set up a league; `/poe2-new-league` does that, and this points to it 
   patch notes name the league. If it can't be pinned, ask for the version, offering "not sure", and say
   the catch-up starts from a guess.
 
-The current patch is the newest content update in the official notes.
+The current patch is the newest content update whose league `get_leagues` lists. GGG posts a content
+update's notes days before it launches, so a newer one whose league isn't listed yet hasn't launched:
+cover it, but as coming ("1.0.0, launching soon — its notes are out"), never as out or released. A
+thread's `posted` is when its notes went up, not when the patch went live; don't give it as a release
+date.
 
 ## 2. What they played
 
@@ -75,7 +79,8 @@ the first line says the patch notes can't tell, and step 3 points to who can.
 1. **What changed** — the 3–6 biggest changes across the gap (new classes or ascendancies, the
    campaign, the endgame, crafting, trading), one line each, with its patch. A long gap — one that
    spans more than one x.y.0 release (0.3.x to 0.5.x) — gets the biggest one or two per x.y.0 release
-   instead.
+   instead. Either way each line names one patch, the one that made the change — never a range
+   ("0.5.1–0.5.4"): leave out a smaller patch rather than fold it into a line with others.
 2. **Your build** — the quoted lines, grouped by patch, each with its link.
    - Each line is the notes' own text in quotation marks, whole. No paraphrase inside, around or
      instead of a quote. Only if a line came from the fallback cut off: end it in "…" where it was cut,
