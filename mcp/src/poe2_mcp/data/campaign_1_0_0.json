@@ -1,0 +1,41 @@
+{
+"version": "1_0_0",
+"source": "repoe-fork/dat-export@11785c741c46677bf69599ec811ec50246f3d1e1 current/poe2/heuristics/csv (PassiveSkillQuestStaticRewards, PassiveSkills, QuestStaticRewards, QuestFlags) -- data is GGG's; stat text from the tree_1_0 snapshot",
+"rewards": [
+  {"act": 1, "unlocked": "Unlocked in Act 1", "node": 34570, "name": "Head of the Winter Wolf", "where": "Find Beira in Clearfell", "stat": "+10% to Cold Resistance"},
+  {"act": 1, "unlocked": "Unlocked in Act 1", "node": 46213, "name": "Gembloom Skull", "where": "Find the King in the Mists in Freythorn", "stat": "+30 to Spirit"},
+  {"act": 1, "unlocked": "Unlocked in Act 1", "node": 17386, "name": "Candlemass' Essence", "where": "Find Candlemass in Ogham Manor", "stat": "+20 to maximum Life"},
+  {"act": 2, "unlocked": "Unlocked in Act 2", "node": 22820, "name": "Clan Relics", "where": "Find the Kabala Clan Relic in Keth or Sun Clan Relic in the Bone Pits", "options": [{"node": 59392, "name": "Kabala Clan Relic", "where": "Find the Kabala Clan Relic in Keth", "stat": "+1 Charm Slot\n30% increased Charm Charges gained"}, {"node": 53229, "name": "Sun Clan Relic", "where": "Find the Sun Clan Relic in the Bone Pits", "stat": "30% increased Charm Effect Duration\n+1 Charm Slot"}]},
+  {"act": 2, "unlocked": "Unlocked in Act 2", "node": 49308, "name": "Sisters of Garukhan", "where": "Find the Sisters of Garukhan shrine in the Spires of Deshar", "stat": "+10% to Lightning Resistance"},
+  {"act": 3, "unlocked": "Unlocked in Act 3", "node": 52660, "name": "Venom Draught", "where": "Find the source of the Orok poison in the Venom Crypts", "options": [{"node": 51539, "name": "Venom Draught of Stone", "where": "Find the source of the Orok poison in the Venom Crypts", "stat": "25% increased Stun Threshold"}, {"node": 1322, "name": "Venom Draught of the Veil", "where": "Find the source of the Orok poison in the Venom Crypts", "stat": "30% increased Elemental Ailment Threshold"}, {"node": 23584, "name": "Venom Draught of Clarity", "where": "Find the source of the Orok poison in the Venom Crypts", "stat": "25% increased Mana Regeneration Rate"}]},
+  {"act": 3, "unlocked": "Unlocked in Act 3", "node": 49123, "name": "The Flame Core", "where": "Find Blackjaw in Jiquani's Machinarium", "stat": "+10% to Fire Resistance"},
+  {"act": 3, "unlocked": "Unlocked in Act 3", "node": 14354, "name": "Gemrot Skull", "where": "Find Ignagduk in the Azak Bog", "stat": "+30 to Spirit"},
+  {"act": 4, "unlocked": "Unlocked in Act 4", "node": 61963, "name": "Karui Lesson", "where": "Hunt the Great White One on Whakapanu Island", "options": [{"node": 53541, "name": "Kaom's Lesson", "where": "Hunt the Great White One on Whakapanu Island", "stat": "30% increased Armour, Evasion and Energy Shield"}, {"node": 28333, "name": "Rakiata's Lesson", "where": "Hunt the Great White One on Whakapanu Island", "stat": "+15% of Armour also applies to Elemental Damage\nGain Deflection Rating equal to 12% of Evasion Rating\n12% faster start of Energy Shield Recharge"}]},
+  {"act": 4, "unlocked": "Unlocked in Act 4", "node": 9654, "name": "Eye of Hinekora", "where": "Find Navali in the Eye of Hinekora", "stat": "5% increased maximum Mana"},
+  {"act": 4, "unlocked": "Unlocked in Act 4", "node": 30762, "name": "Tattoo of Tawhoa", "where": "Complete Tawhoa's trial in the Halls of the Dead", "options": [{"node": 27836, "name": "Dexterity Tattoo of Tawhoa", "where": "Complete Tawhoa's trial in the Halls of the Dead", "stat": "+5 to Dexterity"}, {"node": 24890, "name": "Lightning Tattoo of Tawhoa", "where": "Complete Tawhoa's trial in the Halls of the Dead", "stat": "+5% to Lightning Resistance"}]},
+  {"act": 4, "unlocked": "Unlocked in Act 4", "node": 61559, "name": "Tattoo of Tasalio", "where": "Complete Tasalio's trial in the Halls of the Dead", "options": [{"node": 29191, "name": "Intelligence Tattoo of Tasalio", "where": "Complete Tasalio's trial in the Halls of the Dead", "stat": "+5 to Intelligence"}, {"node": 37405, "name": "Cold Tattoo of Tasalio", "where": "Complete Tasalio's trial in the Halls of the Dead", "stat": "+5% to Cold Resistance"}]},
+  {"act": 4, "unlocked": "Unlocked in Act 4", "node": 7855, "name": "Tattoo of Ngamahu", "where": "Complete Ngamahu's trial in the Halls of the Dead", "options": [{"node": 28411, "name": "Strength Tattoo of Ngamahu", "where": "Complete Ngamahu's trial in the Halls of the Dead", "stat": "+5 to Strength"}, {"node": 47471, "name": "Fire Tattoo of Ngamahu", "where": "Complete Ngamahu's trial in the Halls of the Dead", "stat": "+5% to Fire Resistance"}]},
+  {"act": 4, "unlocked": "Unlocked in Act 4", "node": 64768, "name": "Goddess of Justice", "where": "Find the Goddess of Justice in Solitary Confinement", "options": [{"node": 37114, "name": "Goddess of Justice", "where": "Find the Goddess of Justice in Solitary Confinement", "stat": "30% increased Life Recovery from Flasks"}, {"node": 57480, "name": "Goddess of Justice", "where": "Find the Goddess of Justice in Solitary Confinement", "stat": "30% increased Mana Recovery from Flasks"}]},
+  {"act": 5, "unlocked": "Unlocked in Act 5", "node": 48343, "name": "Mysterious Vial", "where": "Clear the blockage in the Cisterns", "stat": "5% increased maximum Life"},
+  {"act": 5, "unlocked": "Unlocked in Act 5", "node": 55625, "name": "Gemcrust Skull", "where": "Explore the Blighted Crypt", "stat": "+40 to Spirit"},
+  {"act": null, "unlocked": "Unlocked near the Ruins of Kingsmarch", "node": 44745, "name": "Vorana's Boon", "where": "Complete Expedition Remnant encounters", "stat": "+5% to all Elemental Resistances"},
+  {"act": null, "unlocked": "Unlocked near the Ruins of Kingsmarch", "node": 7753, "name": "Uhtred's Boon", "where": "Complete Expedition Remnant encounters", "stat": "+10 to Spirit"},
+  {"act": null, "unlocked": "Unlocked near the Ruins of Kingsmarch", "node": 57906, "name": "Medved's Boon", "where": "Complete Expedition Remnant encounters", "stat": "5% increased maximum Life\n5% increased maximum Mana"}
+],
+"weaponSetPoints": [
+  {"questFlag": "FinalLetterSkillBookUsed", "points": 2},
+  {"questFlag": "CrowbellSkillBookUsed", "points": 2},
+  {"questFlag": "UnaSkillBookUsed", "points": 2},
+  {"questFlag": "SerpentClanCasterBossDropUsed", "points": 2},
+  {"questFlag": "QuadrillaBossSkillBookUsed", "points": 2},
+  {"questFlag": "SacrificialHeartDestroyed", "points": 2},
+  {"questFlag": "A4BlindBeastSkillBookUsed", "points": 2},
+  {"questFlag": "A4Tattoo4Used", "points": 2},
+  {"questFlag": "CyclopsBoss-InterludePart1SkillBookUsed", "points": 2},
+  {"questFlag": "DwarvenPipeBoss-InterludePart2SkillBookUsed", "points": 2},
+  {"questFlag": "Oriana-InterludePart3SkillBookUsed", "points": 2},
+  {"questFlag": "BeastKilled-InterludeFinalSkillBookUsed", "points": 2},
+  {"questFlag": "LogbookQuestRune1Used", "points": 1},
+  {"questFlag": "G5_6_7_FishCaught", "points": 1}
+]
+}

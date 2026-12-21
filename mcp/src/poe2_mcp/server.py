@@ -1289,15 +1289,18 @@ async def trial_pool(trial: str, search: str | None = None) -> dict[str, Any]:
 
 @mcp.tool()
 async def campaign_rewards(search: str | None = None) -> dict[str, Any]:
-    """The permanent rewards the Path of Exile 2 campaign gives: resistances, spirit, life, weapon-set
-    passive points and the like.
+    """The permanent rewards the Path of Exile 2 campaign gives: resistances, spirit, life, a pick-one's
+    choices, and weapon-set passive points.
 
-    Each match has `part` ('Act 1', 'Interlude 2', 'Epilog'), `area`, `from` (the boss, item or shrine),
-    `areaLevel`, then `stat`, or `options` for a pick-one reward -- the player got only one of them, so
-    never add the options up -- and `weaponSetPoints` when it gives some. search: optional; words from a
-    part, area, source or reward text, any case ('cold resistance', 'spirit', 'Act 2') -- without it,
-    every reward, in campaign order. Quote the texts. From Path of Building 2's quest-reward list; `patch`
-    is the game patch it was checked against -- if the league's is newer, it may be stale. Offline.
+    From 1.0 each reward is a free passive-tree node. Each match has `act` (None when it unlocks outside
+    the acts), `unlocked` (the game's text), `node`, `name`, `where` (the game's own hint, e.g. 'Find
+    Beira in Clearfell'), then `stat`, or `options` for a pick-one -- [{node, name, where, stat}]; the
+    player gets only one, so never add them up. `weaponSetPoints` is {total, byQuestFlag}: the game data
+    names where those come from only by internal quest flag (e.g. 'CrowbellSkillBookUsed'), so don't
+    present a flag as a place. search: optional; words from a name, hint, unlock text or stat, any case
+    ('cold resistance', 'spirit', 'act 2', 'Beira') -- without it, every reward, in campaign order. Quote
+    the texts. From the game's own data; `patch` is the patch it was generated for -- if the league's is
+    newer, it may be stale. Offline.
     """
     return campaign.campaign_rewards(search)
 

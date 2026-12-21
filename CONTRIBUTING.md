@@ -214,28 +214,26 @@ exchange's prices when poe2scout is down); its `source` names both export commit
 
 ### 10. Campaign rewards
 
-**Needed when** [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)
-changes `src/Data/QuestRewards.lua` (check that file's history on `dev`), or patch notes change a campaign
-reward. `src/poe2_mcp/data/campaign_<version>.json` lists the campaign's permanent rewards — resistances,
-spirit, weapon-set points — with where each comes from and which are a pick-one, for `campaign_rewards`.
-The game data has the values but not those names, so the list comes from Path of Building, which keeps it
-by hand and can lag a patch.
+**Needed every patch**, after the tree snapshot (step 1) and once the dat-export commit (step 8) is
+known. `src/poe2_mcp/data/campaign_<version>.json` lists the campaign's permanent rewards for
+`campaign_rewards`: each reward's act, the game's hint for where it is, its stat, a pick-one's options,
+and the weapon-set points by quest flag. From 1.0 each reward is a free passive node, so the game data
+names them (`PassiveSkillQuestStaticRewards`), and the stat text comes from the tree snapshot by node id.
 
-1. Take `src/Data/QuestRewards.lua` from PathOfBuilding-PoE2 (`dev`) and note the commit.
-2. From `mcp/`, generate the snapshot for the game patch you checked it against (step 3). The command
+1. From `mcp/`, generate the snapshot for the game patch (e.g. `1.0.0`), from the dat-export commit
+   step 8 found and the tree snapshot version step 1 made. It fetches the four tables at that commit and
    writes the file itself — **don't redirect with `>`**:
    ```bash
-   .venv/bin/python -m poe2_mcp.campaign path/to/QuestRewards.lua <version> "PathOfBuilding-PoE2@<commit> (dev, <date>), src/Data/QuestRewards.lua -- MIT; values match repoe-fork/dat-export@<commit> (game <version>) QuestStaticRewards, checked <date>" src/poe2_mcp/data/campaign_<version>.json
+   .venv/bin/python -m poe2_mcp.campaign <dat-export-commit> <tree-version> <patch> src/poe2_mcp/data/campaign_<patch with _>.json
    ```
-   Then delete the previous snapshot — only the newest is served. A `ValueError` means Path of Building
-   changed the file's shape: teach `campaign.py` the new field rather than editing the JSON.
-3. Check the values against the game data, at the dat-export commit step 8 found: in `QuestStaticRewards`,
-   `RewardStats` are `Stats` rows and `RewardStatsValues` their values — Beira's +10% cold resistance is
-   the `CroneDropUsed` row, `base_cold_damage_resistance_%` 10. Skip the rows that only grant
-   `number_of_broken_faces` (a count of bosses killed, not a reward). A reward row Path of Building
-   doesn't list may be new this patch: check it in game. For 0.5.5, about ten such rows were left out
-   unchecked, e.g. `DominusEstateLibraryBookUsed` (+5% chaos resistance) and the four
-   `LogbookQuestRune` rows.
+   Then delete the previous snapshot — only the newest is served.
+2. If it fails:
+   - a missing column: dat-export renamed it (its headers are guesses) — fix `_COLUMNS` in `campaign.py`.
+   - a reward that "isn't a campaign-reward node in the tree snapshot": the tree snapshot is from another
+     patch, or Path of Building hasn't added the node yet — regenerate the tree first (step 1).
+3. Check it: the summary line counts rewards, pick-ones and weapon-set points (1.0: 19, 7, 26). Compare a
+   reward you know with the game — e.g. Head of the Winter Wolf, `+10% to Cold Resistance`, "Find Beira
+   in Clearfell" — and read the diff against the previous snapshot for rewards added or gone.
 4. **Restart the MCP server** — snapshots are cached per version.
 
 ### 11. Creator guide lists
