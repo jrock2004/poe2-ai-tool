@@ -1,16 +1,19 @@
 ---
-patch: 0.5.5e
-refreshed: 2026-10-05
+patch: 1.0.0c
+refreshed: 2026-12-20
 ---
 # Farming knowledge (patch-dependent — verify against the live game)
 
-> **Freshness stamp: researched 2026-10-03, patch 0.5.5 (the Forbidden Rites event, ends with 1.0 on
-> 2026-12-11).** Mechanics shift by patch. Treat this as **best-effort, not authoritative**; if the
+> **Freshness stamp: researched 2026-10-03, patch 0.5.5; refreshed 2026-12-20 for patch 1.0.0 through
+> 1.0.0c (the Conquerors of Wraeclast league, started 2026-12-11).** Mechanics shift by patch. Treat this as **best-effort, not authoritative**; if the
 > player sees something different in game, trust the game and lower confidence.
 >
 > **Sources:** official 0.5.5 patch notes (pathofexile.com forum thread 4000864 — quoted lines below
-> are verbatim) and its hotfixes through 0.5.5e (thread 4009785; checked 2026-10-05); poe2db.tw mechanic pages (Breach, Delirium, Ritual, Expedition, Abyss). Item
-> families come from **poe2scout's live category lists**, not from memory. Not used: poe2wiki
+> are verbatim) and its hotfixes through 0.5.5e (thread 4009785; checked 2026-10-05); official 1.0.0
+> patch notes through 1.0.0c (pathofexile2.com community patch notes, post 683 for 1.0.0; checked
+> 2026-12-20); poe2db.tw mechanic pages (Breach, Delirium, Ritual, Expedition, Abyss). Item
+> families come from **poe2scout's live category lists** (re-pulled for Conquerors of Wraeclast
+> 2026-12-20), not from memory. Not used: poe2wiki
 > (bot-challenge wall), game8 (blocks AI crawlers), Maxroll (license forbids AI use), and the
 > currency-seller "guide" sites that dominate search results.
 >
@@ -27,7 +30,7 @@ This file says **how each mechanic is targeted and what its outputs are for**. I
 |---|---|---|---|
 | Breach | Breach Tablets | `breach`, `fragments` | Catalysts (basic + Refined); Breach Splinter → Breachstone; Breachlord Sac |
 | Delirium | Delirium Tablets; Grand Mirrors | `delirium`, `fragments` | Liquid emotions (Diluted → Concentrated → Potent, each with an "Ancient" variant); Simulacrum Splinter → Simulacrum |
-| Ritual | Ritual Tablets | `ritual` | Omens; Idols; Raven-Touched Shard; An Audience with the King (in `fragments`) |
+| Ritual | Ritual Tablets | `ritual` | Omens; Idols; Raven-Touched Shard; Head of the King; Call of the Shadows; An Audience with the King (in `fragments`) |
 | Expedition | Expedition Tablets; Logbooks | `expedition` | Expedition Logbook; Sagas; Flux (Thaumaturgic by level, Blazing/Chilling/Crackling/Void, Perfect); Carved / Emergent artifacts |
 | Abyss | Abyss Tablets; Abyssal Ravines | `abyss` | Bones — Gnawed / Preserved / Ancient Jawbone, Rib, Collarbone; Preserved Cranium; Altered Collarbone; Gaze augments |
 | Essences | (found in maps) | `essences` | Essences by tier (Lesser → Greater → Perfect, plus untiered) |
@@ -46,31 +49,55 @@ instil notables onto amulets (and modify jewels), so their prices track which no
 0.5.5: *"The amount of maps the Delirium Fog spreads to from a Grand Mirror has been reduced to 10"*
 and *"The number of Delirium Monster Packs no longer scales higher beyond 100% Deliriousness."*
 0.5.5b: *"Increased the droprate of Expedition, Temple & Delirium Tablets."*
+1.0: *"Simulacrum Splinter drops are no longer withheld until the end of Delirium Encounters."*
 
 **Ritual.** Ritual Tablets add altars; killing revived monsters earns Tribute, spent on the altar's
 offered rewards (rerollable, deferrable). Omens modify how other crafting currency behaves (e.g.
-which side Chaos/Regal/Exalted Orbs act on), so omen prices track the crafting meta. Forbidden Rites
-is a Ritual-themed league: every campaign area has a Ritual encounter, and party members earn their
-own Tribute in 0.5.5. 0.5.5e: *"Fixed a bug where killing some specific bosses would prevent Ritual
-encounters from starting."*
+which side Chaos/Regal/Exalted Orbs act on), so omen prices track the crafting meta. 0.5.5e: *"Fixed a
+bug where killing some specific bosses would prevent Ritual encounters from starting."* 1.0: *"The
+following Ritual Omens are no longer obtainable: Omen of Chaotic Rarity, Omen of Chaotic Quantity, Omen
+of Chaotic Monsters, and Omen of Chaotic Effectiveness."* — what's listed of those is old stock, so
+their prices are thin and jumpy; don't read a trend into them. What Head of the King and Call of the
+Shadows are for is not researched.
 
 **Expedition.** Core (not league-only) since 0.5.5: *"Expedition Tablets can now be found in
 Standard and in the new Forbidden Rites League."* Tablets add expeditions to maps; Logbooks open
 larger Grand Expeditions; Sagas modify Grand Expeditions. Artifacts are traded to the Expedition
 NPCs for items. 0.5.5b: *"Fixed a bug where Expedition could not spawn naturally in Endgame."* and
-raised the Expedition Tablet drop rate (see Delirium).
+raised the Expedition Tablet drop rate (see Delirium). 1.0's cut to pinnacle-boss Atlas points
+*"Expedition is not affected by"* (see Atlas and league).
 
 **Abyss.** Abyss Tablets add Abysses. 0.5.5: *"Large Abyssal Ravines can now appear throughout the
 Atlas. Maps found on these ravine are guaranteed to contain Abysses."* — so Abyss can be targeted by
-where you map. Bones desecrate rare items at the Well of Souls (jawbone → weapons/quivers, rib →
+where you map. 1.0: *"Amanamu's Void Omens now only have a chance to drop, rather than being 100%
+chance. All Abyssal Omens now scale with quantity modifiers but have a lower base chance to drop."*
+Bones desecrate rare items at the Well of Souls (jawbone → weapons/quivers, rib →
 armour, collarbone → jewellery, cranium → jewels); their prices follow desecration crafting demand.
 
 **Fragments (not researched).** `fragments` mixes several mechanics' keys: Breach and Simulacrum
 splinters (above), An Audience with the King (Ritual), and items this research could not confirm —
 Crisis Fragments, the Fates, Origin Spark / Core / Cradle, Azmeri Reliquary Key, Kulemak's
 Invitation. The only verified line: *"Fixed a bug where the Bring Me Your Leader Atlas Passive was
-not dropping Crisis Fragments in high level areas."* **Price these, don't explain them** — say the
-mechanic isn't in this file.
+not dropping Crisis Fragments in high level areas."* 1.0: Ancient, Faded and Weathered Crisis
+Fragments, Origin Cradle and Origin Spark *"no longer scale their drop chance with the increased
+Waystones found in Area Tablet Modifier, but still scale with Waystone chance found on Waystones
+themselves."* **Price these, don't explain them** — say the mechanic isn't in this file.
+
+**Verisium (not researched).** poe2scout's `verisium` category (Verisium, Alloys, Starlit Ores, the
+Crests) is new to this file; what targets it and what it's for weren't researched. Price, don't explain.
+
+## Atlas and league (1.0)
+
+- *"The Core Atlas Tree Has been completely recreated"*: 75 points fill it, and *"Points for the Core
+  Atlas Tree now only come from maps with Icons in the fortress or quest objectives"* — with *"a lot
+  more points available than points required"*, so most of those maps are optional.
+- *"Defeating League Pinnacle Bosses now award 3 Atlas Passive Points from their relevant Atlas Passive
+  Tree (previously 6), Expedition is not affected by this change."*
+- **Conquerors of Wraeclast** (the 1.0 league): you build an army and take castles. Castle treasury
+  rooms hold *"a new type of crafting material that lets you reforge your gear, replacing unwanted
+  modifiers with random fractured modifiers"*; commanders can be given *"troops and Waystones, and
+  they'll send their army to clear maps and collect the rewards."* Which poe2scout category the
+  reforge material sits in is not researched.
 
 ## Decision principles (stable across patches)
 
@@ -79,7 +106,7 @@ mechanic isn't in this file.
 - **Crafting-input prices follow the crafting meta** (catalysts, emotions, omens, bones): a new
   popular craft lifts one family and leaves the rest flat. Expect split movement within a category.
 - **League phase matters.** Early in a league, outputs used for progression sell high and fall as
-  supply catches up; late in a league or event (the Forbidden Rites event ends 2026-12-11), demand thins
-  out.
+  supply catches up; late in a league or event, demand thins out. Conquerors of Wraeclast started
+  2026-12-11.
 - **Never claim a rate.** "Breach outputs are up and deep" is supportable; "Breach makes 3 div/hour"
   is not.
