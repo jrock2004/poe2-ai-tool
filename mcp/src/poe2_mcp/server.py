@@ -901,11 +901,13 @@ async def parse_pob_code(
     to parse another. Computed stats only exist for the active sets: `statsNote` says so when a
     selector picks a different one. An out-of-range position is an error, never a fallback.
 
-    `campaignRewards` gives the campaign's permanent rewards as PoB's config counts them -- `taken`,
-    `notTaken` (a pick-one with nothing chosen lists its `options`), and `unmatched` quest settings
-    our snapshot doesn't know. Weapon-set points are left out (the tree counts them). Only when
-    `fromCharacter` is true (PoB imported the character) does it say what the player took; otherwise
-    it's PoB's defaults or the guide's choices.
+    `campaignRewards` gives the campaign's permanent rewards, which from 1.0 are free passive nodes:
+    `taken` (allocated in the parsed tree; a pick-one names its `option`, None when the choice isn't
+    saved), `notTaken` (a pick-one lists its `options`), each with its `node`, `name` and `stat`, and
+    `unmatched` saved choices the tree snapshot doesn't know. Weapon-set points are left out (the tree
+    counts them). Only when `fromCharacter` is true (PoB imported the character) does it say what the
+    player took; otherwise it's what the guide's author allocated. A tree from before 1.0 gives only a
+    `note`: the rewards were PoB settings then, and aren't read.
     Offline; no network.
     """
     try:

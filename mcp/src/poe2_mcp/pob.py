@@ -21,7 +21,6 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Any, Callable
 
-from . import campaign
 from .treedata import load_snapshot
 
 # PoB annotation lines in item text that aren't readable stat mods -- dropped from the mod list. The second
@@ -215,66 +214,72 @@ def parse_pob_xml(
             [("tree", spec_i, spec_active), ("skills", skills_i, skills_active),
              ("items", items_i, items_active)]
         ),
-        "campaignRewards": _campaign_rewards(root),
+        "campaignRewards": _campaign_rewards(root, specs[spec_i] if spec_i is not None else None),
     }
 
 
-def _campaign_snapshot() -> dict[str, Any] | None:
-    version = campaign.latest_version()
-    return campaign.load_snapshot(version) if version else None
+_IMPORTED_NOTE = ("PoB imported this from a character, so the tree's campaign-reward nodes are the ones it took.")
+_AUTHOR_NOTE = ("Not imported from a character: the tree's campaign-reward nodes are the ones its author "
+                "allocated, not what a player took.")
 
 
-_IMPORTED_NOTE = ("PoB imported this from a character, which sets these from the game's record of the "
-                  "rewards it took.")
-_DEFAULTS_NOTE = ("Not imported from a character: these are the PoB's own settings (every fixed reward on and "
-                  "every pick-one at Nothing unless changed), not what a player took.")
+def _campaign_rewards(root: ET.Element, spec: ET.Element | None) -> dict[str, Any]:
+    """The campaign rewards a tree <Spec> has taken, from the tree snapshot. Pure.
 
-
-def _campaign_rewards(root: ET.Element) -> dict[str, Any]:
-    """The campaign rewards PoB's active config set counts, matched to our campaign snapshot. Pure.
-
-    PoB keys each reward "quest" + part + area + from and saves only what differs from its default: a
-    fixed reward is taken unless saved false, a pick-one is Nothing unless an option is saved. Rewards of
-    weapon-set points have no setting (the tree's point count holds them) and are left out. A saved key or
-    option the snapshot doesn't know goes in `unmatched`, never guessed into taken or not taken.
-    `fromCharacter` is whether PoB imported the build from a character (<Import lastCharacterHash>).
+    From 1.0 a campaign reward is a free passive node (kind "quest" in the snapshot): taken means
+    allocated. A pick-one's choice is <Overrides><VariantOverride nodeId effectId/>, effectId being the
+    option's own node id; with none, or one the snapshot doesn't offer, the option is None -- never
+    guessed. An override for a node that isn't a reward goes in `unmatched` ("node:effect"). A tree whose
+    snapshot has no reward nodes (before 1.0 they were PoB settings), or no snapshot, gives only a note.
+    Weapon-set points have no node: the tree's point count holds them. `fromCharacter` is whether PoB
+    imported the build from a character (<Import lastCharacterHash>).
     """
     import_el = root.find("Import")
     from_character = import_el is not None and bool(import_el.get("lastCharacterHash"))
-    snapshot = _campaign_snapshot()
-    if snapshot is None:
-        return {"fromCharacter": from_character, "note": "No campaign snapshot is installed to name the rewards."}
+    version = spec.get("treeVersion") if spec is not None else None
+    snapshot = load_snapshot(version) if version else None
+    quests = {int(node_id): info for node_id, info in (snapshot or {}).get("nodes", {}).items()
+              if info.get("kind") == "quest"}
+    if not quests:
+        return {"fromCharacter": from_character,
+                "note": f'No campaign-reward nodes for tree version "{version}". From 1.0 they are tree nodes; '
+                        "before that they were Path of Building settings, which aren't read."}
 
-    config = root.find("Config")
-    config_sets, config_active = _sets(config, "ConfigSet", _active_by_id("activeConfigSet"))
-    chosen = config_sets[config_active] if config_active is not None else config
-    saved = {} if chosen is None else {
-        el.get("name"): el.get("string", el.get("boolean")) for el in chosen.findall("Input")
-        if (el.get("name") or "").startswith("quest")
-    }
+    allocated = set(_node_ids(spec.get("nodes")))
+    overrides = {}
+    unmatched = []
+    for el in spec.findall("Overrides/VariantOverride"):
+        node, effect = el.get("nodeId", ""), el.get("effectId", "")
+        if node.isdigit() and int(node) in quests and effect.isdigit():
+            overrides[int(node)] = int(effect)
+        else:
+            unmatched.append(f"{node}:{effect}")
 
     taken: list[dict[str, Any]] = []
     not_taken: list[dict[str, Any]] = []
-    for reward in snapshot["rewards"]:
-        if reward.get("weaponSetPoints"):
-            continue
-        where = {"part": reward["part"], "area": reward["area"], "from": reward["from"]}
-        key = f"quest{reward['part']}{reward['area']}{reward['from']}"
-        value = saved.get(key)
-        if "options" in reward:
-            if value is None:
-                not_taken.append({**where, "options": reward["options"]})
+    for node_id in sorted(quests):
+        info = quests[node_id]
+        reward: dict[str, Any] = {"node": node_id, "name": info["name"]}
+        options = info.get("options")
+        if node_id not in allocated:
+            if options:
+                reward["options"] = [{"name": o["name"], "stat": "\n".join(o["stats"])} for o in options]
             else:
-                option = next((o for o in reward["options"] if o.split() == value.split()), None)
-                if option is not None:
-                    saved.pop(key)
-                    taken.append({**where, "stat": option})
+                reward["stat"] = "\n".join(info["stats"])
+            not_taken.append(reward)
+            continue
+        if options:
+            chosen = next((o for o in options if o["node"] == overrides.get(node_id)), None)
+            if chosen is None and node_id in overrides:
+                unmatched.append(f"{node_id}:{overrides[node_id]}")
+            reward["option"] = chosen["name"] if chosen else None
+            reward["stat"] = "\n".join(chosen["stats"]) if chosen else None
         else:
-            saved.pop(key, None)
-            (not_taken if value == "false" else taken).append({**where, "stat": reward["stat"]})
+            reward["stat"] = "\n".join(info["stats"])
+        taken.append(reward)
 
-    return {"fromCharacter": from_character, "taken": taken, "notTaken": not_taken, "unmatched": sorted(saved),
-            "note": _IMPORTED_NOTE if from_character else _DEFAULTS_NOTE}
+    return {"fromCharacter": from_character, "taken": taken, "notTaken": not_taken, "unmatched": sorted(unmatched),
+            "note": _IMPORTED_NOTE if from_character else _AUTHOR_NOTE}
 
 
 def _item_summary(text: str) -> dict[str, Any]:

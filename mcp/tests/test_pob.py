@@ -311,7 +311,7 @@ def _parse_with_snapshot(monkeypatch, snapshot):
 
 def test_tree_names_keystones_and_notables_from_the_spec_version(monkeypatch):
     tree, asked = _parse_with_snapshot(monkeypatch, FAKE_SNAPSHOT)
-    assert asked == ["0_5"]
+    assert set(asked) == {"0_5"}  # the tree and its campaign rewards both read it
     assert tree["treeDataVersion"] == "0_5"
     assert tree["note"] is None
     assert tree["keystones"] == [{"nodeId": 500, "name": "Zealot's Oath", "ascendancy": None,
@@ -466,7 +466,7 @@ def test_tree_spec_uses_the_selected_specs_version_for_names(monkeypatch):
     asked: list = []
     monkeypatch.setattr(pob, "load_snapshot", lambda version: asked.append(version))
     parse_pob_xml(MULTI_SET_XML, tree_spec=1)
-    assert asked == ["0_4"]
+    assert set(asked) == {"0_4"}
 
 
 def test_skill_set_and_item_set_select_which_sets_are_parsed():
@@ -517,132 +517,98 @@ def test_parse_code_passes_selectors_through():
     assert _gem_names(r) == ["Ice Shot"]
 
 
-# --- Campaign rewards from PoB's config ------------------------------------------------------------
-# PoB keys each reward "quest" + part + area + from, and saves only what differs from its default: a
-# fixed reward is taken unless saved boolean="false", a pick-one is Nothing unless an option is saved.
-# A character import sets them from GGG's quest_stats and leaves <Import lastCharacterHash>.
+# --- Campaign rewards from the tree -----------------------------------------------------------------
+# From 1.0 a campaign reward is a free passive node: taken means allocated in the tree. A pick-one's
+# choice is saved as <Overrides><VariantOverride nodeId effectId/> (effectId: the option's own node id).
+# A character import leaves <Import lastCharacterHash>.
 
-CAMPAIGN_SNAPSHOT = {
-    "version": "0_5_5",
-    "source": "test",
-    "rewards": [
-        {"part": "Act 1", "area": "Clearfell", "from": "Beira", "areaLevel": 2, "stat": "+10% to Cold Resistance"},
-        {"part": "Act 1", "area": "Hunting Grounds", "from": "Crowbell", "areaLevel": 10,
-         "stat": "+2 Weapon Set Passive Skill Points", "weaponSetPoints": 2},
-        {"part": "Act 2", "area": "Valley of the Titans", "from": "Medallion", "areaLevel": 22,
-         "options": ["30% increased Charm Charges Gained\n+1 Charm Slot",
-                     "30% increased Charm Effect Duration\n+1 Charm Slot"]},
-        {"part": "Act 2", "area": "Spires of Deshar", "from": "Sisters of Garukhan Shrine", "areaLevel": 28,
-         "stat": "+10% to Lightning Resistance"},
-        {"part": "Act 4", "area": "Halls Of The Dead", "from": "Ngamahu's Test", "areaLevel": 40,
-         "options": ["+5 to Strength", "+5% to Fire Resistance"]},
-    ],
+QUEST_SNAPSHOT = {
+    "treeVersion": "1_0",
+    "uncounted": [22820, 34570, 49308],
+    "nodes": {
+        "22820": {"name": "Clan Relics", "kind": "quest", "ascendancy": None, "stats": [], "options": [
+            {"node": 59392, "name": "Kabala Clan Relic", "stats": ["+1 Charm Slot", "30% increased Charm Charges gained"]},
+            {"node": 53229, "name": "Sun Clan Relic", "stats": ["30% increased Charm Effect Duration", "+1 Charm Slot"]},
+        ]},
+        "34570": {"name": "Head of the Winter Wolf", "kind": "quest", "ascendancy": None,
+                  "stats": ["+10% to Cold Resistance"]},
+        "49308": {"name": "Sisters of Garukhan", "kind": "quest", "ascendancy": None,
+                  "stats": ["+10% to Lightning Resistance"]},
+        "555": {"name": "Zealot's Oath", "kind": "keystone", "ascendancy": None, "stats": []},
+    },
 }
 
 
-def _config_xml(inputs: str, imported: bool = True) -> str:
-    """A PoB with one config set holding `inputs`, imported from a character or not."""
-    import_el = '<Import lastCharacterHash="e68dc6" lastLeague="SSF Forbidden Rites" lastRealm="PoE2"/>'
+def _quest_xml(nodes: str, overrides: str = "", imported: bool = True, version: str = "1_0") -> str:
+    import_el = '<Import lastCharacterHash="e68dc6" lastLeague="Conquerors of Wraeclast" lastRealm="PoE2"/>'
     return f"""<PathOfBuilding2>
   <Build level="40" className="Witch"/>
-  <Config activeConfigSet="1">
-    <ConfigSet id="1">
-{inputs}
-      <Placeholder name="enemyLevel" number="82"/>
-    </ConfigSet>
-  </Config>
+  <Tree activeSpec="1">
+    <Spec treeVersion="{version}" nodes="{nodes}">
+      <Overrides>{overrides}</Overrides>
+    </Spec>
+  </Tree>
   {import_el if imported else ""}
 </PathOfBuilding2>"""
 
 
-def _campaign(monkeypatch, xml: str) -> dict:
-    monkeypatch.setattr(pob, "_campaign_snapshot", lambda: CAMPAIGN_SNAPSHOT)
+def _campaign(monkeypatch, xml: str, snapshot=QUEST_SNAPSHOT) -> dict:
+    monkeypatch.setattr(pob, "load_snapshot", lambda version: snapshot)
     return parse_pob_xml(xml)["campaignRewards"]
 
 
-def _where(rewards: list[dict]) -> list[str]:
-    return [r["from"] for r in rewards]
-
-
-def test_campaign_rewards_from_a_character_import(monkeypatch):
-    # The line break inside the saved option is how PoB writes it; XML reads it back as a space.
-    xml = _config_xml("""      <Input name="questAct 2Valley of the TitansMedallion"
-             string="30% increased Charm Charges Gained
-+1 Charm Slot"/>
-      <Input name="questAct 2Spires of DesharSisters of Garukhan Shrine" boolean="false"/>""")
+def test_campaign_rewards_are_the_allocated_quest_nodes(monkeypatch):
+    xml = _quest_xml("34570,22820,555", '<VariantOverride nodeId="22820" effectId="53229"/>')
     rewards = _campaign(monkeypatch, xml)
     assert rewards["fromCharacter"] is True
     assert rewards["taken"] == [
-        {"part": "Act 1", "area": "Clearfell", "from": "Beira", "stat": "+10% to Cold Resistance"},
-        {"part": "Act 2", "area": "Valley of the Titans", "from": "Medallion",
-         "stat": "30% increased Charm Charges Gained\n+1 Charm Slot"},  # the snapshot's option, line break kept
+        {"node": 22820, "name": "Clan Relics", "option": "Sun Clan Relic",
+         "stat": "30% increased Charm Effect Duration\n+1 Charm Slot"},
+        {"node": 34570, "name": "Head of the Winter Wolf", "stat": "+10% to Cold Resistance"},
     ]
     assert rewards["notTaken"] == [
-        {"part": "Act 2", "area": "Spires of Deshar", "from": "Sisters of Garukhan Shrine",
-         "stat": "+10% to Lightning Resistance"},
-        {"part": "Act 4", "area": "Halls Of The Dead", "from": "Ngamahu's Test",
-         "options": ["+5 to Strength", "+5% to Fire Resistance"]},
+        {"node": 49308, "name": "Sisters of Garukhan", "stat": "+10% to Lightning Resistance"},
     ]
     assert rewards["unmatched"] == []
 
 
-def test_campaign_rewards_leave_out_weapon_set_points(monkeypatch):
-    # PoB has no setting for them (useConfig = false); the tree's point count already holds them.
-    rewards = _campaign(monkeypatch, _config_xml(""))
-    assert "Crowbell" not in _where(rewards["taken"]) + _where(rewards["notTaken"])
+def test_campaign_rewards_list_an_untaken_pick_one_with_its_options(monkeypatch):
+    rewards = _campaign(monkeypatch, _quest_xml("34570"))
+    assert {"node": 22820, "name": "Clan Relics", "options": [
+        {"name": "Kabala Clan Relic", "stat": "+1 Charm Slot\n30% increased Charm Charges gained"},
+        {"name": "Sun Clan Relic", "stat": "30% increased Charm Effect Duration\n+1 Charm Slot"},
+    ]} in rewards["notTaken"]
 
 
-def test_campaign_rewards_from_a_pob_never_imported_are_pobs_defaults(monkeypatch):
-    # A guide's PoB: nothing saved means every fixed reward on and every pick-one at Nothing. Reported as
-    # such, but not from a character, so a skill mustn't read it as what the player took.
-    rewards = _campaign(monkeypatch, _config_xml("", imported=False))
+def test_campaign_rewards_never_guess_a_pick_ones_option(monkeypatch):
+    # Allocated with no saved choice, or a choice the snapshot doesn't offer: taken, option unknown; an
+    # override for a node that isn't a reward is listed, never guessed.
+    xml = _quest_xml("22820", '<VariantOverride nodeId="22820" effectId="99999"/>'
+                              '<VariantOverride nodeId="12345" effectId="1"/>')
+    rewards = _campaign(monkeypatch, xml)
+    assert rewards["taken"] == [{"node": 22820, "name": "Clan Relics", "option": None, "stat": None}]
+    assert rewards["unmatched"] == ["12345:1", "22820:99999"]
+    assert _campaign(monkeypatch, _quest_xml("22820"))["taken"][0]["option"] is None
+
+
+def test_campaign_rewards_from_a_pob_never_imported_are_its_authors(monkeypatch):
+    # A guide's PoB: the tree is what its author allocated, so a skill mustn't read it as the player's.
+    rewards = _campaign(monkeypatch, _quest_xml("34570", imported=False))
     assert rewards["fromCharacter"] is False
-    assert _where(rewards["taken"]) == ["Beira", "Sisters of Garukhan Shrine"]
-    assert _where(rewards["notTaken"]) == ["Medallion", "Ngamahu's Test"]
-    assert rewards["note"]
+    assert "author" in rewards["note"]
 
 
-def test_campaign_rewards_quoted_names_match(monkeypatch):
-    # PoB escapes the apostrophe in "Ngamahu's Test" as &apos; in the saved name.
-    xml = _config_xml('      <Input name="questAct 4Halls Of The DeadNgamahu&apos;s Test" '
-                      'string="+5% to Fire Resistance"/>')
-    rewards = _campaign(monkeypatch, xml)
-    assert {"part": "Act 4", "area": "Halls Of The Dead", "from": "Ngamahu's Test",
-            "stat": "+5% to Fire Resistance"} in rewards["taken"]
+def test_campaign_rewards_before_1_0_say_they_are_not_read(monkeypatch):
+    # Before 1.0 the rewards were PoB settings, not tree nodes: a tree snapshot with no quest nodes.
+    old = {"treeVersion": "0_5", "uncounted": [], "nodes": {"555": QUEST_SNAPSHOT["nodes"]["555"]}}
+    rewards = _campaign(monkeypatch, _quest_xml("555", version="0_5"), snapshot=old)
+    assert set(rewards) == {"fromCharacter", "note"} and "1.0" in rewards["note"]
+    assert set(_campaign(monkeypatch, _quest_xml("555"), snapshot=None)) == {"fromCharacter", "note"}
 
 
-def test_campaign_rewards_list_quest_settings_the_snapshot_does_not_know(monkeypatch):
-    # A PoB from another patch can name a reward ours doesn't have, or an option it doesn't offer: listed,
-    # never guessed into taken or not taken.
-    xml = _config_xml("""      <Input name="questAct 5Some New AreaNew Boss" boolean="false"/>
-      <Input name="questAct 4Halls Of The DeadNgamahu&apos;s Test" string="+7% to Fire Resistance"/>""")
-    rewards = _campaign(monkeypatch, xml)
-    assert rewards["unmatched"] == ["questAct 4Halls Of The DeadNgamahu's Test",
-                                    "questAct 5Some New AreaNew Boss"]
-    assert "Ngamahu's Test" not in _where(rewards["taken"]) + _where(rewards["notTaken"])
-
-
-def test_campaign_rewards_read_only_the_active_config_set(monkeypatch):
-    xml = """<PathOfBuilding2>
-  <Config activeConfigSet="2">
-    <ConfigSet id="1"><Input name="questAct 1ClearfellBeira" boolean="false"/></ConfigSet>
-    <ConfigSet id="2"/>
-  </Config>
-</PathOfBuilding2>"""
-    assert "Beira" in _where(_campaign(monkeypatch, xml)["taken"])
-
-
-def test_campaign_rewards_without_a_config_are_pobs_defaults(monkeypatch):
+def test_campaign_rewards_without_a_tree(monkeypatch):
     rewards = _campaign(monkeypatch, "<PathOfBuilding2/>")
-    assert rewards["fromCharacter"] is False
-    assert _where(rewards["taken"]) == ["Beira", "Sisters of Garukhan Shrine"]
-
-
-def test_campaign_rewards_without_a_snapshot_say_why(monkeypatch):
-    monkeypatch.setattr(pob, "_campaign_snapshot", lambda: None)
-    rewards = parse_pob_xml(_config_xml(""))["campaignRewards"]
-    assert rewards == {"fromCharacter": True, "note": rewards["note"]}
-    assert "snapshot" in rewards["note"]
+    assert set(rewards) == {"fromCharacter", "note"}
 
 
 # --- A tree from bare node ids (guides with no PoB, e.g. Mobalytics) ------------------------------
@@ -674,7 +640,7 @@ def test_summarize_tree_names_nodes_from_the_given_version(monkeypatch):
 
     monkeypatch.setattr(pob, "load_snapshot", fake_load_snapshot)
     tree = summarize_tree([100, 200, 500], "0_5", ascendancy=[300, 400])
-    assert asked == ["0_5"]
+    assert set(asked) == {"0_5"}  # the tree and its campaign rewards both read it
     assert [n["name"] for n in tree["keystones"]] == ["Zealot's Oath"]
     assert [n["name"] for n in tree["notables"]] == ["Heavy Buffer", "Gathering Winds"]
     assert tree["passiveCount"] == 3     # 100, 200, 500
