@@ -230,6 +230,18 @@ def test_build_items_leaves_out_unreleased_bases_and_non_equipment_classes():
     assert "Keyblade" not in bases and "Divine Orb" not in bases
 
 
+def test_build_items_takes_each_shield_class_1_0_split_shields_into():
+    # Before 1.0 every shield was "Shields"; 1.0's export has Crest Shields, Targes and Tower Shields.
+    shields = "Metadata/Items/Armours/Shields/"
+    classes = {"Crest Shields": "FourShieldInt1", "Targes": "FourShieldStrDex1", "Tower Shields": "FourShieldStr1"}
+    mods_by_base = {cls: {"default": {"bases": [shields + base], "mods": {"prefix": {"IncreasedLife": {
+        "IncreasedLife1": 1}}}, "conditional_mods": None}} for cls, base in classes.items()}
+    base_items = {shields + base: {"name": cls, "item_class": cls, "release_state": "released"}
+                  for cls, base in classes.items()}
+    bases = build_items(mods_by_base, MODS, base_items)["bases"]
+    assert {name: variants[0]["class"] for name, variants in bases.items()} == {cls: cls for cls in classes}
+
+
 def test_build_items_leaves_out_bases_the_game_marks_cut():
     # "[DNT] Aged Axe" is "released" in the export but isn't in the game.
     assert "[DNT] Aged Axe" not in _items()["bases"]
@@ -1298,7 +1310,7 @@ def test_newest_snapshot_picks_the_highest_patch():
 
 def test_load_items_reads_the_committed_snapshot_once():
     items = load_items()
-    assert items["patch"] == "0.5.5" and "Rusted Greathelm" in items["bases"]
+    assert items["patch"] == "1.0.0" and "Rusted Greathelm" in items["bases"]
     assert "Waystone (Tier 16)" in items["bases"] and "Ritual Tablet" in items["bases"]
     assert "Chaos Orb" in items["texts"] and "Orb of Scouring" not in items["texts"]  # a PoE1 leftover
     assert items["texts"]["Greater Essence of the Body"]["adds"]
@@ -1312,4 +1324,4 @@ def test_load_items_reads_the_committed_snapshot_once():
 
 def test_the_committed_snapshot_names_every_node_of_the_tree_snapshot_for_the_build_planner():
     # A .build file names passives by PassiveSkills Id; parse_pob_code and the tree snapshot give node ids.
-    assert set(load_tree_snapshot("0_5")["nodes"]) <= set(load_items()["passives"])
+    assert set(load_tree_snapshot("1_0")["nodes"]) <= set(load_items()["passives"])

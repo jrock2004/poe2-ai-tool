@@ -36,12 +36,13 @@ from .knowledge import patch_key
 
 # Equipment, by mods_by_base's class names: what a player wears or wields that rolls prefixes/suffixes.
 PLAYER_CLASSES = (
-    "Amulets", "Belts", "Body Armours", "Boots", "Bows", "Bucklers", "Charms", "Claws", "Crossbows",
-    "Daggers", "Flails", "Foci", "Gloves", "Helmets", "Jewels", "Life Flasks", "Mana Flasks",
+    "Amulets", "Belts", "Body Armours", "Boots", "Bows", "Bucklers", "Charms", "Claws", "Crest Shields",
+    "Crossbows", "Daggers", "Flails", "Foci", "Gloves", "Helmets", "Jewels", "Life Flasks", "Mana Flasks",
     "One Hand Axes", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Quivers", "Rings", "Sceptres",
-    "Shields", "Spears", "Staves", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces",
-    "Two Hand Swords", "Wands",
+    "Shields", "Spears", "Staves", "Talismans", "Targes", "Tower Shields", "Traps", "Two Hand Axes",
+    "Two Hand Maces", "Two Hand Swords", "Wands",
 )
+# "Shields" is the one class before 1.0; 1.0 split it into Crest Shields, Targes and Tower Shields.
 # What a player puts in the map device that rolls prefixes/suffixes. A waystone's pool is set by its tier band
 # (T1-5, T6-10, T11-15, T16), not by item level: every map mod's level is 1.
 MAP_CLASSES = ("Tablet", "Waystones")
