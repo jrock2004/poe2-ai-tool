@@ -17,8 +17,9 @@ recent progress: when the log answers, don't ask.
 
 - **`class` is the ascendancy once the character has one**: a Witch's level-ups read "Witch" until they
   ascend and "Lich" after.
-- **Area ids** seen so far: `G<n>_…` is Act n of the campaign (`G1_2` Clearfell, `G2_4_1` Keth), its
-  town `G<n>_town`; `P<n>_…` an Interlude; `Hideout…` a hideout (always area level 65, whatever the
+- **Area ids** seen so far: `G<n>_…` is Act n of the campaign, 1 to 6 (`G1_2` Clearfell, `G2_4_1` Keth,
+  `G5_1` Oriath Harbour), its town `G<n>_town`; `P<n>_…` an Interlude, in a log from before 1.0 (1.0
+  removed the Interludes); `Hideout…` a hideout (always area level 65, whatever the
   character's level); `Sanctum_…` the Trial of the Sekhemas; `Map<Name>` a map (`MapFlotsam`). An id you don't
   recognise is "an area I can't place", not a guess.
 - A town's `areaLevel` is the level of the act's highest area, not the character's.
