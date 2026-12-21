@@ -9,8 +9,8 @@ refreshed: 2026-12-20
 > `item_text`, 2026-10-07; refreshed for 1.0.0 through 1.0.0c 2026-12-20.** Affix limits
 > are from the game's `Rarity` table, and the corrupted-item error from its client strings, both in
 > repoe-fork/dat-export@11785c741c46 (game 1.0.0.5.3; unchanged from 0.5.5). The Greater/Perfect
-> minimum modifier levels are from poe2db's currency page, checked for 0.5.5 and not re-checked for
-> 1.0 (its notes don't change them). 1.0 lines are quoted from the official 1.0.0 patch notes through
+> minimum modifier levels are from poe2db's currency page, re-checked 2026-12-20 in the 1.0 league:
+> unchanged from 0.5.5, as are these orbs' `CurrencyItems` rows in the game data. 1.0 lines are quoted from the official 1.0.0 patch notes through
 > 1.0.0c (pathofexile2.com community patch notes). Sources: dat-export `Rarity.csv`,
 > `ClientStrings.csv`; poe2db `Stackable_Currency`; the 1.0 notes. Where to look things up, and what to avoid, is in `poe2-core`'s
 > `references/sources.md`. If the player quotes different in-game wording, trust the game and lower
