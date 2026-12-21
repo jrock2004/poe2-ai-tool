@@ -1,16 +1,18 @@
 ---
-patch: 0.5.5e
-refreshed: 2026-10-07
+patch: 1.0.0c
+refreshed: 2026-12-20
 ---
 # Crafting knowledge (patch-dependent — verify against the live game)
 
 > **Freshness stamp: researched 2026-10-03; item rules re-sourced from game data 2026-10-06 (patch
 > 0.5.5e); mod tiers moved to `mod_tiers`, and currency text, essence modifiers and augment effects to
-> `item_text`, 2026-10-07.** Affix limits
+> `item_text`, 2026-10-07; refreshed for 1.0.0 through 1.0.0c 2026-12-20.** Affix limits
 > are from the game's `Rarity` table, and the corrupted-item error from its client strings, both in
-> repoe-fork/dat-export@16088913cc94 (game 4.5.5.2). The Greater/Perfect minimum modifier levels are
-> from poe2db's currency page. Sources: dat-export `Rarity.csv`, `ClientStrings.csv`; poe2db
-> `Stackable_Currency`. Where to look things up, and what to avoid, is in `poe2-core`'s
+> repoe-fork/dat-export@11785c741c46 (game 1.0.0.5.3; unchanged from 0.5.5). The Greater/Perfect
+> minimum modifier levels are from poe2db's currency page, checked for 0.5.5 and not re-checked for
+> 1.0 (its notes don't change them). 1.0 lines are quoted from the official 1.0.0 patch notes through
+> 1.0.0c (pathofexile2.com community patch notes). Sources: dat-export `Rarity.csv`,
+> `ClientStrings.csv`; poe2db `Stackable_Currency`; the 1.0 notes. Where to look things up, and what to avoid, is in `poe2-core`'s
 > `references/sources.md`. If the player quotes different in-game wording, trust the game and lower
 > confidence.
 
@@ -89,7 +91,17 @@ base can roll, each tier's value range and the item level it needs, from the gam
 base with no matching family means the mod can't roll there. Never fill in a tier from memory.
 
 Corruption is separate: on a helmet, a Vaal corruption enchantment can give `+1 to Level of all Minion
-Skills`, and poe2db lists an "upgraded corruption" version at +2. Both make the item corrupted.
+Skills`, and poe2db lists an "upgraded corruption" version at +2. Both make the item corrupted. 1.0
+fixed *"a bug where corrupting an item could reroll the values of unscalable stats"*, and *"Poison
+Chance is no longer obtainable from Corruption Implicit Modifiers or Jewels."*
+
+**1.0 changes to fractured and desecrated mods** (verbatim; how fracturing works isn't otherwise in this
+file): *"Desecrated Modifiers now state that they cannot be Fractured."* The *"+1 Prefix Modifiers
+Allowed and +1 Suffix Modifier Allowed Jewel Modifiers granted by the Ancient Potent Liquid Contempt and
+Ancient Liquid Contempt are now considered Fractured Modifiers."* The Conquerors of Wraeclast league's
+castle treasuries hold *"a new type of crafting material that lets you reforge your gear, replacing
+unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing
+other crafts"* — which item that is, and its odds, are not researched.
 
 ## Not researched
 
