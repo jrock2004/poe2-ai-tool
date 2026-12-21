@@ -906,8 +906,9 @@ async def parse_pob_code(
     saved), `notTaken` (a pick-one lists its `options`), each with its `node`, `name` and `stat`, and
     `unmatched` saved choices the tree snapshot doesn't know. Weapon-set points are left out (the tree
     counts them). Only when `fromCharacter` is true (PoB imported the character) does it say what the
-    player took; otherwise it's what the guide's author allocated. A tree from before 1.0 gives only a
-    `note`: the rewards were PoB settings then, and aren't read.
+    player took; otherwise it's what the guide's author allocated. A tree from before 1.0, or one with
+    no reward node allocated (an import from a PoB that didn't know the nodes loses them all), gives only
+    a `note`: it says nothing about which rewards were taken.
     Offline; no network.
     """
     try:

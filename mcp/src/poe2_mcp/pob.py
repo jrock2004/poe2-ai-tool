@@ -230,7 +230,9 @@ def _campaign_rewards(root: ET.Element, spec: ET.Element | None) -> dict[str, An
     allocated. A pick-one's choice is <Overrides><VariantOverride nodeId effectId/>, effectId being the
     option's own node id; with none, or one the snapshot doesn't offer, the option is None -- never
     guessed. An override for a node that isn't a reward goes in `unmatched` ("node:effect"). A tree whose
-    snapshot has no reward nodes (before 1.0 they were PoB settings), or no snapshot, gives only a note.
+    snapshot has no reward nodes (before 1.0 they were PoB settings), or no snapshot, gives only a note;
+    so does a tree with none of them allocated (a real 1.0 import at level 87 had none: PoB drops node
+    ids its tree data doesn't know).
     Weapon-set points have no node: the tree's point count holds them. `fromCharacter` is whether PoB
     imported the build from a character (<Import lastCharacterHash>).
     """
@@ -246,6 +248,11 @@ def _campaign_rewards(root: ET.Element, spec: ET.Element | None) -> dict[str, An
                         "before that they were Path of Building settings, which aren't read."}
 
     allocated = set(_node_ids(spec.get("nodes")))
+    if not allocated & quests.keys():
+        return {"fromCharacter": from_character,
+                "note": "None of the campaign-reward nodes are on this tree, which says nothing about which were "
+                        "taken: Path of Building drops nodes its tree data doesn't know, so an import from a PoB "
+                        "without them loses every reward."}
     overrides = {}
     unmatched = []
     for el in spec.findall("Overrides/VariantOverride"):

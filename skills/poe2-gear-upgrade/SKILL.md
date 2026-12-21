@@ -54,8 +54,9 @@ Rank problems by severity, not by what's easiest to shop for:
    isn't on the tree: not done yet, or done and its free node not allocated — either way, free. A
    pick-one in `notTaken` may have a resistance among its `options`. A pick-one in `taken` names its
    `option`: another stat was the player's choice, not a missed resistance; `option: null` means the
-   PoB didn't save which, so ask. A `campaignRewards` with only a `note` (a build from before 1.0) says
-   nothing about rewards. Without `fromCharacter: true` (a guide's PoB, an old one, or no code), check
+   PoB didn't save which, so ask. A `campaignRewards` with only a `note` (a build from before 1.0, or a tree
+   with no reward nodes) says nothing about rewards, even with `fromCharacter: true`. Otherwise, without
+   `fromCharacter: true` (a guide's PoB, or no code), and whenever there's only a `note`, check
    `game_log` (`sessions: 20`) first: a reward this character got shows in a session's `rewards`, so it
    was taken — don't ask about it (`poe2-core/references/game-log.md` → "Rewards"; one missing from the
    log isn't proof it was missed). For each other reward in an `act` the character has finished, ask:

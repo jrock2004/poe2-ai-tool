@@ -606,6 +606,14 @@ def test_campaign_rewards_before_1_0_say_they_are_not_read(monkeypatch):
     assert set(_campaign(monkeypatch, _quest_xml("555"), snapshot=None)) == {"fromCharacter", "note"}
 
 
+def test_campaign_rewards_from_a_tree_with_none_allocated_say_nothing(monkeypatch):
+    # A real level-87 1.0 character import had none of the 19: PoB drops node ids its tree data doesn't
+    # know, so an import from a PoB without them loses every reward. None allocated is not "none taken".
+    rewards = _campaign(monkeypatch, _quest_xml("555"))
+    assert set(rewards) == {"fromCharacter", "note"} and rewards["fromCharacter"] is True
+    assert "none" in rewards["note"].lower()
+
+
 def test_campaign_rewards_without_a_tree(monkeypatch):
     rewards = _campaign(monkeypatch, "<PathOfBuilding2/>")
     assert set(rewards) == {"fromCharacter", "note"}
