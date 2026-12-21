@@ -1,6 +1,6 @@
 """Unit tests for the stash-layout reading view and the get_stash_layout core (pure, no network).
 
-reading_view is tested on hand-built slots; stash_layout on the committed 0.5.5 snapshot, whose rows
+reading_view is tested on hand-built slots; stash_layout on the committed 1.0.0 snapshot, whose rows
 were checked against real screenshots when it was generated.
 """
 from poe2_mcp.stashlayout import Slot, latest_version, load_snapshot, reading_view, stash_layout
@@ -82,7 +82,7 @@ def items(row):
 
 
 def test_latest_version_is_the_committed_snapshot():
-    assert latest_version() == "0_5_5"
+    assert latest_version() == "1_0_0"
 
 
 def test_load_snapshot_rejects_malformed_versions():
@@ -93,8 +93,8 @@ def test_load_snapshot_rejects_malformed_versions():
 
 def test_currency_layout():
     out = stash_layout("currency")
-    assert (out["tab"], out["version"], out["patch"]) == ("currency", "0_5_5", "0.5.5")
-    assert "16088913" in out["source"]
+    assert (out["tab"], out["version"], out["patch"]) == ("currency", "1_0_0", "1.0.0")
+    assert "11785c74" in out["source"]
     assert out["craftingSlot"] is True
     assert out["overlaps"] == []
     assert items(out["rows"][0]) == [
@@ -112,9 +112,10 @@ def test_currency_layout():
 
 def test_ritual_layout():
     out = stash_layout("ritual")
-    assert [sorted(p) for p in out["overlaps"]] == [["CurrencyRitualShard", "RitualPinnacleKey"]]
+    # 0.5.5 stacked Petition Splinter on the pinnacle key; 1.0 moved it to its own remove-only slot.
+    assert out["overlaps"] == []
     held = {s["item"] for s in out["onlyWhenHeld"]}
-    assert "Omen of Sinistral Coronation" in held
+    assert "Omen of Sinistral Coronation" in held and "Petition Splinter" in held
     exalt = next(s for row in out["rows"] for s in row["slots"] if s["item"] == "Omen of Sinistral Exaltation")
     assert exalt["label"] == "Exalted"
 
