@@ -246,7 +246,7 @@ read live, so there's nothing to refresh. GhazzyTV and Lollash don't: their guid
 with no per-author page, so `sources.md` keeps the list ("GhazzyTV and Lollash guides").
 
 1. Ask Claude to refresh it, or do it by hand: open each class page on poe-vault.com (`/poe2/<class>/`,
-   eight classes), and on every minion-type guide (minions, spectres, companions and tamed beasts,
+   ten classes), and on every minion-type guide (minions, spectres, companions and tamed beasts,
    Infernal Legion, reavers…) read the byline. Theirs list GhazzyTV as author or under "Co-Authored".
 2. Update the list — guides added or gone, the patch each class page shows — and its "checked" date, and
    the two creators' "Last verified" in the table.
