@@ -1,6 +1,7 @@
 """Unit tests for the PoB code decoder/parser (pure, no network)."""
 import base64
 import zlib
+from pathlib import Path
 
 import pytest
 
@@ -612,6 +613,26 @@ def test_campaign_rewards_from_a_tree_with_none_allocated_say_nothing(monkeypatc
     rewards = _campaign(monkeypatch, _quest_xml("555"))
     assert set(rewards) == {"fromCharacter", "note"} and rewards["fromCharacter"] is True
     assert "none" in rewards["note"].lower()
+
+
+def test_campaign_rewards_from_a_real_1_0_character_import():
+    # The tree of a level-87 character imported into PoB dev (Dec 2026), on the committed 1_0 snapshot:
+    # every act reward allocated, the three Kingsmarch boons not, each pick-one's saved choice named.
+    xml = (Path(__file__).parent / "pob_1_0_campaign_import.xml").read_text(encoding="utf-8")
+    parsed = parse_pob_xml(xml)
+    rewards = parsed["campaignRewards"]
+    assert rewards["fromCharacter"] is True and rewards["unmatched"] == []
+    assert len(rewards["taken"]) == 16
+    assert [r["name"] for r in rewards["notTaken"]] == ["Uhtred's Boon", "Vorana's Boon", "Medved's Boon"]
+    options = {r["name"]: r["option"] for r in rewards["taken"] if "option" in r}
+    assert options == {
+        "Tattoo of Ngamahu": "Strength Tattoo of Ngamahu", "Clan Relics": "Kabala Clan Relic",
+        "Tattoo of Tawhoa": "Dexterity Tattoo of Tawhoa", "Venom Draught": "Venom Draught of Stone",
+        "Tattoo of Tasalio": "Intelligence Tattoo of Tasalio", "Karui Lesson": "Kaom's Lesson",
+        "Goddess of Justice": "Goddess of Justice",
+    }
+    # Reward nodes are free: PoB's own count for this character is 110 passive points.
+    assert (parsed["tree"]["allocatedCount"], parsed["tree"]["passiveCount"]) == (136, 110)
 
 
 def test_campaign_rewards_without_a_tree(monkeypatch):
