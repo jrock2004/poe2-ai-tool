@@ -155,6 +155,74 @@ def test_extract_uncounted_with_none_is_empty():
     assert extract_uncounted(parse_lua_table(TREE_LUA)) == []
 
 
+# Campaign rewards, which 1.0 made passive nodes: a fixed one and a pick-one, shaped like real 1_0 tree.lua.
+QUEST_LUA = r'''return {
+	nodes={
+		[22820]={
+			connections={
+			},
+			isFreeAllocate=true,
+			isMultipleChoiceVariant=true,
+			isQuestReward=true,
+			name="Clan Relics",
+			options={
+				[1]={
+					effectId=59392,
+					name="Kabala Clan Relic",
+					stats={
+						[1]="+1 Charm Slot",
+						[2]="30% increased Charm Charges gained"
+					}
+				},
+				[2]={
+					effectId=53229,
+					name="Sun Clan Relic",
+					stats={
+						[1]="30% increased Charm Effect Duration",
+						[2]="+1 Charm Slot"
+					}
+				}
+			},
+			stats={
+			},
+			stringId="QuestFlagRewardPassiveMedallion"
+		},
+		[34570]={
+			connections={
+			},
+			isFreeAllocate=true,
+			isQuestReward=true,
+			name="Head of the Winter Wolf",
+			stats={
+				[1]="+10% to Cold Resistance"
+			},
+			stringId="QuestFlagRewardPassiveCroneDropUsed"
+		},
+		[59]={
+			isNotable=true,
+			name="Incessant Cacophony",
+			options={
+				["Abyssal Lich"]={
+					ascendancyName="Abyssal Lich"
+				}
+			}
+		}
+	}
+}'''
+
+
+def test_extract_named_nodes_keeps_campaign_reward_nodes_with_their_options():
+    named = extract_named_nodes(parse_lua_table(QUEST_LUA))
+    assert named["34570"] == {"name": "Head of the Winter Wolf", "kind": "quest", "ascendancy": None,
+                              "stats": ["+10% to Cold Resistance"]}
+    assert named["22820"] == {"name": "Clan Relics", "kind": "quest", "ascendancy": None, "stats": [], "options": [
+        {"node": 59392, "name": "Kabala Clan Relic", "stats": ["+1 Charm Slot", "30% increased Charm Charges gained"]},
+        {"node": 53229, "name": "Sun Clan Relic", "stats": ["30% increased Charm Effect Duration", "+1 Charm Slot"]},
+    ]}
+    # Elsewhere `options` overrides a node per ascendancy: not a campaign pick-one.
+    assert "options" not in named["59"]
+
+
 def test_extract_named_nodes_marks_ascendancy_choice_options():
     # A choice option (e.g. Deadeye's Point Blank / Far Shot) is what the player picked under a
     # choice-parent notable -- named as its own kind so the pick isn't lost among small nodes.

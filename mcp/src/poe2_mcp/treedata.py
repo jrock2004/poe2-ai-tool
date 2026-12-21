@@ -192,22 +192,27 @@ def from_ggg_export(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def extract_named_nodes(tree: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Select the nodes worth naming from a parsed tree.lua: keystones, notables, ascendancy nodes.
+    """Select the nodes worth naming from a parsed tree.lua: keystones, notables, ascendancy nodes, and
+    campaign rewards (from 1.0 a campaign reward is a free passive node, `isQuestReward`).
 
     Returns {str(node id): {name, kind, ascendancy, stats}} where kind is the first that applies of
-    'keystone' | 'notable' | 'choice' (an ascendancy choice option -- what the player picked under a
-    choice-parent notable) | 'small'. 'choice' and 'small' only appear for ascendancy nodes, since
-    ordinary small nodes are excluded. ascendancy is the ascendancy name or None, and stats is a list
-    of stat lines ([] if none).
+    'quest' (a campaign reward) | 'keystone' | 'notable' | 'choice' (an ascendancy choice option --
+    what the player picked under a choice-parent notable) | 'small'. 'choice' and 'small' only appear
+    for ascendancy nodes, since ordinary small nodes are excluded. ascendancy is the ascendancy name or
+    None, and stats is a list of stat lines ([] if none). A pick-one campaign reward also has
+    `options`: [{node (the option's own id), name, stats}], in the tree's order. GGG's tree export
+    doesn't carry campaign rewards, so a snapshot made from it has none.
     """
     named: dict[str, dict[str, Any]] = {}
     nodes = tree.get("nodes") or {}
     for node_id in sorted(nodes):  # stable order -> reviewable diffs between patches
         node = nodes[node_id]
         ascendancy = node.get("ascendancyName")
-        if not (node.get("isKeystone") or node.get("isNotable") or ascendancy):
+        if not (node.get("isKeystone") or node.get("isNotable") or ascendancy or node.get("isQuestReward")):
             continue
-        if node.get("isKeystone"):
+        if node.get("isQuestReward"):
+            kind = "quest"
+        elif node.get("isKeystone"):
             kind = "keystone"
         elif node.get("isNotable"):
             kind = "notable"
@@ -215,14 +220,23 @@ def extract_named_nodes(tree: dict[str, Any]) -> dict[str, dict[str, Any]]:
             kind = "choice"
         else:
             kind = "small"
-        stats = node.get("stats") or []
         named[str(node_id)] = {
             "name": node.get("name"),
             "kind": kind,
             "ascendancy": ascendancy,
-            "stats": list(stats.values()) if isinstance(stats, dict) else list(stats),
+            "stats": _stat_lines(node),
         }
+        if kind == "quest" and node.get("options"):  # elsewhere `options` overrides a node per ascendancy
+            named[str(node_id)]["options"] = [
+                {"node": option.get("effectId"), "name": option.get("name"), "stats": _stat_lines(option)}
+                for option in node["options"]
+            ]
     return named
+
+
+def _stat_lines(node: dict[str, Any]) -> list[str]:
+    stats = node.get("stats") or []
+    return list(stats.values()) if isinstance(stats, dict) else list(stats)
 
 
 def extract_uncounted(tree: dict[str, Any]) -> list[int]:
