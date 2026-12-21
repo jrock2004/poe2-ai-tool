@@ -1,0 +1,1 @@
+{"status": "ok", "folder": "C:\\Users\\player\\OneDrive\\Documents\\Path of Building (PoE2)\\Builds", "builds": [{"file": "1.0/Lich Essence Drain.xml", "name": "Lich Essence Drain", "modified": "2026-12-20T18:02:10", "className": "Witch", "ascendancy": "Lich", "level": 38, "treeVersion": "1_0"}]}
