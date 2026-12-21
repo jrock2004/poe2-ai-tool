@@ -1,11 +1,11 @@
 ---
-patch: 0.5.5e
-refreshed: 2026-10-07
+patch: 1.0.0c
+refreshed: 2026-12-20
 ---
 # Trials knowledge (patch-dependent — verify against the live game)
 
-> **Freshness stamp: researched 2026-09-15; refreshed 2026-10-07 for patch 0.5.5, hotfixes through
-> 0.5.5e (0.5.5e changed nothing in the trials).**
+> **Freshness stamp: researched 2026-09-15; refreshed 2026-12-20 for patch 1.0.0, lettered patches and
+> hotfixes through 1.0.0c. 1.0 changed both trials' pools not at all (checked against the game data).**
 > This file holds how the trials *work* and how to *choose*. What each trial can offer — the Trial of
 > Chaos modifiers and wagers, the Sekhemas afflictions, boons and pledges, with their exact text — comes
 > from `trial_pool('chaos')` and `trial_pool('sekhemas')`, generated from the game's files. Quote those;
@@ -13,7 +13,9 @@ refreshed: 2026-10-07
 > player quotes different wording in-game, trust the game and lower confidence (the confidence rubric
 > counts knowledge recency).
 > Sources: official 0.5.5 patch notes (pathofexile.com forum thread 4000864 — quoted lines below are
-> verbatim) and its hotfixes through 0.5.5d, plus 0.5.5e (thread 4009785; checked 2026-10-07);
+> verbatim) and its hotfixes through 0.5.5d, plus 0.5.5e (thread 4009785; checked 2026-10-07); official
+> 1.0.0 patch notes and 1.0.0b–1.0.0c with their hotfixes (pathofexile2.com community patch notes, post
+> 683 for 1.0.0; checked 2026-12-20);
 > poe-vault, Fextralife wiki, conquestcapped for Sekhemas mechanics. Third-party guides still list the
 > *pre-rework* Chaos numbers — take texts from `trial_pool`, not from them.
 > The patch-note lines here are *changes*, so this isn't every rule: one it doesn't state is not
@@ -33,6 +35,11 @@ ends.** So survivability here is *not getting hit* and *honour buffer*, more tha
 0.5.5: *"The Trial of Sekhemas now has inherent bonuses starting at Area Level 65."* — more and
 stronger magic/rare packs, better boss drops — *"to compensate for Atlas Passive Bonuses not applying
 inside the Trial of Sekhemas."*
+1.0: *"In the Trial of the Sekhemas, damage dealt to Ward now causes Honour loss."* — Ward no longer
+shields Honour, so count a Ward build's hits as honour hits. 1.0.0b fixed *"a bug where the Embrace the
+Night Keystone Passive Skill could prevent honour from being lost"*, so that keystone no longer protects
+Honour either. Rattlecage, the Earthbreaker *"now drops an Uncut Spirit Gem when first defeated"*, and
+the reward chests can now hold Traps, Daggers and Swords (1.0.0b).
 **Leaving early.** You can leave a Sekhemas run before the last floor (confirmed in game by the player,
 2026-10-10; poe2db's trial page doesn't cover it). Whether the run can then be resumed, as a Trial of
 Chaos run can since 0.5.5, is not researched.
