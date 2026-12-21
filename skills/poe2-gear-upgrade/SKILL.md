@@ -56,10 +56,10 @@ Rank problems by severity, not by what's easiest to shop for:
    `option`: another stat was the player's choice, not a missed resistance; `option: null` means the
    PoB didn't save which, so ask. A `campaignRewards` with only a `note` (a build from before 1.0, or a tree
    with no reward nodes) says nothing about rewards, even with `fromCharacter: true`. Otherwise, without
-   `fromCharacter: true` (a guide's PoB, or no code), and whenever there's only a `note`, check
-   `game_log` (`sessions: 20`) first: a reward this character got shows in a session's `rewards`, so it
-   was taken — don't ask about it (`poe2-core/references/game-log.md` → "Rewards"; one missing from the
-   log isn't proof it was missed). For each other reward in an `act` the character has finished, ask:
+   `fromCharacter: true` (a guide's PoB, or no code), and whenever there's only a `note`, the
+   game log can't help: from 1.0 it never names a campaign reward (`poe2-core/references/game-log.md` →
+   "Rewards"), so use `game_log` only for how far the character has got. For each reward in an `act`
+   the character has finished, ask:
    "Did you take Head of the Winter Wolf — +10% cold resistance, from Beira in Clearfell (Act 1)? It's
    free and permanent." A reward with `act: null` unlocks somewhere else (`unlocked`, e.g. near the
    Ruins of Kingsmarch): say where, without assuming the character has been there. A pick-one gave the

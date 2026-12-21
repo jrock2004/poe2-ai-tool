@@ -12,7 +12,7 @@ recent progress: when the log answers, don't ask.
 | The area the player last entered: name, `areaId`, `areaLevel` (the monster level there) | Who is logged in right now: login names no character |
 | A character's name, class and level, **each time it levels up** | Skills used, kills, loot, damage |
 | Each death: who, when, where | What killed them |
-| Quest rewards as the game announced them ("+10% to Cold Resistance", "2 Passive Skill Points") | Anything before `coveredFrom` (only the log's end is read; players also delete it) |
+| Points the game announced ("You have received 2 Passive Skill Points.", "… 2 Weapon Set Passive Skill Points.", atlas and Genesis Tree points) | Which campaign rewards were taken: from 1.0 they are passive-tree nodes, and the log names none of them. Anything before `coveredFrom` (only the log's end is read; players also delete it) |
 | Each map run: which map, its area level, how many times they went in, minutes inside, deaths there | Whether a map was finished, or which league mechanics were run in it (Ritual, Expedition, Breach…) |
 
 - **`class` is the ascendancy once the character has one**: a Witch's level-ups read "Witch" until they
@@ -39,10 +39,14 @@ for the character being worked on (same name), and only while it's still true:
 
 ## Rewards
 
-A fixed campaign reward (`campaign_rewards`) whose text appears in a session's `rewards` for this
-character was taken. A reward missing from the log is **not** proof it was missed: it may predate
-`coveredFrom`, or come from a log the player deleted. Only a level-up or death names a character, so a
-"You have received …" line belongs to whoever played that session (`character`).
+From 1.0, a session's `rewards` are only points: a skill-point book gives "You have received 2 Passive
+Skill Points." and "You have received 2 Weapon Set Passive Skill Points." together, and the atlas and
+Genesis Tree give their own. The campaign's stat rewards (`campaign_rewards`: resistances, spirit,
+life) are free passive-tree nodes, and the log never mentions one — so it can't say whether one was
+taken; a character-import PoB code can (`campaignRewards`). A log from before 1.0 may still name them
+("+10% to Cold Resistance"): such a line for this character means that reward was taken then. Only a
+level-up or death names a character, so a "You have received …" line belongs to whoever played that
+session (`character`).
 
 ## When it comes back empty
 
