@@ -45,19 +45,25 @@ Rank problems by severity, not by what's easiest to shop for:
    harder to fix; note it but don't obsess unless the build is chaos-fragile.
 
    **Free resistance first.** Before shopping for a missing resistance, check the campaign's permanent
-   ones with `campaign_rewards('resistance')`: each says where it is (`part`, `area`), what gives it
-   (`from`), and how much. The character's own numbers — a character-import PoB code or the in-game
-   panel — already count the rewards it took, so never add these on top. Which ones were taken: when
-   the player's PoB code has `campaignRewards.fromCharacter: true`, PoB read them from the game, so
-   don't ask. A fixed resistance reward in `notTaken` was missed; a pick-one in `notTaken` hasn't been
-   done yet, and one of its `options` may be a resistance. A pick-one in `taken` with another stat was
-   the player's choice, not a missed resistance. Without `fromCharacter: true` (a guide's PoB, or no
-   code), check `game_log` (`sessions: 20`) first: a reward this character got shows in a session's `rewards`, so it was
-   taken — don't ask about it (`poe2-core/references/game-log.md` → "Rewards"; one missing from the log
-   isn't proof it was missed). For each other reward whose `areaLevel` the character has passed, ask: "Did you take Beira's +10% cold resistance in Clearfell (Act 1)? It's free and
-   permanent." A pick-one reward (`options`) gave the resistance only if they chose it. Seven Pillars'
-   last option *lowers* every resistance (it's the experience trade), so never suggest it. A missed
-   reward is the cheapest fix there is: put it ahead of any purchase.
+   ones with `campaign_rewards('resistance')`: each has its `name`, the `act` it unlocks in, `where`
+   (the game's own hint, e.g. "Find Beira in Clearfell"), and how much (`stat`, or a pick-one's
+   `options`). From 1.0 each is a free passive-tree node. The character's own numbers — a
+   character-import PoB code or the in-game panel — already count the rewards it took, so never add
+   these on top. Which ones were taken: when the player's PoB code has `campaignRewards.fromCharacter:
+   true`, they're read from the character's tree, so don't ask. A fixed resistance reward in `notTaken`
+   isn't on the tree: not done yet, or done and its free node not allocated — either way, free. A
+   pick-one in `notTaken` may have a resistance among its `options`. A pick-one in `taken` names its
+   `option`: another stat was the player's choice, not a missed resistance; `option: null` means the
+   PoB didn't save which, so ask. A `campaignRewards` with only a `note` (a build from before 1.0) says
+   nothing about rewards. Without `fromCharacter: true` (a guide's PoB, an old one, or no code), check
+   `game_log` (`sessions: 20`) first: a reward this character got shows in a session's `rewards`, so it
+   was taken — don't ask about it (`poe2-core/references/game-log.md` → "Rewards"; one missing from the
+   log isn't proof it was missed). For each other reward in an `act` the character has finished, ask:
+   "Did you take Head of the Winter Wolf — +10% cold resistance, from Beira in Clearfell (Act 1)? It's
+   free and permanent." A reward with `act: null` unlocks somewhere else (`unlocked`, e.g. near the
+   Ruins of Kingsmarch): say where, without assuming the character has been there. A pick-one gave the
+   resistance only if they chose it. A missed reward is the cheapest fix there is: put it ahead of any
+   purchase.
 2. **Low life / energy shield** for the character's level and goal (bossing wants more than mapping).
 3. **Unmet attribute or requirement gaps** (str/dex/int to equip/use skills), and **Spirit** for
    minion/aura builds (it gates how much they can run).
