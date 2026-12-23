@@ -15,6 +15,7 @@ set, and the guide's notes on passives, gems and gear -- for writing the in-game
 from __future__ import annotations
 
 import base64
+import math
 import re
 import zlib
 import xml.etree.ElementTree as ET
@@ -34,6 +35,12 @@ _ITEM_META_PREFIXES = (
 )
 # Inline PoB tags like {range:0.5}, {crafted}, {tags:...}; Solved Exile's {stats:{"...":18}} nests one level.
 _TAG_RE = re.compile(r"\{(?:[^{}]|\{[^{}]*\})*\}")
+
+# A mod's roll (0 to 1, or a list with one per range) and the ranges it applies to, e.g. (5-8) or (-10--5).
+_ROLL_RE = re.compile(r"\{range:([\d.,]+)\}")
+_NUMBER = r"-?\d+(?:\.\d+)?"
+_RANGE_RE = re.compile(rf"(\+?)\(({_NUMBER})-({_NUMBER})\)(%? (?:increased|reduced|more|less)\b)?")
+_ANTONYMS = {"increased": "reduced", "reduced": "increased", "more": "less", "less": "more"}
 
 # The PlayerStat keys most useful for gear/build diagnosis, surfaced as friendly convenience fields.
 _RESIST_KEYS = {"FireResist": "fire", "ColdResist": "cold", "LightningResist": "lightning",
@@ -83,11 +90,45 @@ def _num(v: str | None) -> float | None:
         return None
 
 
-def _clean_item_mods(text: str) -> tuple[str, str, str, list[str], list[str]]:
+def _apply_roll(line: str) -> str:
+    """'{range:0.5}+(36-40)% to X' -> '{range:0.5}+38% to X': PoB saves a mod as its range and where it rolled.
+
+    Mirrors PoB's itemLib.applyRange, rounding to the decimals the range shows. One roll applies to every
+    range in the line; a list has one for each (0.5 past its end). A line with no roll keeps its range.
+    """
+    tag = _ROLL_RE.search(line)
+    if tag is None:
+        return line
+    try:
+        rolls = [float(r) for r in tag.group(1).split(",")]
+    except ValueError:
+        return line
+    seen = 0
+
+    def value(m: re.Match[str]) -> str:
+        nonlocal seen
+        roll = rolls[0] if len(rolls) == 1 else rolls[seen] if seen < len(rolls) else 0.5
+        seen += 1
+        sign, low, high, word = m.group(1), m.group(2), m.group(3), m.group(4) or ""
+        decimals = max(len(n.partition(".")[2]) for n in (low, high))
+        rolled = float(low) + roll * (float(high) - float(low))
+        scaled = math.floor(abs(rolled) * 10**decimals + 0.5 + 1e-6)  # half away from zero, as PoB rounds
+        number = f"{scaled / 10**decimals:.{decimals}f}"
+        if rolled >= 0 or not scaled:
+            return f"{sign}{number}{word}"
+        if word:  # "-10% increased" reads "10% reduced"
+            unit, _, direction = word.rpartition(" ")
+            return f"{number}{unit} {_ANTONYMS[direction]}"
+        return f"-{number}"
+
+    return _RANGE_RE.sub(value, line)
+
+
+def _clean_item_mods(text: str, rolls: bool = True) -> tuple[str, str, str, list[str], list[str]]:
     """Parse a PoB <Item> text block -> (rarity, name, base, implicit mods, explicit mods).
 
     PoB writes `Implicits: N` and then the N implicit lines; everything after them is explicit. With
-    no `Implicits:` line, every mod is treated as explicit.
+    no `Implicits:` line, every mod is treated as explicit. `rolls`: give each mod's roll, not its range.
     """
     lines = [ln.rstrip() for ln in (text or "").strip().splitlines()]
     rarity = name = base = ""
@@ -105,7 +146,7 @@ def _clean_item_mods(text: str) -> tuple[str, str, str, list[str], list[str]]:
     for i, ln in enumerate(lines):
         if i in skip:
             continue
-        s = _TAG_RE.sub("", ln).strip()
+        s = _TAG_RE.sub("", _apply_roll(ln) if rolls else ln).strip()
         if s.startswith("Implicits:"):
             try:
                 implicits_left = int(s.split(":", 1)[1])
@@ -301,8 +342,8 @@ def _item_text(item: ET.Element) -> str:
     return "".join(item.itertext())
 
 
-def _item_summary(text: str) -> dict[str, Any]:
-    rarity, name, base, implicits, explicits = _clean_item_mods(text)
+def _item_summary(text: str, rolls: bool = True) -> dict[str, Any]:
+    rarity, name, base, implicits, explicits = _clean_item_mods(text, rolls)
     return {"rarity": rarity or None, "name": name or None, "base": base or None,
             "implicitMods": implicits, "explicitMods": explicits}
 
@@ -610,7 +651,7 @@ def _loadout_gear(item_set: ET.Element | None, items: dict[str | None, str]) -> 
         item_id = slot.get("itemId", "0")
         item = None
         if item_id != "0" and item_id in items:
-            summary = _item_summary(items[item_id])
+            summary = _item_summary(items[item_id], rolls=False)  # a plan: the range is the target
             item = {key: summary[key] for key in ("rarity", "name", "base", "implicitMods", "explicitMods")}
         note = _note(slot.get("note"))
         if item or note:

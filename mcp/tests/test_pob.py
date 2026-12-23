@@ -236,6 +236,40 @@ def test_loadouts_read_item_text_written_after_child_tags():
     assert [g["item"] for g in gear] == [STORM_PEAK]
 
 
+# Lines from a real 1.0 import, with the values the same character's Solved Exile code gives outright.
+@pytest.mark.parametrize("line, shown", [
+    ("{suffix}{range:0.5}+(36-40)% to Cold Resistance", "+38% to Cold Resistance"),
+    ("{prefix}{range:0.210526}+(120-139) to maximum Life", "+124 to maximum Life"),
+    ("{suffix}{range:0}+(21-25)% to Lightning Resistance", "+21% to Lightning Resistance"),
+    ("{prefix}{range:0.8}Adds (11-16) to (21-26) Fire damage to Attacks", "Adds 15 to 25 Fire damage to Attacks"),
+    ("{suffix}{range:1}(15-17)% reduced Charges per use", "17% reduced Charges per use"),
+    ("{suffix}{range:0.103448}(6.1-9) Life Regeneration per second", "6.4 Life Regeneration per second"),
+    ("{range:0.375}Flasks gain (0.25-0.33) charges per Second", "Flasks gain 0.28 charges per Second"),
+    # A list of rolls has one per range; a value past the end of it rolls 0.5, as in PoB.
+    ("{range:1,0}Adds (11-16) to (21-26) Fire damage", "Adds 16 to 21 Fire damage"),
+    ("{range:1}Adds (11-16) to (21-26) Fire damage", "Adds 16 to 26 Fire damage"),
+    ("{range:0,1}(1-3) to (5-7) and (10-20)", "1 to 7 and 15"),
+    # A range that crosses zero.
+    ("{range:0}+(-10-5)% to Fire Resistance", "-10% to Fire Resistance"),
+    ("{range:0}(-10-5)% increased Movement Speed", "10% reduced Movement Speed"),
+    ("{range:1}(-10--5)% more Damage", "5% less Damage"),
+    # No roll saved: the range is all there is to say.
+    ("+(36-40)% to Cold Resistance", "+(36-40)% to Cold Resistance"),
+    ("{range:0.5}25% increased Movement Speed", "25% increased Movement Speed"),
+])
+def test_parse_items_gives_the_roll_not_its_range(line, shown):
+    item = f"Rarity: RARE\nGrim Clasp\nRuby Ring\nImplicits: 1\n{line}\n{line}"
+    ring = parse_pob_xml(_one_item_xml(item))["items"][0]
+    assert (ring["implicitMods"], ring["explicitMods"]) == ([shown], [shown])
+
+
+def test_loadouts_keep_ranges():
+    # A guide's plan: the range is the target, and the author's roll is often only PoB's default.
+    item = "Rarity: RARE\nGrim Clasp\nRuby Ring\nImplicits: 0\n{range:0.5}+(36-40)% to Cold Resistance"
+    xml = _one_item_xml(item).replace("<Items ", '<Tree><Spec title="A" treeVersion="1_0" nodes=""/></Tree><Items ', 1)
+    assert parse_loadouts(xml)["loadouts"][0]["gear"][0]["item"]["explicitMods"] == ["+(36-40)% to Cold Resistance"]
+
+
 def test_parse_items_ignores_child_tags_written_after_the_text():
     # PoB's own order: the text, then the tags.
     text = 'Rarity: RARE\nGrim Clasp\nRuby Ring\nImplicits: 0\n+20 to Strength\n<ModRange id="1" range="0.5"/>\n'
