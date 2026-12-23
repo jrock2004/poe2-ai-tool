@@ -52,6 +52,7 @@ Domains for `allowed_domains`: `pathofexile.com`, `pathofexile2.com`, `poe2db.tw
 | Site | Why | Enforced by |
 |---|---|---|
 | maxroll.gg | License prohibits automated/AI use. Ask the player to paste the PoB code or text. | `guides.PROHIBITED_HOSTS` |
+| solvedexile.com | Its robots.txt refuses AI agents by name, Claude's included (checked 2026-12-23). Never open, fetch, or search it: the player opens the build and pastes its code (`how-to.md` → "Copy a build from Solved Exile"). | `guides.PROHIBITED_HOSTS` |
 | poe2wiki.net | Bot challenge. Don't solve it. | `fetch_guide` block detection only |
 | game8.co | Blocks AI crawlers. | robots check only |
 | Currency-seller "guide" sites | SEO content, not references. | nothing — judgment |

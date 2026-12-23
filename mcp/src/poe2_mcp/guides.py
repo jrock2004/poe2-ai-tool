@@ -11,6 +11,8 @@ overturns the plan's older spike):
 * **poe-vault** -- static and readable -> fetch works.
 * **Maxroll** -- reachable, but its robots.txt (Ziff Davis) explicitly prohibits automated/AI use of
   the content. We respect that and refuse -> paste the PoB code / content instead.
+* **Solved Exile** -- its robots.txt refuses AI agents by name (Claude's included) but allows "*", so
+  the robots check alone would pass us. We refuse -> paste the code from its Copy code button.
 
 So `fetch_guide` returns not just content but a **route**: `fetched` (we got it), or a `route` telling
 the skill how to get the guide another way (`browser`, `paste`). It never bypasses a block or a policy.
@@ -34,6 +36,8 @@ GUIDE_UA = os.environ.get(
 # to fetch these regardless of what the robots Disallow lines technically allow -- it's their content.
 PROHIBITED_HOSTS = {
     "maxroll.gg": "Maxroll (Ziff Davis) prohibits automated/AI use of its content in its robots.txt.",
+    "solvedexile.com": "Solved Exile's robots.txt refuses AI agents by name (checked 2026-12-23). The build "
+                       "page has a Copy code button that gives a PoB code.",
 }
 
 # Substrings that signal a publisher-level no-AI / no-scraping policy in a robots.txt preamble.

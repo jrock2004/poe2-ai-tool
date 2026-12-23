@@ -28,6 +28,12 @@ def test_prohibited_host_is_refused():
     assert prohibited_reason("https://www.poe-vault.com/guides") is None
 
 
+def test_solved_exile_is_refused_and_points_at_its_copy_button():
+    # Its robots.txt refuses AI agents by name but allows "*", so the robots check alone would let us in.
+    reason = prohibited_reason("https://app.solvedexile.com/u/someone/some-build")
+    assert reason is not None and "Copy code" in reason
+
+
 def test_robots_ai_prohibition_detected_even_when_disallow_allows():
     # robots technically Allows /, but the preamble prohibits AI/scraping use.
     assert robots_prohibits_ai(MAXROLL_ROBOTS) is True

@@ -65,6 +65,11 @@ def test_decode_accepts_raw_xml_passthrough():
     assert decode_pob_code(SAMPLE_XML).startswith("<?xml")
 
 
+def test_decode_rejects_a_solved_exile_link_and_points_at_its_copy_button():
+    with pytest.raises(PobError, match="Copy code"):
+        decode_pob_code("https://app.solvedexile.com/u/someone/some-build")
+
+
 def test_decode_rejects_a_pobbin_share_link_and_says_so():
     # pobb.in links carry a short id, not the code; resolving one would need a network fetch.
     with pytest.raises(PobError, match="pobb.in"):

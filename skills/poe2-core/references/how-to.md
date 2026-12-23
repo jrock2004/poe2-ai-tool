@@ -29,6 +29,16 @@ equipment** and **Delete skills** first, so old gear and gems don't linger.
 Only have a `pobb.in` link (someone else's build)? The link itself can't be read — open it, copy the
 build code from the page, and paste that.
 
+## Copy a build from Solved Exile
+Solved Exile (app.solvedexile.com) is a build planner in the browser, with nothing to install. Its code
+works here, but it leaves out your resistances, life, energy shield and DPS, and which campaign rewards
+you took. For gear advice on your own character, Path of Building (above) reads more.
+
+- **A build someone shared**: open the link, click **Copy code** at the top, and paste the code here. The
+  link itself can't be read.
+- **Your own character**: click **Import my character**, sign in to Path of Exile and pick your
+  character. Then copy its build code (not the share link) and paste it here.
+
 ## Copy an item from in-game
 1. Hover the item so its tooltip shows.
 2. Press **Ctrl+C**. This copies the full item text.

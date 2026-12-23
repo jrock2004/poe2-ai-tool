@@ -60,6 +60,10 @@ def decode_pob_code(code: str) -> str:
             "That's a pobb.in share link, not the build code -- open it and copy the code from the "
             "page, or export from Path of Building (Import/Export -> Generate)."
         )
+    if "solvedexile.com" in code.lower():
+        raise PobError(
+            "That's a Solved Exile link, not the build code -- open it, click Copy code, and paste that."
+        )
     if "/" in code:
         raise PobError(
             "That looks like a link, not a Path of Building code -- paste the code itself "
