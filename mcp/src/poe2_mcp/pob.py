@@ -24,13 +24,16 @@ from typing import Any, Callable
 from .treedata import load_snapshot
 
 # PoB annotation lines in item text that aren't readable stat mods -- dropped from the mod list. The second
-# row is the base's own values PoB writes above the mods (defences, a sceptre's Spirit, a belt's charm slots).
+# row is the base's own values PoB writes above the mods (defences, a sceptre's Spirit, a belt's charm slots);
+# the third is ids only Solved Exile (solvedexile.com) writes.
 _ITEM_META_PREFIXES = (
     "Rarity:", "Item Level:", "Quality:", "Sockets:", "LevelReq:", "Implicits:", "Crafted:",
     "Prefix:", "Suffix:", "Unique ID:", "Note:", "Requires", "Corrupted", "Split", "Rune:", "Selected",
     "Energy Shield:", "Armour:", "Evasion:", "Evasion Rating:", "Ward:", "Spirit:", "Charm Slots:",
+    "UniqueID:", "Base ID:", "Rare Name Word IDs:",
 )
-_TAG_RE = re.compile(r"\{[^}]*\}")  # inline PoB tags like {range:0.5}, {crafted}, {tags:...}
+# Inline PoB tags like {range:0.5}, {crafted}, {tags:...}; Solved Exile's {stats:{"...":18}} nests one level.
+_TAG_RE = re.compile(r"\{(?:[^{}]|\{[^{}]*\})*\}")
 
 # The PlayerStat keys most useful for gear/build diagnosis, surfaced as friendly convenience fields.
 _RESIST_KEYS = {"FireResist": "fire", "ColdResist": "cold", "LightningResist": "lightning",
@@ -185,7 +188,7 @@ def parse_pob_xml(
     items: list[dict[str, Any]] = []
     by_id: dict[str | None, str] = {}
     if items_el is not None:
-        by_id = {it.get("id"): (it.text or "") for it in items_el.findall("Item")}
+        by_id = {it.get("id"): _item_text(it) for it in items_el.findall("Item")}
         itemset = item_sets[items_i] if items_i is not None else None
         for slot in (itemset.findall("Slot") if itemset is not None else []):
             item_id = slot.get("itemId", "0")
@@ -287,6 +290,11 @@ def _campaign_rewards(root: ET.Element, spec: ET.Element | None) -> dict[str, An
 
     return {"fromCharacter": from_character, "taken": taken, "notTaken": not_taken, "unmatched": sorted(unmatched),
             "note": _IMPORTED_NOTE if from_character else _AUTHOR_NOTE}
+
+
+def _item_text(item: ET.Element) -> str:
+    """An <Item>'s whole text: PoB writes its child tags after the text, Solved Exile before it."""
+    return "".join(item.itertext())
 
 
 def _item_summary(text: str) -> dict[str, Any]:
@@ -493,7 +501,7 @@ def parse_loadouts(xml: str) -> dict[str, Any]:
     specs = root.findall("Tree/Spec")
     skill_sets = root.findall("Skills/SkillSet")
     item_sets = root.findall("Items/ItemSet")
-    items = {item.get("id"): (item.text or "") for item in root.findall("Items/Item")}
+    items = {item.get("id"): _item_text(item) for item in root.findall("Items/Item")}
     spec_titles = Counter(_title(spec) for spec in specs)
     taken: dict[str, set[int]] = {"skillSets": set(), "itemSets": set()}
 

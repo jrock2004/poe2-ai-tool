@@ -192,6 +192,51 @@ Grants Skill: Level 11 Cast on Elemental Ailment
     assert boots["explicitMods"] == ["6% increased Movement Speed"]
 
 
+# solvedexile.com (checked 2026-12-23) writes an item's <ModRange> tags before its text, not after it as PoB
+# does, plus id lines PoB doesn't write and {stats:{...}} tags with braces inside.
+SOLVED_EXILE_ITEM = """
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			Rarity: RARE
+Storm Peak
+Magus Tiara
+Energy Shield: 168
+Unique ID: 0123456789abcdef
+Base ID: Metadata/Items/Armours/Helmets/FourHelmetInt11
+Rare Name Word IDs: 984978274,192127378
+UniqueID: 3153583494
+Item Level: 80
+Quality: 20
+Sockets: S
+Rune: Greater Storm Rune
+LevelReq: 61
+Suffix: {range:0.5}ColdResist7
+Implicits: 1
+{enchant}{rune}{augment:Rune}{stats:{&quot;base_lightning_damage_resistance_%&quot;:18}}+18% to Lightning Resistance
+{tags:cold_resistance,resistance}{mod:suffixes2}+38% to Cold Resistance
+		"""
+
+STORM_PEAK = {"rarity": "RARE", "name": "Storm Peak", "base": "Magus Tiara",
+              "implicitMods": ["+18% to Lightning Resistance"], "explicitMods": ["+38% to Cold Resistance"]}
+
+
+def test_parse_items_reads_text_written_after_child_tags():
+    item = parse_pob_xml(_one_item_xml(SOLVED_EXILE_ITEM))["items"][0]
+    assert item == {"slot": "Ring 1", **STORM_PEAK}
+
+
+def test_loadouts_read_item_text_written_after_child_tags():
+    xml = _one_item_xml(SOLVED_EXILE_ITEM).replace("<Items ", '<Tree><Spec title="A" treeVersion="1_0" nodes=""/></Tree><Items ', 1)
+    gear = parse_loadouts(xml)["loadouts"][0]["gear"]
+    assert [g["item"] for g in gear] == [STORM_PEAK]
+
+
+def test_parse_items_ignores_child_tags_written_after_the_text():
+    # PoB's own order: the text, then the tags.
+    text = 'Rarity: RARE\nGrim Clasp\nRuby Ring\nImplicits: 0\n+20 to Strength\n<ModRange id="1" range="0.5"/>\n'
+    assert parse_pob_xml(_one_item_xml(text))["items"][0]["explicitMods"] == ["+20 to Strength"]
+
+
 def test_parse_items_splits_implicits_from_explicits():
     ring = parse_pob_xml(_one_item_xml("""Rarity: RARE
 Grim Clasp
