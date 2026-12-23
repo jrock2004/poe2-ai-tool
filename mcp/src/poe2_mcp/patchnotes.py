@@ -398,8 +398,9 @@ class PatchNotesClient:
         return parse_index(fetched.body), fetched
 
     async def _posts(self, page: int) -> tuple[dict[str, Any], Fetched[str]]:
+        # sort=new is newest first, which paging here relies on; a blank sort promises no order.
         offset = (page - 1) * POSTS_PER_PAGE
-        url = f"{POE2_HOST}{POSTS}?limit={POSTS_PER_PAGE}&offset={offset}&sort=&tags[]={POSTS_TAG}"
+        url = f"{POE2_HOST}{POSTS}?limit={POSTS_PER_PAGE}&offset={offset}&sort=new&tags[]={POSTS_TAG}"
         fetched = await self._get(url, INDEX_TTL_S)
         return parse_posts(_json(fetched.body, url)), fetched
 

@@ -473,6 +473,42 @@ def test_thread_by_version_reads_the_new_sites_post_not_the_forum_stub():
     assert calls == [POSTS_PATH, POSTS_PATH + "/683"]  # found on the new site: the forum isn't asked
 
 
+def _site(posts: list[tuple[str, str]]) -> PatchNotesClient:
+    """pathofexile2.com with `posts` ((title, day), oldest first), ordered as the site does (checked
+    2026-12-23): newest first only for sort=new; with a blank sort 1.0.1 came last."""
+    entries = [{**_post(), "id": 900 + i, "title": title, "createTime": f"{day}T20:00:00+00:00"}
+               for i, (title, day) in enumerate(posts)]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path != POSTS_PATH:
+            return httpx.Response(404)
+        query = request.url.params
+        ordered = entries[::-1] if query.get("sort") == "new" else entries
+        offset, limit = int(query["offset"]), int(query["limit"])
+        pages = {"currentPage": offset // limit + 1, "totalPages": -(-len(entries) // limit)}
+        return httpx.Response(200, json={"data": ordered[offset:offset + limit], "meta": {"pagination": pages}})
+
+    return PatchNotesClient(min_gap_s=0, transport=httpx.MockTransport(handler))
+
+
+# More than a page of posts, so the newest aren't on the first one unless it's asked for them.
+_SITE_POSTS = [(FULL_RELEASE, "2026-12-08"), *[(f"1.0.0 Hotfix {n}", "2026-12-12") for n in range(2, 45)],
+               ("1.0.0c Patch Notes", "2026-12-17"), ("1.0.1 Patch Notes", "2026-12-23")]
+
+
+@pytest.mark.parametrize("version, title", [
+    ("1.0.1", "1.0.1 Patch Notes"), ("1.0.0c", "1.0.0c Patch Notes"), ("1.0.0", FULL_RELEASE)])
+def test_a_version_on_the_new_site_is_found_however_many_older_posts_there_are(version, title):
+    client = _site(_SITE_POSTS)
+    found = asyncio.run(client._find(version))
+    assert _SITE_POSTS[int(found.removeprefix("post/")) - 900][0] == title
+
+
+def test_threads_on_the_new_site_come_newest_first():
+    listed = asyncio.run(_site(_SITE_POSTS).threads()).body["threads"]
+    assert [t["title"] for t in listed[:2]] == ["1.0.1 Patch Notes", "1.0.0c Patch Notes"]
+
+
 def test_thread_reads_a_post_by_its_id():
     assert asyncio.run(_both([]).thread("post/683")).body["title"] == FULL_RELEASE
 
