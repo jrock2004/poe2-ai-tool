@@ -899,7 +899,8 @@ async def parse_pob_code(
     stage. `sets` lists all three by 1-based position with titles and which is active. By default
     the active ones are parsed; pass `tree_spec` / `skill_set` / `item_set` (a position from `sets`)
     to parse another. Computed stats only exist for the active sets: `statsNote` says so when a
-    selector picks a different one. An out-of-range position is an error, never a fallback.
+    selector picks a different one, and when the code has none at all (Solved Exile's leave them out:
+    missing, not zero). An out-of-range position is an error, never a fallback.
 
     `campaignRewards` gives the campaign's permanent rewards, which from 1.0 are free passive nodes:
     `taken` (allocated in the parsed tree; a pick-one names its `option`, None when the choice isn't
@@ -907,8 +908,8 @@ async def parse_pob_code(
     `unmatched` saved choices the tree snapshot doesn't know. Weapon-set points are left out (the tree
     counts them). Only when `fromCharacter` is true (PoB imported the character) does it say what the
     player took; otherwise it's what the guide's author allocated. A tree from before 1.0, or one with
-    no reward node allocated (an import from a PoB that didn't know the nodes loses them all), gives only
-    a `note`: it says nothing about which rewards were taken.
+    no reward node allocated (an import from Solved Exile, or from a PoB that didn't know the nodes,
+    loses them all), gives only a `note`: it says nothing about which rewards were taken.
     Offline; no network.
     """
     try:

@@ -541,6 +541,20 @@ def test_stats_note_flags_when_a_selected_set_is_not_the_active_one():
     assert parse_pob_xml(MULTI_SET_XML, tree_spec=1)["life"] == 2500.0  # still the active sets'
 
 
+def test_stats_note_says_when_the_code_has_no_computed_stats():
+    # Solved Exile's codes hold no <PlayerStat>, even for an imported character.
+    xml = '<PathOfBuilding2><Build level="89" className="Huntress"/><Import lastCharacterHash="abc"/></PathOfBuilding2>'
+    r = parse_pob_xml(xml)
+    assert (r["stats"], r["resistances"], r["life"]) == ({}, {}, None)
+    assert "no computed stats" in r["statsNote"]
+
+
+def test_no_computed_stats_outranks_the_selected_set_note():
+    # "Stats are for the active sets" would be wrong when there are none at all.
+    xml = MULTI_SET_XML.replace("<PlayerStat ", "<Other ")
+    assert "no computed stats" in parse_pob_xml(xml, tree_spec=1)["statsNote"]
+
+
 def test_selecting_the_active_set_explicitly_needs_no_stats_note():
     assert parse_pob_xml(MULTI_SET_XML, tree_spec=2, skill_set=2, item_set=1)["statsNote"] is None
 

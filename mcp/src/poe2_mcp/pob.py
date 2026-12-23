@@ -130,7 +130,7 @@ def parse_pob_xml(
     stage). `sets` indexes all three by 1-based document position; the selectors pick which one of
     each is parsed in full, defaulting to the active one. An out-of-range selector raises PobError
     rather than falling back. Computed stats exist only for the active sets -- `statsNote` says so
-    when a selector picks a different one.
+    when a selector picks a different one, or when the code has none at all.
     """
     try:
         root = ET.fromstring(xml)
@@ -213,7 +213,7 @@ def parse_pob_xml(
             "skillSets": _index(skill_sets, skills_active),
             "itemSets": _index(item_sets, items_active),
         },
-        "statsNote": _stats_note(
+        "statsNote": _NO_STATS_NOTE if not stats else _stats_note(
             [("tree", spec_i, spec_active), ("skills", skills_i, skills_active),
              ("items", items_i, items_active)]
         ),
@@ -255,7 +255,7 @@ def _campaign_rewards(root: ET.Element, spec: ET.Element | None) -> dict[str, An
         return {"fromCharacter": from_character,
                 "note": "None of the campaign-reward nodes are on this tree, which says nothing about which were "
                         "taken: Path of Building drops nodes its tree data doesn't know, so an import from a PoB "
-                        "without them loses every reward."}
+                        "without them loses every reward, and so does an import from Solved Exile."}
     overrides = {}
     unmatched = []
     for el in spec.findall("Overrides/VariantOverride"):
@@ -463,6 +463,10 @@ def _select(sets: list[ET.Element], active: int | None, position: int | None, na
 def _index(sets: list[ET.Element], active: int | None) -> list[dict[str, Any]]:
     return [{"position": i + 1, "title": (s.get("title") or "").strip() or None, "active": i == active}
             for i, s in enumerate(sets)]
+
+
+_NO_STATS_NOTE = ("This code has no computed stats (resistances, life, energy shield, DPS): missing, not zero. "
+                  "Codes from Solved Exile leave them out; a code from Path of Building has them.")
 
 
 def _stats_note(chosen: list[tuple[str, int | None, int | None]]) -> str | None:
