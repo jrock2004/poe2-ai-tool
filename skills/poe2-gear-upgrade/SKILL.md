@@ -24,6 +24,10 @@ from a character import, or a screenshot), `find_stat_filters` + `build_trade_fi
   description. If a slot is unreadable, say so rather than assuming it's empty. A saved
   `build_snapshot` from an earlier session may predate the last upgrades — check it per "Build
   signals" in `confidence.md` before ranking slots from it.
+- **A code with no computed stats** (`statsNote` says so; Solved Exile's) can't rank slots yet: §2 starts
+  from resistances and life. Handle it as "No stats" in `confidence.md` says — ask for fire, cold,
+  lightning and chaos resistance plus life and energy shield, in one question, before searching for or
+  recommending an upgrade. Say what the gear does show meanwhile (an empty slot, a weak piece).
 - **Anchor to the build's targets, don't invent them.** "What you *should* be running" depends on the
   build's plan, which the gear alone doesn't tell you. In order of preference:
   1. **A guide the player is following** — hand off to `poe2-build-review` / `fetch_guide` to get the

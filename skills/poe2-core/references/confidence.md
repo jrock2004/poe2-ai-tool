@@ -39,6 +39,12 @@ current as the read behind it.
   advising from it, say its date and the few numbers the advice hinges on ("from your 6 Oct PoB: res
   capped with 15+ overcap, 4k ES — still right?"). Until the player confirms or re-pastes, **Medium at
   best**; if they say it changed, ask for a new read rather than guessing the difference.
+- **No stats** — `statsNote` says the code has no computed stats (a Solved Exile code). Its gear, gems and
+  tree are a real read, but resistances, life, energy shield, attributes, Spirit and DPS are **missing, not
+  zero**. Don't call one low, uncapped or fine, and don't total them from the gear: the tree, the campaign
+  and the game's own penalties count too. Ask once for the ones the answer needs, off the in-game
+  character panel, or offer a Path of Building import, whose code has them. Until then, anything that
+  hinges on them is **Low**.
 - **Mismatch** — the read's class or ascendancy isn't the active character's: say so and resolve which
   character it is (`poe2-character`) before advising.
 
