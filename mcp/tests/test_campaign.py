@@ -159,11 +159,11 @@ def test_main_refuses_a_branch_or_a_missing_tree(tmp_path, monkeypatch):
 
 
 def test_latest_version_is_the_committed_snapshot():
-    assert latest_version() == "1_0_0"
+    assert latest_version() == "1_0_1"
 
 
 def test_load_snapshot_is_cached():
-    assert load_snapshot("1_0_0") is load_snapshot("1_0_0")
+    assert load_snapshot("1_0_1") is load_snapshot("1_0_1")
 
 
 @pytest.mark.parametrize("version", ["9_9_9", "1_0", "", "../1_0_0", "1_0_0x"])
@@ -172,8 +172,8 @@ def test_load_snapshot_returns_none_for_unknown_or_malformed_versions(version):
 
 
 def test_the_committed_snapshot_has_the_campaign_resistances():
-    # What the gear-upgrade resistance reminder leans on (dat-export 11785c741c46, game 1.0.0.5.3).
-    stats = {(r["name"], r["act"], r.get("stat")) for r in load_snapshot("1_0_0")["rewards"]}
+    # What the gear-upgrade resistance reminder leans on (dat-export f583c80ab521, game 1.0.1.1.2).
+    stats = {(r["name"], r["act"], r.get("stat")) for r in load_snapshot("1_0_1")["rewards"]}
     assert {
         ("Head of the Winter Wolf", 1, "+10% to Cold Resistance"),
         ("Sisters of Garukhan", 2, "+10% to Lightning Resistance"),
@@ -191,7 +191,7 @@ def test_without_a_search_every_reward_in_campaign_order():
     snapshot = load_snapshot(latest_version())
     out = campaign_rewards()
     assert out["matches"] == snapshot["rewards"] and out["total"] == len(snapshot["rewards"])
-    assert out["patch"] == "1.0.0" and out["source"] == snapshot["source"]
+    assert out["patch"] == "1.0.1" and out["source"] == snapshot["source"]
     assert [r["act"] for r in out["matches"] if r["act"]] == sorted(r["act"] for r in out["matches"] if r["act"])
 
 

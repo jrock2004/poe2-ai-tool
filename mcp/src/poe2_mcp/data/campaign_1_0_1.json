@@ -1,6 +1,6 @@
 {
-"version": "1_0_0",
-"source": "repoe-fork/dat-export@11785c741c46677bf69599ec811ec50246f3d1e1 current/poe2/heuristics/csv (PassiveSkillQuestStaticRewards, PassiveSkills, QuestStaticRewards, QuestFlags) -- data is GGG's; stat text from the tree_1_0 snapshot",
+"version": "1_0_1",
+"source": "repoe-fork/dat-export@f583c80ab5218530be4be506b54f43e26d3c1b98 current/poe2/heuristics/csv (PassiveSkillQuestStaticRewards, PassiveSkills, QuestStaticRewards, QuestFlags) -- data is GGG's; stat text from the tree_1_0 snapshot",
 "rewards": [
   {"act": 1, "unlocked": "Unlocked in Act 1", "node": 34570, "name": "Head of the Winter Wolf", "where": "Find Beira in Clearfell", "stat": "+10% to Cold Resistance"},
   {"act": 1, "unlocked": "Unlocked in Act 1", "node": 46213, "name": "Gembloom Skull", "where": "Find the King in the Mists in Freythorn", "stat": "+30 to Spirit"},
