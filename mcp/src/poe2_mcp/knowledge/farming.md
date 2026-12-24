@@ -1,17 +1,17 @@
 ---
-patch: 1.0.0c
-refreshed: 2026-12-20
+patch: 1.0.1
+refreshed: 2026-12-24
 ---
 # Farming knowledge (patch-dependent — verify against the live game)
 
-> **Freshness stamp: researched 2026-10-03, patch 0.5.5; refreshed 2026-12-20 for patch 1.0.0 through
-> 1.0.0c (the Conquerors of Wraeclast league, started 2026-12-11).** Mechanics shift by patch. Treat this as **best-effort, not authoritative**; if the
+> **Freshness stamp: researched 2026-10-03, patch 0.5.5; refreshed 2026-12-24 for patch 1.0.0 through
+> 1.0.1 and its Hotfix 3 (the Conquerors of Wraeclast league, started 2026-12-11).** Mechanics shift by patch. Treat this as **best-effort, not authoritative**; if the
 > player sees something different in game, trust the game and lower confidence.
 >
 > **Sources:** official 0.5.5 patch notes (pathofexile.com forum thread 4000864 — quoted lines below
 > are verbatim) and its hotfixes through 0.5.5e (thread 4009785; checked 2026-10-05); official 1.0.0
-> patch notes through 1.0.0c (pathofexile2.com community patch notes, post 683 for 1.0.0; checked
-> 2026-12-20); poe2db.tw mechanic pages (Breach, Delirium, Ritual, Expedition, Abyss). Item
+> patch notes through 1.0.1 (pathofexile2.com community patch notes, post 683 for 1.0.0, post 24252 for
+> 1.0.1; checked 2026-12-24); poe2db.tw mechanic pages (Breach, Delirium, Ritual, Expedition, Abyss). Item
 > families come from **poe2scout's live category lists** (re-pulled for Conquerors of Wraeclast
 > 2026-12-20), not from memory. Not used: poe2wiki
 > (bot-challenge wall), game8 (blocks AI crawlers), Maxroll (license forbids AI use), and the
@@ -74,6 +74,10 @@ chance. All Abyssal Omens now scale with quantity modifiers but have a lower bas
 Bones desecrate rare items at the Well of Souls (jawbone → weapons/quivers, rib →
 armour, collarbone → jewellery, cranium → jewels); their prices follow desecration crafting demand.
 
+**Essences.** 1.0.1 on the league's Sanguar essences: *"Monsters from these essences are now stronger but
+more rewarding"*, and *"2 Sanguar exclusive essences have been added"*, Essence of the Sanguar and
+Bloodbound Essence (`item_text` has what they add). How often either drops is not researched.
+
 **Fragments (not researched).** `fragments` mixes several mechanics' keys: Breach and Simulacrum
 splinters (above), An Audience with the King (Ritual), and items this research could not confirm —
 Crisis Fragments, the Fates, Origin Spark / Core / Cradle, Azmeri Reliquary Key, Kulemak's
@@ -98,6 +102,13 @@ Crests) is new to this file; what targets it and what it's for weren't researche
   modifiers with random fractured modifiers"*; commanders can be given *"troops and Waystones, and
   they'll send their army to clear maps and collect the rewards."* Which poe2scout category the
   reforge material sits in is not researched.
+- 1.0.1: *"Warlords in Conquerors of Wraeclast may now only be Beckoned in T15+ maps."* It also *"Reduced
+  the amount of power required and consumed when running maps using the Commanders"*, and the pinnacle boss
+  Sevira, Sovereign of Silas *"now drops the correct quality and quantity of loot"* and *"has 50% more
+  Life"*, both to match other pinnacle fights.
+- 1.0.1 made the Atlas passive Armaments of Evil *"a multichoice node, granting Tier 5 Rares dropped by
+  Abyssal Monsters your choice of: 1 Desecrated Modifier, a 10% chance of 2 Desecrated Modifiers, or maximum
+  sockets."*
 
 ## Decision principles (stable across patches)
 

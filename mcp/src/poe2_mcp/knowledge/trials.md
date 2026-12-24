@@ -1,11 +1,11 @@
 ---
-patch: 1.0.0c
-refreshed: 2026-12-20
+patch: 1.0.1
+refreshed: 2026-12-24
 ---
 # Trials knowledge (patch-dependent — verify against the live game)
 
-> **Freshness stamp: researched 2026-09-15; refreshed 2026-12-20 for patch 1.0.0, lettered patches and
-> hotfixes through 1.0.0c. 1.0 changed both trials' pools not at all (checked against the game data).**
+> **Freshness stamp: researched 2026-09-15; refreshed 2026-12-24 for patch 1.0.0 through 1.0.1 and
+> its Hotfix 3. 1.0 and 1.0.1 changed both trials' pools not at all (checked against the game data).**
 > This file holds how the trials *work* and how to *choose*. What each trial can offer — the Trial of
 > Chaos modifiers and wagers, the Sekhemas afflictions, boons and pledges, with their exact text — comes
 > from `trial_pool('chaos')` and `trial_pool('sekhemas')`, generated from the game's files. Quote those;
@@ -14,8 +14,8 @@ refreshed: 2026-12-20
 > counts knowledge recency).
 > Sources: official 0.5.5 patch notes (pathofexile.com forum thread 4000864 — quoted lines below are
 > verbatim) and its hotfixes through 0.5.5d, plus 0.5.5e (thread 4009785; checked 2026-10-07); official
-> 1.0.0 patch notes and 1.0.0b–1.0.0c with their hotfixes (pathofexile2.com community patch notes, post
-> 683 for 1.0.0; checked 2026-12-20);
+> 1.0.0 patch notes and 1.0.0b–1.0.1 with their hotfixes (pathofexile2.com community patch notes, post
+> 683 for 1.0.0; checked 2026-12-24);
 > poe-vault, Fextralife wiki, conquestcapped for Sekhemas mechanics. Third-party guides still list the
 > *pre-rework* Chaos numbers — take texts from `trial_pool`, not from them.
 > The patch-note lines here are *changes*, so this isn't every rule: one it doesn't state is not

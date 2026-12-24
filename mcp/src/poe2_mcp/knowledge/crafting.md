@@ -1,17 +1,17 @@
 ---
-patch: 1.0.0c
-refreshed: 2026-12-20
+patch: 1.0.1
+refreshed: 2026-12-24
 ---
 # Crafting knowledge (patch-dependent — verify against the live game)
 
 > **Freshness stamp: researched 2026-10-03; item rules re-sourced from game data 2026-10-06 (patch
 > 0.5.5e); mod tiers moved to `mod_tiers`, and currency text, essence modifiers and augment effects to
-> `item_text`, 2026-10-07; refreshed for 1.0.0 through 1.0.0c 2026-12-20.** Affix limits
+> `item_text`, 2026-10-07; refreshed for 1.0.0 through 1.0.1 and its Hotfix 3 2026-12-24.** Affix limits
 > are from the game's `Rarity` table, and the corrupted-item error from its client strings, both in
-> repoe-fork/dat-export@11785c741c46 (game 1.0.0.5.3; unchanged from 0.5.5). The Greater/Perfect
-> minimum modifier levels are from poe2db's currency page, re-checked 2026-12-20 in the 1.0 league:
-> unchanged from 0.5.5, as are these orbs' `CurrencyItems` rows in the game data. 1.0 lines are quoted from the official 1.0.0 patch notes through
-> 1.0.0c (pathofexile2.com community patch notes). Sources: dat-export `Rarity.csv`,
+> repoe-fork/dat-export@f583c80ab521 (game 1.0.1.1.2; unchanged from 0.5.5). The Greater/Perfect
+> minimum modifier levels are from poe2db's currency page, re-checked 2026-12-24:
+> unchanged from 0.5.5. 1.0 lines are quoted from the official 1.0.0 patch notes through
+> 1.0.1 (pathofexile2.com community patch notes). Sources: dat-export `Rarity.csv`,
 > `ClientStrings.csv`; poe2db `Stackable_Currency`; the 1.0 notes. Where to look things up, and what to avoid, is in `poe2-core`'s
 > `references/sources.md`. If the player quotes different in-game wording, trust the game and lower
 > confidence.
@@ -75,6 +75,12 @@ of a mod. So it:
 - **does nothing** to fixed-value mods (`+1 to Level of all Minion Skills` stays +1),
 - **is worth it** only when the item's mods are already the right ones and the *rolls* within their
   ranges are low.
+
+**When a patch changes a tier's range**, a Divine can also move an existing item onto the new range. 1.0.1
+raised the increased Fire, Cold, Lightning and Chaos Damage tiers on rings and the increased Spell Damage
+tiers on amulets: *"Existing items can be updated by using a Divine Orb"*. So a roll below the range
+`mod_tiers` gives for its tier is an item from before the change, and a Divine lifts it to at least the new
+minimum. It rerolls the item's other mods too, so check what those could lose first.
 
 Whether Divine also rerolls implicit mods: **not researched.**
 

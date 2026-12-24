@@ -92,7 +92,7 @@ Creators whose guides we trust, chosen by the maintainer and shipped with the pl
 
 ### GhazzyTV and Lollash guides
 
-On poe-vault.com, which has no per-author page; checked 2026-12-20 (patch 1.0; the Duelist and Shadow pages have no
+On poe-vault.com, which has no per-author page; checked 2026-12-24 (patch 1.0.1; the Duelist and Shadow pages have no
 minion guide yet). The patch is the one each
 guide's class page shows. Refresh each patch: `CONTRIBUTING.md` → "Creator guide lists".
 
@@ -106,5 +106,5 @@ guide's class page shows. Refresh each patch: `CONTRIBUTING.md` → "Creator gui
 | Huntress | Tame Boss Beast Companion Spiritwalker Endgame Build | 0.5 | `/poe2/huntress/spirit-walker/tamed-boss-beast-build-guide` |
 | Monk | Minion Acolyte of Chayula Leveling Build (not linked from the class page; the guide shows the patch) | 1.0 | `/poe2/monk/acolyte-of-chayula/chaos-minion-leveling-build` |
 | Monk | Infernal Legion Tamed Beast Acolyte of Chayula Endgame Build | 0.5 | `/poe2/monk/acolyte-of-chayula/infernal-legion-tamed-beast-build-guide` |
-| Monk | Raging Reavers Acolyte of Chayula Endgame Build | 0.5 | `/poe2/monk/acolyte-of-chayula/breach-minions-build-guide` |
+| Monk | Raging Reavers Acolyte of Chayula Endgame Build | 1.0 | `/poe2/monk/acolyte-of-chayula/breach-minions-build-guide` |
 | Mercenary | Gemling Legionnaire Unearth Endgame Build | 1.0 | `/poe2/mercenary/gemling-legionnaire/unearth-minions-build-guide` |
