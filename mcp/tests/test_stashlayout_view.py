@@ -82,7 +82,7 @@ def items(row):
 
 
 def test_latest_version_is_the_committed_snapshot():
-    assert latest_version() == "1_0_0"
+    assert latest_version() == "1_0_1"
 
 
 def test_load_snapshot_rejects_malformed_versions():
@@ -93,8 +93,8 @@ def test_load_snapshot_rejects_malformed_versions():
 
 def test_currency_layout():
     out = stash_layout("currency")
-    assert (out["tab"], out["version"], out["patch"]) == ("currency", "1_0_0", "1.0.0")
-    assert "11785c74" in out["source"]
+    assert (out["tab"], out["version"], out["patch"]) == ("currency", "1_0_1", "1.0.1")
+    assert "f583c80a" in out["source"]
     assert out["craftingSlot"] is True
     assert out["overlaps"] == []
     assert items(out["rows"][0]) == [

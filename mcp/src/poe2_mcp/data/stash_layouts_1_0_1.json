@@ -1,6 +1,6 @@
 {
-"version": "1_0_0",
-"source": "repoe-fork/dat-export@11785c741c46677bf69599ec811ec50246f3d1e1 (game 1.0.0.5.3), current/poe2/heuristics/csv -- data is GGG's",
+"version": "1_0_1",
+"source": "repoe-fork/dat-export@f583c80ab5218530be4be506b54f43e26d3c1b98 (game 1.0.1.1.2), current/poe2/heuristics/csv -- data is GGG's",
 "tabs": {
   "abyss": [
     {"key": "OmenOnAbyssRerollOptions", "item": "Omen of Abyssal Echoes", "x": 86, "y": 772, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
@@ -202,10 +202,10 @@
     {"key": "Generic2", "item": null, "x": 394, "y": 390, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "Generic3", "item": null, "x": 474, "y": 390, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "Generic4", "item": null, "x": 474, "y": 480, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
-    {"key": "CurrencyCorruptedEssenceHysteria", "item": "Essence of Hysteria", "x": 394, "y": 660, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
-    {"key": "CurrencyCorruptedEssenceDelirium", "item": "Essence of Delirium", "x": 394, "y": 750, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
-    {"key": "CurrencyCorruptedEssenceHorror", "item": "Essence of Horror", "x": 474, "y": 660, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
-    {"key": "CurrencyCorruptedEssenceInsanity", "item": "Essence of Insanity", "x": 474, "y": 750, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
+    {"key": "CurrencyCorruptedEssenceHysteria", "item": "Essence of Hysteria", "x": 394, "y": 570, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
+    {"key": "CurrencyCorruptedEssenceDelirium", "item": "Essence of Delirium", "x": 394, "y": 660, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
+    {"key": "CurrencyCorruptedEssenceHorror", "item": "Essence of Horror", "x": 474, "y": 570, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
+    {"key": "CurrencyCorruptedEssenceInsanity", "item": "Essence of Insanity", "x": 474, "y": 660, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyLesserEssenceLife", "item": "Lesser Essence of the Body", "x": 44, "y": 30, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyLesserEssenceMana", "item": "Lesser Essence of the Mind", "x": 44, "y": 120, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyLesserEssenceDefences", "item": "Lesser Essence of Enhancement", "x": 44, "y": 210, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
@@ -234,7 +234,7 @@
     {"key": "CurrencyEssenceCritical", "item": "Essence of Seeking", "x": 658, "y": 480, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyGreaterEssenceCritical", "item": "Greater Essence of Seeking", "x": 738, "y": 480, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyPerfectEssenceCritical", "item": "Perfect Essence of Seeking", "x": 823, "y": 480, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
-    {"key": "CurrencyCorruptedEssenceAbyss", "item": "Essence of the Abyss", "x": 394, "y": 840, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
+    {"key": "CurrencyCorruptedEssenceAbyss", "item": "Essence of the Abyss", "x": 394, "y": 750, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyLesserEssenceFireResist", "item": "Lesser Essence of Insulation", "x": 44, "y": 390, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyEssenceFireResist", "item": "Essence of Insulation", "x": 124, "y": 390, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyGreaterEssenceFireResist", "item": "Greater Essence of Insulation", "x": 204, "y": 390, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
@@ -259,7 +259,9 @@
     {"key": "CurrencyEssenceAlly", "item": "Essence of Command", "x": 658, "y": 30, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyGreaterEssenceAlly", "item": "Greater Essence of Command", "x": 738, "y": 30, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
     {"key": "CurrencyPerfectEssenceAlly", "item": "Perfect Essence of Command", "x": 823, "y": 30, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
-    {"key": "CurrencyCorruptedEssenceBreach", "item": "Essence of the Breach", "x": 474, "y": 840, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null}
+    {"key": "CurrencyCorruptedEssenceBreach", "item": "Essence of the Breach", "x": 474, "y": 750, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
+    {"key": "CurrencyConquerorsSanguarEssence", "item": "Essence of the Sanguar", "x": 394, "y": 840, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null},
+    {"key": "CurrencyConquerorsBloodboundEssence", "item": "Bloodbound Essence", "x": 474, "y": 840, "w": 1, "h": 1, "size": 70, "hiddenWhenEmpty": false, "subTab": null, "group": null, "label": null}
   ],
   "expedition": [
     {"key": "Metal1", "item": "Verisium", "x": 279, "y": 408, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 0, "group": null, "label": null},
@@ -461,12 +463,12 @@
     {"key": "TalismanOwl", "item": "Owl Idol", "x": 279, "y": 146, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanCat", "item": "Cat Idol", "x": 379, "y": 146, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanWolf", "item": "Wolf Idol", "x": 479, "y": 146, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
-    {"key": "TalismanStag", "item": "Stag Idol", "x": 179, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
+    {"key": "TalismanStag", "item": "Stag Idol", "x": 129, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanBoar", "item": "Boar Idol", "x": 579, "y": 146, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanBear", "item": "Bear Idol", "x": 679, "y": 146, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanOx", "item": "Ox Idol", "x": 779, "y": 146, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
-    {"key": "TalismanRabbit", "item": "Rabbit Idol", "x": 279, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
-    {"key": "TalismanFox", "item": "Fox Idol", "x": 379, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
+    {"key": "TalismanRabbit", "item": "Rabbit Idol", "x": 229, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
+    {"key": "TalismanFox", "item": "Fox Idol", "x": 329, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanSpecial1", "item": "Idol of Sirrius", "x": 129, "y": 436, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanSpecial2", "item": "Idol of Thruldana", "x": 229, "y": 436, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "TalismanSpecial3", "item": "Idol of Grold", "x": 329, "y": 436, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
@@ -565,9 +567,9 @@
     {"key": "RuneWarpingOlrothsLegacy", "item": "Aldur's Legacy", "x": 829, "y": 831, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 1, "group": null, "label": null},
     {"key": "RuneUpgrade", "item": "Masterwork Rune", "x": 629, "y": 831, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 1, "group": null, "label": null},
     {"key": "AugmentAnoint", "item": "Raven-Touched Shard", "x": 429, "y": 471, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 4, "group": null, "label": null},
-    {"key": "IdolPanther", "item": "Panther Idol", "x": 479, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
-    {"key": "IdolStoat", "item": "Stoat Idol", "x": 579, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
-    {"key": "IdolHawk", "item": "Hawk Idol", "x": 679, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
+    {"key": "IdolPanther", "item": "Panther Idol", "x": 429, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
+    {"key": "IdolStoat", "item": "Stoat Idol", "x": 529, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
+    {"key": "IdolHawk", "item": "Hawk Idol", "x": 629, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null},
     {"key": "SoulCoreSpecial16", "item": "Jiquani's Soul Core of Automation", "x": 129, "y": 586, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 2, "group": null, "label": null},
     {"key": "SoulCoreSpecial17", "item": "Jiquani's Soul Core of Malediction", "x": 229, "y": 586, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 2, "group": null, "label": null},
     {"key": "SoulCoreSpecial18", "item": "Jiquani's Soul Core of Targeting", "x": 329, "y": 586, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 2, "group": null, "label": null},
@@ -588,7 +590,8 @@
     {"key": "RuneOfTheAncients27", "item": "Ancient Rune of Extraction", "x": 429, "y": 421, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 1, "group": null, "label": null},
     {"key": "RuneOfTheAncients28", "item": "Ancient Rune of Blades", "x": 529, "y": 421, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 1, "group": null, "label": null},
     {"key": "RuneOfTheAncients29", "item": "Ancient Rune of Mechanism", "x": 629, "y": 421, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 1, "group": null, "label": null},
-    {"key": "SoulCoreVision", "item": "Soul Core of Vizoma", "x": 779, "y": 226, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 2, "group": null, "label": null}
+    {"key": "SoulCoreVision", "item": "Soul Core of Vizoma", "x": 779, "y": 226, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 2, "group": null, "label": null},
+    {"key": "IdolBat", "item": "Bat Idol", "x": 729, "y": 266, "w": 1, "h": 1, "size": 78, "hiddenWhenEmpty": false, "subTab": 3, "group": null, "label": null}
   ]
 }
 }
