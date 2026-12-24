@@ -3,6 +3,7 @@
 import asyncio
 import json
 import math
+import re
 import time
 from datetime import date
 from pathlib import Path
@@ -898,3 +899,11 @@ def test_read_pob_build_with_no_folder_says_to_list_first(monkeypatch, tmp_path)
     monkeypatch.setattr(server, "documents_folders", lambda: [])
     out = asyncio.run(server.read_pob_build("Lich.xml"))
     assert out["valid"] is False and "list_pob_builds" in out["note"]
+
+
+def test_no_email_address_ships_in_the_server():
+    # The default User-Agents go out with every player's requests, so their contact is the repo URL.
+    source = Path(server.__file__).parent
+    found = [p.name for p in source.glob("*.py")
+             if re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", p.read_text(encoding="utf-8"))]
+    assert found == []

@@ -35,7 +35,7 @@ Details for registration:
   characters' equipment and passives.
 - **Usage:** read-only. The tool never trades, whispers, lists items, or takes any action on my
   account. It fetches my character data on demand for my own analysis and caches it.
-- **Etiquette:** it sends a descriptive `User-Agent` identifying the app and my contact email, and it
+- **Etiquette:** it sends a descriptive `User-Agent` identifying the app and linking its repo, and it
   respects the documented rate limits and any `Retry-After` / rate-limit headers.
 
 If a public/PKCE client for personal use isn't something you issue, no problem — I'll use manual

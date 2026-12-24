@@ -271,10 +271,9 @@ green (`git push origin main:stable`). `main` keeps taking every slice; players 
 
 ### Before sharing more widely
 
-- **Contact in requests.** The poe2scout, trade2 and guide clients' default User-Agents carry the
-  maintainer's email, so every player's requests would too. Keep it as the maintainer contact, or use the
-  repo URL as the exchange client does. Commits also carry the author's email; GitHub's private
-  noreply address covers future commits.
+- **Contact in requests.** Every client's default User-Agent gives the repo URL as its contact, never an
+  email: it goes out with every player's requests. Commits still carry the author's email; GitHub's
+  private noreply address covers future commits.
 - **README framing.** It still reads as a one-player tool ("For: one player (me)").
 - **The trade-search caveat** (README → "One exception to GGG's documented API") should be visible
   wherever you announce it.

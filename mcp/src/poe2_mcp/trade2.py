@@ -37,7 +37,7 @@ REALM = os.environ.get("POE2_REALM", "poe2")
 # GGG blocks generic/library User-Agents. A browser-like UA plus a contact is the etiquette here.
 TRADE_UA = os.environ.get(
     "POE2_TRADE_USER_AGENT",
-    "Mozilla/5.0 (compatible; poe2-ai-tools/0.1; personal; contact jrock2004@gmail.com)",
+    "Mozilla/5.0 (compatible; poe2-ai-tools/0.1; personal; +https://github.com/jrock2004/poe2-ai-tool)",
 )
 # Fetch accepts at most 10 item hashes per request.
 FETCH_BATCH = 10

@@ -27,7 +27,7 @@ REALM = os.environ.get("POE2_REALM", "poe2")
 # isn't silently overridden by an older env setting; an explicit league= arg still beats both.
 DEFAULT_LEAGUE = os.environ.get("POE2_LEAGUE") or None
 USER_AGENT = os.environ.get(
-    "POE2_USER_AGENT", "poe2-ai-tools (personal; contact: jrock2004@gmail.com)"
+    "POE2_USER_AGENT", "poe2-ai-tools (personal; https://github.com/jrock2004/poe2-ai-tool)"
 )
 
 

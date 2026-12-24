@@ -29,7 +29,8 @@ from bs4 import BeautifulSoup
 # Honest, descriptive UA -- not a spoofed browser. Where fetching is permitted (poe-vault) this works;
 # where it's blocked (Mobalytics/Cloudflare) faking a browser doesn't help anyway, so we stay honest.
 GUIDE_UA = os.environ.get(
-    "POE2_GUIDE_USER_AGENT", "poe2-ai-tools/0.1 (personal build assistant; contact jrock2004@gmail.com)"
+    "POE2_GUIDE_USER_AGENT",
+    "poe2-ai-tools/0.1 (personal build assistant; https://github.com/jrock2004/poe2-ai-tool)",
 )
 
 # Publishers who prohibit automated/AI use of their content in their terms/robots preamble. We refuse
