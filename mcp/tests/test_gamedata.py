@@ -1310,7 +1310,7 @@ def test_newest_snapshot_picks_the_highest_patch():
 
 def test_load_items_reads_the_committed_snapshot_once():
     items = load_items()
-    assert items["patch"] == "1.0.0" and "Rusted Greathelm" in items["bases"]
+    assert items["patch"] == "1.0.1" and "Rusted Greathelm" in items["bases"]
     assert "Waystone (Tier 16)" in items["bases"] and "Ritual Tablet" in items["bases"]
     assert "Chaos Orb" in items["texts"] and "Orb of Scouring" not in items["texts"]  # a PoE1 leftover
     assert items["texts"]["Greater Essence of the Body"]["adds"]
